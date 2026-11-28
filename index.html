@@ -166,23 +166,22 @@ select.in{padding:5px 2px;text-align:right}
 .dim-cell span.dv{border-bottom:1px dashed var(--accent);padding-bottom:1px}
 .dim-cell.custom span.dv{border-bottom:2px solid var(--wood);color:var(--wood)}
 .dim-cell:hover{background:var(--accent-soft)!important}
-#ftip{position:fixed;z-index:9999;pointer-events:none;max-width:390px;min-width:250px;
-  background:var(--ink);color:#F8FAFC;border:1px solid rgba(255,255,255,.15);border-radius:10px;
-  padding:10px 13px;box-shadow:0 12px 30px rgba(0,0,0,.28);font-size:12.5px;line-height:1.5;display:none}
-:root[data-theme="dark"] #ftip{background:#091015;border-color:var(--accent)}
-.ft-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid rgba(255,255,255,.14)}
-.ft-title{font-weight:700;color:#fff;font-size:13px}
-.ft-badge{font-size:10.5px;padding:1px 7px;border-radius:10px;background:rgba(77,180,196,.25);color:#7DD3FC;font-weight:600}
-.ft-badge.mod{background:rgba(227,154,80,.28);color:#FDBA74}
-.ft-row{margin:4px 0}
-.ft-lbl{color:#94A3B8;font-size:11px;display:block}
+#ftip{position:fixed;z-index:9999;pointer-events:none;max-width:410px;min-width:265px;
+  background:#0B1520!important;color:#FFFFFF!important;border:1.5px solid #38BDF8!important;border-radius:10px;
+  padding:11px 14px;box-shadow:0 16px 40px rgba(0,0,0,.55);font-size:13px;line-height:1.55;display:none}
+.ft-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;padding-bottom:6px;border-bottom:1px solid rgba(148,163,184,.32)}
+.ft-title{font-weight:700;color:#FFFFFF!important;font-size:13.5px}
+.ft-badge{font-size:11px;padding:2px 8px;border-radius:10px;background:#0C4A6E;color:#E0F2FE!important;font-weight:700;white-space:nowrap}
+.ft-badge.mod{background:#7C2D12;color:#FFEDD5!important}
+.ft-row{margin:5px 0}
+.ft-lbl{color:#CBD5E1!important;font-size:11.5px;font-weight:600;display:block}
 .ft-code{font-family:Consolas,'Courier New',monospace;direction:ltr;unicode-bidi:isolate;
-  background:rgba(255,255,255,.08);padding:3px 7px;border-radius:5px;display:inline-block;color:#E2E8F0;font-size:12px;margin-top:2px}
+  background:#1E293B;border:1px solid rgba(148,163,184,.3);padding:3px 8px;border-radius:5px;display:inline-block;color:#FFFFFF!important;font-size:12.5px;font-weight:600;margin-top:2px}
 .ft-calc{font-family:Consolas,'Courier New',monospace;direction:ltr;unicode-bidi:isolate;
-  color:#86EFAC;font-weight:700;font-size:12.5px;display:inline-block;margin-top:2px}
-.ft-vars{font-size:11px;color:#CBD5E1;margin-top:6px;padding-top:5px;border-top:1px dashed rgba(255,255,255,.15);display:flex;flex-wrap:wrap;gap:4px 10px}
-.ft-vars b{color:#FDE68A;font-family:Consolas,monospace;direction:ltr;display:inline-block}
-.ft-hint{font-size:10.5px;color:#7DD3FC;margin-top:6px;opacity:.9}
+  color:#4ADE80!important;font-weight:800;font-size:13.5px;display:inline-block;margin-top:2px}
+.ft-vars{font-size:12px;color:#F8FAFC!important;margin-top:7px;padding-top:6px;border-top:1px dashed rgba(148,163,184,.35);display:flex;flex-wrap:wrap;gap:5px 12px}
+.ft-vars b{color:#FDE047!important;font-family:var(--font);font-weight:700;display:inline-block}
+.ft-hint{font-size:11px;color:#7DD3FC!important;margin-top:7px;font-weight:600}
 
 /* Formula Editor Tab */
 .f-in{font-family:Consolas,'Courier New',monospace;direction:ltr;text-align:left!important;font-size:12.5px;
@@ -300,8 +299,8 @@ tr.row-new td{animation:rowFlash .9s ease-out}
 .undo-grp{display:inline-flex;gap:3px;align-items:center}
 .btn:disabled{opacity:.42;cursor:not-allowed}
 #undotoast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:9998;
-  background:var(--ink);color:#F8FAFC;padding:9px 14px;border-radius:10px;
-  box-shadow:0 10px 28px rgba(0,0,0,.32);display:none;align-items:center;gap:12px;font-size:13px}
+  background:#0B1520;color:#FFFFFF;border:1.5px solid #38BDF8;padding:9px 14px;border-radius:10px;
+  box-shadow:0 14px 36px rgba(0,0,0,.5);display:none;align-items:center;gap:12px;font-size:13px}
 #undotoast button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:4px 11px;font-weight:600;cursor:pointer}
 #undotoast button:hover{filter:brightness(1.1)}
 
@@ -456,6 +455,49 @@ tr.row-new td{animation:rowFlash .9s ease-out}
 .offcut-card{border-inline-start:4px solid var(--wood)!important}
 .tag.rot-lock{background:rgba(154,100,18,.14);color:var(--warn);border:1px solid rgba(154,100,18,.35)}
 .tag.rot-free{background:var(--good-soft);color:var(--good);border:1px solid rgba(29,116,72,.3)}
+
+/* v27: Quick L<->W Swap Button & Smart Offcut Hint */
+.swap-btn{padding:2px 6px!important;font-size:12px!important;font-weight:700;line-height:1.1;min-height:24px!important}
+.off-hint{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11.5px;color:var(--warn);background:rgba(154,100,18,.11);border:1px solid rgba(154,100,18,.32);border-radius:6px;padding:2px 7px}
+.off-hint .btn.sm{padding:1px 6px!important;font-size:11px!important;min-height:22px!important}
+.dim-swap-inline{margin-inline-start:4px;opacity:.75;padding:0 4px!important;font-size:11px!important;min-height:20px!important}
+.dim-swap-inline:hover{opacity:1}
+
+/* v28: Clean Single-Board Carousel Viewer + Uniform Bounded Grid + Crisp Print */
+.cut-nav-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
+.cut-nav-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cut-nav-counter{font-family:var(--display);font-size:14.5px;font-weight:700;color:var(--accent);padding:3px 10px;background:var(--accent-soft);border-radius:8px;white-space:nowrap}
+.cut-pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.cut-pill{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-size:12px;cursor:pointer;transition:all .12s;white-space:nowrap}
+.cut-pill:hover{border-color:var(--accent)}
+.cut-pill.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.cut-pill small{opacity:.82;font-size:11px;direction:ltr;unicode-bidi:isolate}
+.cut-pill.is-off{border-style:dashed}
+
+.sheet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:14px;margin-bottom:16px;align-items:start}
+.sheet-grid.single-mode{grid-template-columns:1fr;max-width:100%}
+.scard.scard-hidden{display:none}
+.scard-svg{padding:12px;background:var(--surface);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sheet-grid:not(.single-mode) .scard-svg{height:310px}
+.sheet-grid.single-mode .scard-svg{min-height:360px;height:520px;max-height:70vh}
+.scard-svg svg{max-width:100%;max-height:100%;width:auto!important;height:auto!important;display:block;border-radius:4px;user-select:none}
+.scard-bw .scard-hdr{background:#F1F5F9!important;color:#0F172A!important}
+.scard-bw .scard-hdr .cutnote{color:#334155!important}
+.scard-bw .scard-foot{background:#F1F5F9!important;color:#0F172A!important}
+.scard-bw .scard-foot b{color:#000!important}
+@media(max-width:680px){
+  .sheet-grid{grid-template-columns:1fr}
+  .sheet-grid.single-mode .scard-svg{min-height:280px;height:390px}
+}
+@media print{
+  .cut-nav-box{display:none!important}
+  body.print-cut-mode .scard.scard-hidden{display:flex!important}
+  body.print-cut-mode .sheet-grid .scard-svg{height:auto!important;min-height:0!important;max-height:none!important}
+  body.print-cut-mode .scard-svg svg{width:100%!important;height:100%!important;max-height:150mm!important}
+}
+
+@media print{.swap-btn,.off-hint,.dim-swap-inline{display:none!important}}
+
 @media print{.rot-sel,.rot-bulk-bar{display:none!important}}
 
 @media print{.sync-btn,#installBtn{display:none!important}}
@@ -487,7 +529,7 @@ tr.row-new td{animation:rowFlash .9s ease-out}
   body.print-cut-mode .scard{
     display:flex!important;flex-direction:column!important;justify-content:space-between!important;
     width:100%!important;height:176mm!important;max-height:176mm!important;
-    margin:0!important;padding:0!important;border:1.3pt solid #000!important;border-radius:0!important;
+    margin:0!important;padding:0!important;border:1pt solid #000!important;border-radius:0!important;
     background:#fff!important;color:#000!important;box-shadow:none!important;
     page-break-inside:avoid!important;break-inside:avoid!important;
     page-break-after:always!important;break-after:page!important;
@@ -498,16 +540,17 @@ tr.row-new td{animation:rowFlash .9s ease-out}
   body.print-cut-mode .scard-hdr{display:none!important}
   body.print-cut-mode .scard-tech-bar{
     display:flex!important;justify-content:space-between!important;align-items:center!important;gap:10px;
-    padding:2.4mm 4mm!important;border-bottom:1.2pt solid #000!important;background:#fff!important;color:#000!important;
-    font-size:10pt;line-height:1.25;
+    padding:2.2mm 4mm!important;border-bottom:1pt solid #000!important;background:#fff!important;color:#000!important;
+    font-size:10pt;font-weight:600;line-height:1.25;
   }
-  body.print-cut-mode .scard-tech-bar .tb-co{font-weight:800;letter-spacing:.8px;direction:ltr;font-size:11pt}
-  body.print-cut-mode .scard-tech-bar .tb-mat{font-weight:800;font-size:11.5pt}
-  body.print-cut-mode .scard-tech-bar .tb-num{border:1.2pt solid #000;padding:1px 9px;font-weight:800;font-size:10.5pt;white-space:nowrap}
-  body.print-cut-mode .scard-tech-bar .tb-edge{border:1.5pt solid #000;background:#F1F5F9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:1px 9px;font-weight:800;font-size:10pt;color:#000}
+  body.print-cut-mode .scard-tech-bar .tb-co{font-weight:600;letter-spacing:.6px;direction:ltr;font-size:10pt}
+  body.print-cut-mode .scard-tech-bar .tb-mat{font-weight:600;font-size:10pt}
+  body.print-cut-mode .scard-tech-bar .tb-num{border:1pt solid #000;padding:1px 8px;font-weight:600;font-size:10pt;white-space:nowrap}
+  body.print-cut-mode .scard-tech-bar .tb-edge{border:1pt solid #000;background:#F1F5F9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:1px 8px;font-weight:600;font-size:10pt;color:#000}
   body.print-cut-mode .scard-svg{
     flex:1 1 auto!important;display:flex!important;align-items:center!important;justify-content:center!important;
     padding:2.5mm 3.5mm!important;background:#fff!important;overflow:hidden!important;
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
   }
   body.print-cut-mode .scard-svg svg{
     width:100%!important;height:100%!important;max-height:150mm!important;object-fit:contain!important;
@@ -515,8 +558,9 @@ tr.row-new td{animation:rowFlash .9s ease-out}
   body.print-cut-mode .scard-foot{
     display:flex!important;justify-content:space-between!important;align-items:center!important;flex-wrap:wrap;gap:8px;
     padding:2mm 4mm!important;border-top:1pt solid #000!important;background:#fff!important;color:#000!important;
-    font-size:9pt!important;
+    font-size:9.5pt!important;font-weight:600!important;
   }
+  body.print-cut-mode .scard-foot b{font-weight:600!important}
 }
 
 @media print{
@@ -576,7 +620,7 @@ tr.row-new td{animation:rowFlash .9s ease-out}
     <div class="brand-wrap">
       <span class="brand-mark"></span>
       <div class="brand-txt">
-        <h1 class="brand">M.H DESIGN <span class="ver-pill">v26</span></h1>
+        <h1 class="brand">M.H DESIGN <span class="ver-pill">v31</span></h1>
         <span class="brand-eng">المهندس محمد حامد</span>
       </div>
     </div>
@@ -1614,7 +1658,7 @@ function optimizeCutPlan(rows, sheetL, sheetW, kerf, trim, extraTrials, offcutsL
   (offcutsList || []).forEach((o, oi) => {
     const q = Math.max(0, Math.round(+o.qty || 0));
     const oL = Math.max(0, +o.len || 0), oW = Math.max(0, +o.wid || 0);
-    if (oL >= 10 && oW >= 10 && q > 0) {
+    if (oL >= 3 && oW >= 3 && q > 0) {
       for (let k = 0; k < q; k++) offBinsRaw.push({ oid: o.id || ("o" + oi), L: oL, W: oW, note: o.note || "" });
     }
   });
@@ -1622,7 +1666,7 @@ function optimizeCutPlan(rows, sheetL, sheetW, kerf, trim, extraTrials, offcutsL
   const offBinsAsc  = offBinsRaw.slice().sort((a, b) => (a.L * a.W) - (b.L * b.W));
 
   const offSig = offBinsDesc.map((b) => `${b.L}x${b.W}`).join(",");
-  const sig = `v26|${sL}|${sW}|${krf}|${trm}|${jitterN}|${offSig}|` + rows.map((x) => `${x.unit}:${x.name}:${x.qty}:${x.len}:${x.wid}:${x.rot}:${x.rotCustom?1:0}:${x.edgeWood}:${x.edgeSides}:${x.edgeDiff?1:0}:${(x.ops||[]).map(o=>o.opType+o.opSide+o.opDist).join(",")}:${x.note}`).join(";");
+  const sig = `v31|${sL}|${sW}|${krf}|${trm}|${jitterN}|${offSig}|` + rows.map((x) => `${x.unit}:${x.name}:${x.qty}:${x.len}:${x.wid}:${x.rot}:${x.rotCustom?1:0}:${x.edgeWood}:${x.edgeSides}:${x.edgeDiff?1:0}:${(x.ops||[]).map(o=>o.opType+o.opSide+o.opDist).join(",")}:${x.note}`).join(";");
   if (OPT_CACHE.has(sig)) return OPT_CACHE.get(sig);
 
   // Expand quantities into individual physical panels
@@ -2033,15 +2077,16 @@ function optimizeCutPlan(rows, sheetL, sheetW, kerf, trim, extraTrials, offcutsL
   // Sort: used offcuts first, then new full sheets fullest-first
   bestSheets.sort((a, b) => (a.isOffcut === b.isOffcut ? b.used - a.used : (a.isOffcut ? -1 : 1)));
 
-  // Phase 3: Last-Sheet Offcut Consolidation Pass (re-pack the final partial new sheet to maximize 1 clean reusable offcut!)
+  // Phase 3: Last-Sheet Offcut Consolidation Pass (re-pack final partial new sheet to maximize 1 clean big offcut!)
   const lastIdx = bestSheets.length - 1;
   if (lastIdx >= 0 && !bestSheets[lastIdx].isOffcut && bestSheets[lastIdx].placed.length >= 2) {
     const lastS = bestSheets[lastIdx];
     const lastUtil = lastS.used / (sL * sW);
-    if (lastUtil < 0.84) {
+    if (lastUtil < 0.86) {
       const lastPcs = lastS.placed.map((x) => x.p).sort((a, b) => (b.len * b.wid) - (a.len * a.wid));
       const maxFreeArea = (sh) => sh.free.reduce((mx, f) => Math.max(mx, f.w * f.h), 0);
       let bestLast = lastS, bestFree = maxFreeArea(lastS);
+
       const lastCands = [
         pack3StageStrips(lastPcs, [], false),
         pack3StageStrips(lastPcs, [], true),
@@ -2055,6 +2100,84 @@ function optimizeCutPlan(rows, sheetL, sheetW, kerf, trim, extraTrials, offcutsL
           if (fa > bestFree + 50) { bestFree = fa; bestLast = cand[0]; }
         }
       });
+
+      // Also test grouping narrow strips (<= 18 cm) into a clean full-length bottom strip!
+      const narrowCands = [];
+      lastPcs.forEach((pc) => {
+        if (pc.wid <= 18 && pc.len <= uL + EPS) narrowCands.push([pc, pc.len, pc.wid, false]);
+        else if (pc.rot && pc.len <= 18 && pc.wid <= uL + EPS) narrowCands.push([pc, pc.wid, pc.len, true]);
+      });
+      if (narrowCands.length >= 2 && narrowCands.length < lastPcs.length) {
+        narrowCands.sort((a, b) => (b[1] - a[1]) || (b[2] - a[2]));
+        const stripItems = [];
+        const usedPids = new Set();
+        let curX = trm, stripH = 0;
+        for (let ni = 0; ni < narrowCands.length; ni++) {
+          const [pc, pw, ph, rot] = narrowCands[ni];
+          if (curX + pw <= trm + uL + EPS) {
+            stripItems.push({ p: pc, x: curX, w: pw, h: ph, rotated: rot });
+            curX += pw + krf;
+            if (ph > stripH) stripH = ph;
+            usedPids.add(pc.pid);
+          }
+        }
+        if (stripItems.length >= 2 && stripH > 0 && stripH < uW - 20) {
+          const stripY = trm + uW - stripH;
+          const remH = uW - stripH - krf;
+          const remPcs = lastPcs.filter((pc) => !usedPids.has(pc.pid));
+          const packIntoBox = (ord, heur, spRule) => {
+            const free = [{ x: trm, y: trm, w: uL, h: remH }];
+            const placed = [];
+            let usedA = 0;
+            for (let pi = 0; pi < ord.length; pi++) {
+              const pc = ord[pi];
+              const cands = getPieceCands(pc);
+              let best = null;
+              for (let fi = 0; fi < free.length; fi++) {
+                const fr = free[fi];
+                for (let ci = 0; ci < cands.length; ci++) {
+                  const pw = cands[ci][0], ph = cands[ci][1], rot = cands[ci][2];
+                  if (pw <= fr.w + EPS && ph <= fr.h + EPS) {
+                    const sc = scoreFit(fr, pw, ph, heur);
+                    if (!best || better3(sc, best.sc)) best = { sc, fi, pw, ph, rot };
+                  }
+                }
+              }
+              if (!best) return null;
+              const fr = free.splice(best.fi, 1)[0];
+              placed.push({ x: fr.x, y: fr.y, w: best.pw, h: best.ph, rotated: best.rot, p: pc });
+              usedA += best.pw * best.ph;
+              const kids = splitRect(fr, best.pw, best.ph, spRule);
+              for (let ki = 0; ki < kids.length; ki++) free.push(kids[ki]);
+            }
+            stripItems.forEach((si) => {
+              placed.push({ x: si.x, y: stripY, w: si.w, h: si.h, rotated: si.rotated, p: si.p });
+              usedA += si.w * si.h;
+            });
+            const remStripX = (trm + uL) - curX;
+            if (remStripX > EPS) free.push({ x: curX, y: stripY, w: remStripX, h: stripH });
+            return { placed, free, used: usedA, isOffcut: false, oid: "", sheetL: sL, sheetW: sW, trim: trm, offNote: "" };
+          };
+          const boxSorts = [
+            remPcs.slice().sort((a, b) => (b.len * b.wid) - (a.len * a.wid)),
+            remPcs.slice().sort((a, b) => Math.max(b.len, b.wid) - Math.max(a.len, a.wid)),
+            remPcs.slice().sort((a, b) => (b.wid - a.wid) || (b.len - a.len))
+          ];
+          const bHeurs = ["BEM", "BSSF", "BAF"], bSplits = ["MAXA", "V", "H", "SLAS"];
+          for (let bs = 0; bs < boxSorts.length; bs++) {
+            for (let bh = 0; bh < bHeurs.length; bh++) {
+              for (let bp = 0; bp < bSplits.length; bp++) {
+                const candSh = packIntoBox(boxSorts[bs], bHeurs[bh], bSplits[bp]);
+                if (candSh && candSh.placed.length === lastPcs.length) {
+                  const fa = maxFreeArea(candSh);
+                  if (fa > bestFree + 50) { bestFree = fa; bestLast = candSh; }
+                }
+              }
+            }
+          }
+        }
+      }
+
       bestSheets[lastIdx] = bestLast;
     }
   }
@@ -2130,43 +2253,47 @@ function unitColor(code) {
   return SVG_PALETTE[Math.abs(h) % SVG_PALETTE.length];
 }
 
-function renderGrooveLinesSvg(rx, ry, pw, ph, rotated, opsList, isBW) {
+function renderGrooveLinesSvg(rx, ry, pw, ph, rotated, opsList, isBW, scaleU, fixedSw, boardRotCCW) {
   if (!Array.isArray(opsList) || !opsList.length) return { svg: "", edges: {} };
+  const u = scaleU || 1;
   let out = "";
   const edges = { top: 0, bottom: 0, left: 0, right: 0 };
+  const sw = r2(fixedSw || Math.max(0.24, 0.46 * u));
+  const ccwMap = { top: "left", bottom: "right", right: "top", left: "bottom" };
   opsList.forEach((op) => {
     const opType = op.opType, opSide = op.opSide, opDist = +op.opDist || 0;
     if (!opType || opType === "none" || !(opDist > 0)) return;
     const stroke = isBW ? "#000000" : (opType === "led" ? "#7C3AED" : opType === "glass" ? "#0284C7" : "#B45309");
-    const dash = opType === "led" ? "1.1,1.1" : opType === "glass" ? "4.0,1.3,0.9,1.3" : "3.2,1.6";
-    const sw = opType === "led" ? "1.2" : "0.95";
+    const d1 = r2(Math.max(0.8, 3.0 * u)), d2 = r2(Math.max(0.5, 1.5 * u));
+    const dash = opType === "led" ? `${r2(Math.max(0.5, 1.1*u))},${r2(Math.max(0.5, 1.1*u))}` : opType === "glass" ? `${d1},${d2},${r2(Math.max(0.4, 0.8*u))},${d2}` : `${d1},${d2}`;
     const sides = String(opSide || "L1").split("+");
 
     sides.forEach((s) => {
       let edge = rotated
         ? (({ L1: "right", L2: "left", W1: "bottom", W2: "top" })[s] || "right")
         : (({ L1: "top", L2: "bottom", W1: "right", W2: "left" })[s] || "top");
-      const maxV = Math.max(0.8, ph * 0.45);
-      const maxH = Math.max(0.8, pw * 0.45);
-      const dv = Math.min(Math.max(1.2, opDist), maxV);
-      const dh = Math.min(Math.max(1.2, opDist), maxH);
+      if (boardRotCCW) edge = ccwMap[edge] || edge;
+      const maxV = Math.max(0.6, ph * 0.42);
+      const maxH = Math.max(0.6, pw * 0.42);
+      const dv = Math.min(Math.max(0.8, opDist), maxV);
+      const dh = Math.min(Math.max(0.8, opDist), maxH);
 
       if (edge === "top") {
         edges.top = Math.max(edges.top, dv);
         const y = r2(ry + dv);
-        out += `<line x1="${r2(rx + 0.5)}" y1="${y}" x2="${r2(rx + pw - 0.5)}" y2="${y}" stroke="${stroke}" stroke-width="${sw}" stroke-dasharray="${dash}"/>`;
+        out += `<line x1="${r2(rx + 0.35)}" y1="${y}" x2="${r2(rx + pw - 0.35)}" y2="${y}" stroke="${stroke}" stroke-width="${sw}" stroke-dasharray="${dash}"/>`;
       } else if (edge === "bottom") {
         edges.bottom = Math.max(edges.bottom, dv);
         const y = r2(ry + ph - dv);
-        out += `<line x1="${r2(rx + 0.5)}" y1="${y}" x2="${r2(rx + pw - 0.5)}" y2="${y}" stroke="${stroke}" stroke-width="${sw}" stroke-dasharray="${dash}"/>`;
+        out += `<line x1="${r2(rx + 0.35)}" y1="${y}" x2="${r2(rx + pw - 0.35)}" y2="${y}" stroke="${stroke}" stroke-width="${sw}" stroke-dasharray="${dash}"/>`;
       } else if (edge === "right") {
         edges.right = Math.max(edges.right, dh);
         const x = r2(rx + pw - dh);
-        out += `<line x1="${x}" y1="${r2(ry + 0.5)}" x2="${x}" y2="${r2(ry + ph - 0.5)}" stroke="${stroke}" stroke-width="${sw}" stroke-dasharray="${dash}"/>`;
+        out += `<line x1="${x}" y1="${r2(ry + 0.35)}" x2="${x}" y2="${r2(ry + ph - 0.35)}" stroke="${stroke}" stroke-width="${sw}" stroke-dasharray="${dash}"/>`;
       } else if (edge === "left") {
         edges.left = Math.max(edges.left, dh);
         const x = r2(rx + dh);
-        out += `<line x1="${x}" y1="${r2(ry + 0.5)}" x2="${x}" y2="${r2(ry + ph - 0.5)}" stroke="${stroke}" stroke-width="${sw}" stroke-dasharray="${dash}"/>`;
+        out += `<line x1="${x}" y1="${r2(ry + 0.35)}" x2="${x}" y2="${r2(ry + ph - 0.35)}" stroke="${stroke}" stroke-width="${sw}" stroke-dasharray="${dash}"/>`;
       }
     });
   });
@@ -2221,190 +2348,285 @@ function summarizeWoodPlanEdges(w) {
 }
 
 function renderSheetSvg(woodName, sh, plan, fontScalePct, forceBW) {
-  const sL = sh.sheetL || plan.sheetL, sW = sh.sheetW || plan.sheetW, trm = sh.isOffcut ? 0 : plan.trim;
-  const isBW = forceBW !== undefined ? !!forceBW : (P()?.settings?.cutTechBW !== false);
+  const pObj = P();
+  const rawL = sh.sheetL || plan.sheetL, rawW = sh.sheetW || plan.sheetW;
+  const trm = sh.isOffcut ? 0 : plan.trim;
+  const isBW = forceBW !== undefined ? !!forceBW : (pObj?.settings?.cutTechBW !== false);
+  const showDesc = !!(pObj?.settings?.cutShowDesc);
+  const lwMode = pObj?.settings?.svgLineWeight || "med";
+  const lwMult = lwMode === "thick" ? 1.45 : lwMode === "thin" ? 0.72 : 1.00;
   const fScale = Math.max(0.45, Math.min(1.6, (+fontScalePct || 100) / 100));
-  const padT = 15, padL = 17, padR = 4, padB = 4;
-  const vw = sL + padL + padR, vh = sW + padT + padB;
+
+  // Auto-Rotate ANY portrait board/offcut (rawW > rawL) 90° CCW so the longer dimension is ALWAYS horizontal!
+  const rotBoard = rawW > rawL + 0.05;
+  const sL = rotBoard ? rawW : rawL;
+  const sW = rotBoard ? rawL : rawW;
+
+  // Uniform, crisp CAD standards: finer stroke so narrow strips (3cm / 6cm) have maximum readable interior!
+  const maxDim = Math.max(sL, sW, 20);
+  const u = Math.max(0.28, Math.min(1.0, maxDim / 220));
+  const uniSw = r2(Math.max(0.22, 0.46 * u * lwMult));
+  const uniFs = r2(Math.max(1.85, Math.min(3.85, maxDim * 0.0175)) * fScale);
+  const FW = "500";
+  const pillFill = isBW ? "#E2E8F0" : "#E0F2FE";
+  const pillStroke = isBW ? "#475569" : "#0284C7";
+  const pillSw = r2(Math.max(0.16, uniSw * 0.55));
+
+  // Clean outer margins
+  const endTick = r2(Math.max(0.85, 1.65 * u));
+  const dimGap  = r2(Math.max(1.3, 2.3 * u));
+  const padT = r2(Math.max(5.5, dimGap + endTick + uniFs + 1.8));
+  const padL = r2(Math.max(6.4, dimGap + endTick + uniFs + 2.2));
+  const padR = r2(Math.max(1.8, 3.0 * u));
+  const padB = r2(Math.max(1.8, 3.0 * u));
+  const vw = r2(sL + padL + padR), vh = r2(sW + padT + padB);
   const patId = "offpat_" + Math.abs(Array.from(woodName).reduce((a, c) => ((a << 5) - a + c.charCodeAt(0)) | 0, 0)) + "_" + sh.index + (isBW ? "_bw" : "");
   const shEdge = summarizeSheetEdges(sh, woodName);
 
-  let rects = "";
+  // Clean Overall Dimension Lines ONLY
+  const dimInk = isBW ? "#000000" : "#334155";
+  const ryTop = r2(padT - dimGap);
+  const rxLeft = r2(padL - dimGap);
+  let outerDims = "";
+  outerDims += `<line x1="${padL}" y1="${ryTop}" x2="${r2(padL + sL)}" y2="${ryTop}" stroke="${dimInk}" stroke-width="${uniSw}"/>`;
+  outerDims += `<line x1="${padL}" y1="${r2(ryTop - endTick)}" x2="${padL}" y2="${r2(ryTop + endTick)}" stroke="${dimInk}" stroke-width="${uniSw}"/>`;
+  outerDims += `<line x1="${r2(padL + sL)}" y1="${r2(ryTop - endTick)}" x2="${r2(padL + sL)}" y2="${r2(ryTop + endTick)}" stroke="${dimInk}" stroke-width="${uniSw}"/>`;
+  outerDims += `<text x="${r2(padL + sL / 2)}" y="${r2(ryTop - endTick - 0.65)}" text-anchor="middle" font-size="${uniFs}" fill="${dimInk}" font-weight="${FW}" direction="ltr">${r1(sL)} cm</text>`;
 
-  // Technical CAD Ruler Ticks along Top (0..sL) and Left (0..sW)
-  let rulers = "";
-  const rulerInk = isBW ? "#000000" : "#475569";
-  rulers += `<line x1="${padL}" y1="${padT - 2.5}" x2="${padL + sL}" y2="${padT - 2.5}" stroke="${rulerInk}" stroke-width="0.45"/>`;
-  rulers += `<line x1="${padL - 2.5}" y1="${padT}" x2="${padL - 2.5}" y2="${padT + sW}" stroke="${rulerInk}" stroke-width="0.45"/>`;
-  for (let x = 0; x <= sL; x += 50) {
-    rulers += `<line x1="${padL + x}" y1="${padT - 4.2}" x2="${padL + x}" y2="${padT - 0.8}" stroke="${rulerInk}" stroke-width="0.5"/>`;
-    if (x > 0 && x < sL - 18) rulers += `<text x="${padL + x}" y="${padT - 5.2}" text-anchor="middle" font-size="3.4" fill="${rulerInk}" direction="ltr">${x}</text>`;
-  }
-  rulers += `<line x1="${padL + sL}" y1="${padT - 4.5}" x2="${padL + sL}" y2="${padT - 0.5}" stroke="${rulerInk}" stroke-width="0.6"/>`;
-  for (let y = 0; y <= sW; y += 50) {
-    rulers += `<line x1="${padL - 4.2}" y1="${padT + y}" x2="${padL - 0.8}" y2="${padT + y}" stroke="${rulerInk}" stroke-width="0.5"/>`;
-    if (y > 0 && y < sW - 14) rulers += `<text x="${padL - 5.2}" y="${padT + y + 1.2}" text-anchor="end" font-size="3.4" fill="${rulerInk}" direction="ltr">${y}</text>`;
-  }
-  rulers += `<line x1="${padL - 4.5}" y1="${padT + sW}" x2="${padL - 0.5}" y2="${padT + sW}" stroke="${rulerInk}" stroke-width="0.6"/>`;
+  outerDims += `<line x1="${rxLeft}" y1="${padT}" x2="${rxLeft}" y2="${r2(padT + sW)}" stroke="${dimInk}" stroke-width="${uniSw}"/>`;
+  outerDims += `<line x1="${r2(rxLeft - endTick)}" y1="${padT}" x2="${r2(rxLeft + endTick)}" y2="${padT}" stroke="${dimInk}" stroke-width="${uniSw}"/>`;
+  outerDims += `<line x1="${r2(rxLeft - endTick)}" y1="${r2(padT + sW)}" x2="${r2(rxLeft + endTick)}" y2="${r2(padT + sW)}" stroke="${dimInk}" stroke-width="${uniSw}"/>`;
+  const leftLblX = r2(rxLeft - endTick - uniFs * 0.45);
+  outerDims += `<text x="${leftLblX}" y="${r2(padT + sW / 2)}" text-anchor="middle" font-size="${uniFs}" fill="${dimInk}" font-weight="${FW}" transform="rotate(-90 ${leftLblX} ${r2(padT + sW / 2)})" direction="ltr">${r1(sW)} cm</text>`;
 
-  // Reusable offcuts (>= 10x10)
-  sh.offcuts.forEach((fr) => {
-    const cx = padL + fr.x + fr.w / 2, cy = padT + fr.y + fr.h / 2;
-    const minD = Math.min(fr.w, fr.h);
-    const fs = Math.max(2.6, Math.min(5.8, minD * 0.20)) * Math.min(1.2, Math.max(0.7, fScale));
-    rects += `<rect x="${r2(padL + fr.x)}" y="${r2(padT + fr.y)}" width="${r2(fr.w)}" height="${r2(fr.h)}" fill="url(#${patId})" stroke="${isBW ? "#555555" : "#94A3B8"}" stroke-width="0.5" stroke-dasharray="2.5,1.5"/>`;
-    if (fr.w >= 14 && fr.h >= 10) {
-      const boxW = Math.min(fr.w - 2, Math.max(14, fs * 5.2));
-      const boxH = Math.min(fr.h - 2, fs * 2.5);
-      if (isBW) rects += `<rect x="${r2(cx - boxW / 2)}" y="${r2(cy - boxH / 2)}" width="${r2(boxW)}" height="${r2(boxH)}" fill="#FFFFFF" opacity="0.9"/>`;
-      rects += `<text x="${r2(cx)}" y="${r2(cy - fs * 0.18)}" text-anchor="middle" font-size="${r2(fs * 0.85)}" fill="${isBW ? "#111111" : "#64748B"}" font-weight="700">فضلة</text>`;
-      rects += `<text x="${r2(cx)}" y="${r2(cy + fs * 0.88)}" text-anchor="middle" font-size="${r2(fs * 0.88)}" fill="${isBW ? "#000000" : "#475569"}" font-weight="700" direction="ltr">${r1(fr.w)}×${r1(fr.h)}</text>`;
+  const fitFs = (maxAllowed) => r2(Math.max(1.25, Math.min(uniFs, maxAllowed)));
+
+  // Helper: render a crisp Highlight Pill for the piece name so name is unmistakably distinct from dimensions!
+  const drawNamePill = (cxP, cyP, txt, fsP, maxW, inkP) => {
+    const padX = fsP * 0.52;
+    const maxCh = Math.max(3, Math.floor(Math.max(fsP * 2, maxW - padX * 2) / (fsP * 0.56)));
+    const t = txt.length > maxCh ? txt.slice(0, maxCh - 1) + "…" : txt;
+    const bw = Math.min(maxW, Math.max(fsP * 2.2, t.length * fsP * 0.56 + padX * 2));
+    const bh = fsP * 1.24;
+    const rr = r2(Math.min(bh * 0.25, 1.1));
+    return `<rect x="${r2(cxP - bw / 2)}" y="${r2(cyP - bh / 2)}" width="${r2(bw)}" height="${r2(bh)}" rx="${rr}" fill="${pillFill}" stroke="${pillStroke}" stroke-width="${pillSw}"/>`
+      + `<text x="${r2(cxP)}" y="${r2(cyP + fsP * 0.34)}" text-anchor="middle" font-size="${fsP}" fill="${inkP}" font-weight="${FW}">${esc(t)}</text>`;
+  };
+
+  // Helper: render Single-Line Side-by-Side `[ Name Pill ]  W × H` (used for narrow horizontal & vertical strips!)
+  const drawInlineStrip = (cxS, cyS, spanLen, spanThick, labelTxt, dimPairTxt, extraTxt, inkP) => {
+    const clearThick = Math.max(1.6, spanThick - uniSw * 1.25);
+    const sFs = fitFs(clearThick * 0.74);
+    const padX = sFs * 0.48;
+    const gap = sFs * 0.75;
+    const maxUsable = Math.max(6, spanLen - 1.4);
+
+    // Measure components cleanly
+    let lblT = labelTxt;
+    const dimW = dimPairTxt.length * sFs * 0.58;
+    const extStr = extraTxt ? ("· " + extraTxt) : "";
+    const extW = extStr ? (extStr.length * sFs * 0.54 + gap) : 0;
+    let badgeW = Math.max(sFs * 2.2, lblT.length * sFs * 0.56 + padX * 2);
+
+    const showExt = extStr && (badgeW + gap + dimW + extW <= maxUsable);
+    const availForBadge = maxUsable - dimW - gap - (showExt ? extW : 0);
+    if (badgeW > availForBadge && availForBadge > sFs * 2) {
+      const maxCh = Math.max(3, Math.floor((availForBadge - padX * 2) / (sFs * 0.56)));
+      lblT = lblT.length > maxCh ? lblT.slice(0, maxCh - 1) + "…" : lblT;
+      badgeW = Math.min(availForBadge, Math.max(sFs * 2.0, lblT.length * sFs * 0.56 + padX * 2));
     }
-  });
+
+    const totalW = (showExt ? extW : 0) + dimW + gap + badgeW;
+    const startX = cxS - totalW / 2;
+    let xCur = startX;
+    let out = "";
+
+    // Optional extra note (edge/groove) on far left
+    if (showExt) {
+      const eSpan = extW - gap;
+      out += `<text x="${r2(xCur + eSpan / 2)}" y="${r2(cyS + sFs * 0.34)}" text-anchor="middle" font-size="${r2(sFs * 0.92)}" fill="${inkP}" font-weight="${FW}">${esc(extStr)}</text>`;
+      xCur += extW;
+    }
+
+    // Dimensions (`W × H`) right next to the highlighted name pill!
+    out += `<text x="${r2(xCur + dimW / 2)}" y="${r2(cyS + sFs * 0.34)}" text-anchor="middle" font-size="${sFs}" fill="${inkP}" font-weight="${FW}" direction="ltr">${esc(dimPairTxt)}</text>`;
+    xCur += dimW + gap;
+
+    // Highlighted Piece Name Pill on the right (natural Arabic reading order: [ قطعة 12 ]  156 × 3)
+    const bh = Math.min(clearThick * 0.92, sFs * 1.22);
+    const rr = r2(Math.min(bh * 0.25, 0.9));
+    out += `<rect x="${r2(xCur)}" y="${r2(cyS - bh / 2)}" width="${r2(badgeW)}" height="${r2(bh)}" rx="${rr}" fill="${pillFill}" stroke="${pillStroke}" stroke-width="${pillSw}"/>`;
+    out += `<text x="${r2(xCur + badgeW / 2)}" y="${r2(cyS + sFs * 0.34)}" text-anchor="middle" font-size="${sFs}" fill="${inkP}" font-weight="${FW}">${esc(lblT)}</text>`;
+    return out;
+  };
+
+  let rects = "";
 
   // Placed pieces
   sh.placed.forEach((it, pi) => {
     const [rawFill, rawInk] = unitColor(it.p.unit);
     const fillC = isBW ? "#FFFFFF" : rawFill;
     const inkC = isBW ? "#000000" : rawInk;
-    const strokeW = isBW ? "0.85" : "0.65";
-    const rx = padL + it.x, ry = padT + it.y;
-    const cx = rx + it.w / 2, cy = ry + it.h / 2;
-    const minD = Math.min(it.w, it.h);
-    const baseFs = Math.max(2.4, Math.min(5.6, minD * 0.22, it.w * 0.11));
-    const fs = Math.max(1.8, Math.min(8.8, baseFs * fScale));
-    const dimTxt = `${r1(it.w)} × ${r1(it.h)}${it.rotated ? " ↻" : ""}`;
-    const shortLbl = `${it.p.unit} - ${it.p.name}`.trim();
 
-    const grvRes = renderGrooveLinesSvg(rx, ry, it.w, it.h, it.rotated, it.p.ops || [], isBW);
+    // Apply exact 90° CCW transform if board was auto-rotated to landscape
+    const lx = rotBoard ? it.y : it.x;
+    const ly = rotBoard ? (rawL - (it.x + it.w)) : it.y;
+    const pw = rotBoard ? it.h : it.w;
+    const ph = rotBoard ? it.w : it.h;
+    const rx = padL + lx, ry = padT + ly;
+    const cx = rx + pw / 2, cy = ry + ph / 2;
 
-    // Edge-aligned technical dimensions (Length along Top edge, Width along Left edge)
-    const showEdgeDims = it.w >= 16 && it.h >= 12;
-    const edgeDimFs = Math.max(2.2, Math.min(4.6, minD * 0.17, it.w * 0.09) * Math.min(1.25, Math.max(0.75, fScale)));
-    let edgeDimSvg = "";
-    if (showEdgeDims) {
-      const topOff = grvRes.edges.top > 0 ? Math.min(it.h * 0.34, grvRes.edges.top + edgeDimFs + 0.9) : (edgeDimFs + 1.0);
-      edgeDimSvg += `<text x="${r2(cx)}" y="${r2(ry + topOff)}" text-anchor="middle" font-size="${r2(edgeDimFs)}" fill="${isBW ? "#000000" : "#1E293B"}" font-weight="700" direction="ltr">${r1(it.w)}</text>`;
-      const leftOff = grvRes.edges.left > 0 ? Math.min(it.w * 0.34, grvRes.edges.left + edgeDimFs + 0.9) : (edgeDimFs + 1.0);
-      const lx = r2(rx + leftOff), ly = r2(cy);
-      edgeDimSvg += `<text x="${lx}" y="${ly}" text-anchor="middle" font-size="${r2(edgeDimFs)}" fill="${isBW ? "#000000" : "#1E293B"}" font-weight="700" direction="ltr" transform="rotate(-90 ${lx} ${ly})">${r1(it.h)}</text>`;
-    }
+    const grvRes = renderGrooveLinesSvg(rx, ry, pw, ph, it.rotated, it.p.ops || [], isBW, u * lwMult, uniSw, rotBoard);
 
-    // Center technical info stack:
-    // Distinct edge banding (`شريط: ...`) is boxed and NEVER silently clipped!
+    const rawUnit = String(it.p.unit || "").trim();
+    const rawName = String(it.p.name || "").trim();
+    const isGenericManual = !rawUnit || rawUnit === "قطعة خاصة";
+    const pieceLabel = showDesc
+      ? (isGenericManual ? rawName : (rawName ? `${rawUnit} - ${rawName}` : rawUnit))
+      : (isGenericManual ? rawName : rawUnit);
+
+    const wTxt = String(r1(pw));
+    const hTxt = String(r1(ph));
+
     const hasDiffEdge = !!(it.p.edgeDiff && it.p.edgeWood && it.p.edgeWood !== EDGE_NONE);
     const hasCustomSides = !!(it.p.edgeWood && it.p.edgeWood !== EDGE_NONE && it.p.edgeSides && it.p.edgeSides !== "4");
     const isExplicitNoEdge = (it.p.edgeWood === EDGE_NONE || it.p.edgeSides === "none") && shEdge.bandedCount > 0;
 
-    let edgeLineObj = null;
+    const extraLines = [];
     if (hasDiffEdge || hasCustomSides) {
       const sTag = hasCustomSides ? ` (${edgeSidesShort(it.p.edgeSides)})` : "";
       const eTxt = hasDiffEdge ? `شريط: ${it.p.edgeWood}${sTag}` : `شريط${sTag}`;
-      edgeLineObj = { txt: eTxt, color: isBW ? "#000000" : "#9A3412", weight: "800", sz: fs * 0.85, ltr: false, boxed: hasDiffEdge };
+      extraLines.push({ txt: eTxt, color: isBW ? "#000000" : "#9A3412", boxed: hasDiffEdge });
     } else if (isExplicitNoEdge) {
-      edgeLineObj = { txt: "بدون شريط", color: isBW ? "#222222" : "#64748B", weight: "700", sz: fs * 0.78, ltr: false, boxed: false };
+      extraLines.push({ txt: "بدون شريط", color: isBW ? "#222222" : "#64748B", boxed: false });
     }
-
-    const opLines = [];
     (it.p.ops || []).forEach((op) => {
-      if (op.opType === "groove") {
-        opLines.push({ txt: `مفحار ${r1(op.opDist)} (${opSideShort(op.opSide)})`, color: isBW ? "#000000" : "#B45309", weight: "700", sz: fs * 0.84, ltr: false });
-      } else if (op.opType === "led") {
-        opLines.push({ txt: `مفحار ليد ${r1(op.opDist)} (${opSideShort(op.opSide)})`, color: isBW ? "#000000" : "#6D28D9", weight: "700", sz: fs * 0.84, ltr: false });
-      } else if (op.opType === "glass") {
-        opLines.push({ txt: `مفحار زجاج ${r1(op.opDist)} (${opSideShort(op.opSide)})`, color: isBW ? "#000000" : "#0369A1", weight: "700", sz: fs * 0.84, ltr: false });
-      }
+      if (op.opType === "groove") extraLines.push({ txt: `مفحار ${r1(op.opDist)} (${opSideShort(op.opSide)})`, color: isBW ? "#000000" : "#B45309", boxed: false });
+      else if (op.opType === "led") extraLines.push({ txt: `ليد ${r1(op.opDist)} (${opSideShort(op.opSide)})`, color: isBW ? "#000000" : "#6D28D9", boxed: false });
+      else if (op.opType === "glass") extraLines.push({ txt: `مفحار زجاج ${r1(op.opDist)} (${opSideShort(op.opSide)})`, color: isBW ? "#000000" : "#0369A1", boxed: false });
     });
-
-    const lines = [
-      { txt: shortLbl, color: inkC, weight: "700", sz: fs, ltr: false },
-      { txt: dimTxt, color: isBW ? "#000000" : "#0F172A", weight: "700", sz: fs * 0.92, ltr: true }
-    ];
-    if (edgeLineObj) lines.push(edgeLineObj);
-    opLines.forEach((o) => lines.push(o));
-
-    const innerTop = showEdgeDims ? (edgeDimFs + 3.0) : 1.2;
-    const innerLeft = showEdgeDims ? (edgeDimFs + 3.0) : 1.2;
-    const availH = Math.max(0, it.h - innerTop - 1.4);
-    const availW = Math.max(6, it.w - innerLeft - 2.0);
-    let lineH = fs * 1.18;
-    let maxLines = Math.floor(availH / Math.max(1.5, lineH));
-    const centerCx = showEdgeDims ? (rx + innerLeft + availW / 2) : cx;
-    const centerCy = showEdgeDims ? (ry + innerTop + availH / 2) : cy;
-
-    // Smart auto-fit: if distinct edge or groove would be clipped, merge name+dims into 1 line or compress spacing slightly!
-    let renderLines = lines;
-    if (maxLines >= 2 && renderLines.length > maxLines) {
-      const merged = [
-        { txt: `${shortLbl} (${dimTxt})`, color: inkC, weight: "700", sz: fs * 0.9, ltr: false },
-        ...renderLines.slice(2)
-      ];
-      renderLines = merged;
-      if (renderLines.length > maxLines && availH > 4) {
-        const shrink = Math.max(0.68, (availH * 0.92) / (renderLines.length * lineH));
-        lineH = lineH * shrink;
-        renderLines = renderLines.map((ln) => ({ ...ln, sz: Math.max(1.65, ln.sz * shrink) }));
-        maxLines = Math.floor(availH / Math.max(1.4, lineH));
-      }
-    }
+    const extraInline = extraLines.map((x) => x.txt).join(" · ");
 
     rects += `<g class="svg-pc" data-svg-wood="${esc(woodName)}" data-svg-sh="${sh.index - 1}" data-svg-pi="${pi}">`;
-    rects += `<rect x="${r2(rx)}" y="${r2(ry)}" width="${r2(it.w)}" height="${r2(it.h)}" fill="${fillC}" stroke="${inkC}" stroke-width="${strokeW}" rx="${isBW ? "0" : "0.4"}"/>`;
+    rects += `<rect x="${r2(rx)}" y="${r2(ry)}" width="${r2(pw)}" height="${r2(ph)}" fill="${fillC}" stroke="${inkC}" stroke-width="${uniSw}"/>`;
     rects += grvRes.svg;
-    rects += edgeDimSvg;
 
-    if (it.w >= 8 && it.h >= 3.8) {
-      if (maxLines >= 2) {
-        const shown = renderLines.slice(0, Math.min(renderLines.length, maxLines));
-        const totalH = shown.length * lineH;
-        const startY = centerCy - totalH / 2 + lineH * 0.72;
-        shown.forEach((ln, li) => {
-          const maxCh = Math.max(4, Math.floor((availW - (ln.boxed ? 2.4 : 0)) / (ln.sz * 0.54)));
-          const t = ln.txt.length > maxCh ? ln.txt.slice(0, maxCh - 1) + "…" : ln.txt;
-          const ty = startY + li * lineH;
-          if (ln.boxed) {
-            const bw = Math.min(availW - 0.8, Math.max(10, t.length * ln.sz * 0.56 + 3.2));
-            const bh = ln.sz * 1.28;
-            rects += `<rect x="${r2(centerCx - bw / 2)}" y="${r2(ty - ln.sz * 0.92)}" width="${r2(bw)}" height="${r2(bh)}" fill="${isBW ? "#F1F5F9" : "#FFF7ED"}" stroke="${isBW ? "#000000" : "#9A3412"}" stroke-width="0.45" rx="0.6"/>`;
-          }
-          rects += `<text x="${r2(centerCx)}" y="${r2(ty)}" text-anchor="middle" font-size="${r2(ln.sz)}" fill="${ln.color}" font-weight="${ln.weight}" ${ln.ltr ? 'direction="ltr"' : ""}>${esc(t)}</text>`;
-        });
+    const narrowLimit = uniFs * 2.55;
+    // Case 1: Narrow Horizontal Strip (e.g. 235×3, 180×6, 156×3) -> Single centered line `[ Piece Name ]  235 × 3`!
+    if (ph < narrowLimit && pw >= ph * 1.8 && pw >= 10) {
+      rects += drawInlineStrip(cx, cy, pw, ph, pieceLabel, `${wTxt} × ${hTxt}`, extraInline, inkC);
+    }
+    // Case 2: Narrow Vertical Strip (e.g. 3×156, 6×56.2, 10.7×36.2 on large board) -> Rotated single centered line `[ Piece Name ]  36.2 × 10.7`!
+    else if (pw < narrowLimit && ph >= pw * 1.8 && ph >= 10) {
+      rects += `<g transform="rotate(-90 ${r2(cx)} ${r2(cy)})">`;
+      rects += drawInlineStrip(cx, cy, ph, pw, pieceLabel, `${hTxt} × ${wTxt}`, extraInline, inkC);
+      rects += `</g>`;
+    }
+    // Case 3: Normal Pieces -> Bottom Edge = Horizontal Width (`wTxt`), Right Edge = Vertical Height (`hTxt`), Center = Highlighted Name Pill!
+    else if (pw >= 5.0 && ph >= 5.0) {
+      const dimFsW = fitFs(Math.min(ph * 0.34, (pw * 0.68) / Math.max(1.5, wTxt.length * 0.58)));
+      const rotHDim = (ph >= 13) && (ph >= hTxt.length * uniFs * 0.85);
+      const dimFsH = rotHDim
+        ? fitFs(Math.min(pw * 0.30, (ph * 0.68) / Math.max(1.5, hTxt.length * 0.58)))
+        : fitFs(Math.min(ph * 0.36, (pw * 0.26) / Math.max(1.5, hTxt.length * 0.58)));
+
+      // Bottom edge: horizontal width (`wTxt`)
+      const botPad = grvRes.edges.bottom > 0 ? Math.min(ph * 0.36, grvRes.edges.bottom + 0.85) : Math.max(0.75, dimFsW * 0.34);
+      const botY = r2(ry + ph - botPad);
+      rects += `<text x="${r2(cx)}" y="${botY}" text-anchor="middle" font-size="${dimFsW}" fill="${inkC}" font-weight="${FW}" direction="ltr">${wTxt}</text>`;
+
+      // Right edge: vertical height (`hTxt`)
+      const rightEdgeGap = grvRes.edges.right > 0 ? Math.min(pw * 0.36, grvRes.edges.right + 0.85) : Math.max(0.8, dimFsH * 0.42);
+      if (rotHDim) {
+        const rxDim = r2(rx + pw - rightEdgeGap - dimFsH * 0.28);
+        const ryDim = r2(cy);
+        rects += `<text x="${rxDim}" y="${ryDim}" text-anchor="middle" font-size="${dimFsH}" fill="${inkC}" font-weight="${FW}" direction="ltr" transform="rotate(-90 ${rxDim} ${ryDim})">${hTxt}</text>`;
       } else {
-        // Slim strip (e.g. 5–7 cm stretcher or narrow piece): ALWAYS preserve distinct edge banding!
-        const compactFs = Math.max(1.8, Math.min(fs, it.h * 0.54));
-        const opTag = (it.p.ops && it.p.ops.length)
-          ? " | " + it.p.ops.map((o) => (o.opType === "led" ? "ليد" : o.opType === "glass" ? "مفحار زجاج" : "مفحار") + " " + r1(o.opDist)).join("+")
-          : "";
-        const edgeTag = hasDiffEdge ? ` | شريط: ${it.p.edgeWood}` : (hasCustomSides ? ` | شريط (${edgeSidesShort(it.p.edgeSides)})` : (isExplicitNoEdge ? " | بدون شريط" : ""));
-        const fullStrip = `${dimTxt} | ${shortLbl}${edgeTag}${opTag}`;
-        const medStrip = `${dimTxt}${edgeTag}${opTag}`;
-        const minStrip = `${dimTxt}${edgeTag}`;
-        const maxCh = Math.max(4, Math.floor((it.w - 2) / (compactFs * 0.53)));
-        const t = fullStrip.length <= maxCh ? fullStrip : (medStrip.length <= maxCh ? medStrip : (minStrip.length <= maxCh ? minStrip : dimTxt));
-        rects += `<text x="${r2(cx)}" y="${r2(cy + compactFs * 0.34)}" text-anchor="middle" font-size="${r2(compactFs)}" fill="${inkC}" font-weight="700">${esc(t)}</text>`;
+        const rxDim = r2(rx + pw - rightEdgeGap);
+        const ryDim = r2(cy + dimFsH * 0.34);
+        rects += `<text x="${rxDim}" y="${ryDim}" text-anchor="end" font-size="${dimFsH}" fill="${inkC}" font-weight="${FW}" direction="ltr">${hTxt}</text>`;
+      }
+
+      // Clean inner box avoiding bottom & right edge numbers
+      const resBot   = botPad + dimFsW + 0.55;
+      const resRight = rotHDim ? (rightEdgeGap + dimFsH + 0.55) : (rightEdgeGap + hTxt.length * dimFsH * 0.60 + 0.75);
+      const resTop   = grvRes.edges.top > 0 ? Math.min(ph * 0.3, grvRes.edges.top + 0.55) : 0.65;
+      const resLeft  = grvRes.edges.left > 0 ? Math.min(pw * 0.3, grvRes.edges.left + 0.55) : 0.65;
+
+      const availW = Math.max(2.4, pw - resRight - resLeft);
+      const availH = Math.max(2.4, ph - resBot - resTop);
+      const inCx = rx + resLeft + availW / 2;
+      const inCy = ry + resTop + availH / 2;
+
+      const isTallNarrow = (ph > pw * 1.85) && (pw < 24) && (ph >= 18);
+      if (isTallNarrow) {
+        const vFs = fitFs(Math.min(availW * 0.64, (availH * 0.84) / Math.max(3, pieceLabel.length * 0.54)));
+        rects += `<g transform="rotate(-90 ${r2(inCx)} ${r2(inCy)})">`;
+        if (!extraLines.length || availW < vFs * 2.5) {
+          rects += drawNamePill(inCx, inCy, pieceLabel, vFs, availH - 1.0, inkC);
+        } else {
+          const vLH = vFs * 1.35;
+          rects += drawNamePill(inCx, inCy - vLH * 0.45, pieceLabel, vFs, availH - 1.0, inkC);
+          const maxCh = Math.max(3, Math.floor((availH - 1.0) / (vFs * 0.54)));
+          const exT = extraInline.length > maxCh ? extraInline.slice(0, maxCh - 1) + "…" : extraInline;
+          rects += `<text x="${r2(inCx)}" y="${r2(inCy + vLH * 0.65)}" text-anchor="middle" font-size="${r2(vFs * 0.9)}" fill="${inkC}" font-weight="${FW}">${esc(exT)}</text>`;
+        }
+        rects += `</g>`;
+      } else {
+        let cFs = fitFs(Math.min(availH * 0.60, (availW * 0.88) / Math.max(3, pieceLabel.length * 0.54)));
+        const totalItems = 1 + extraLines.length;
+        let lineH = cFs * 1.36;
+        let maxL = Math.max(1, Math.floor(availH / Math.max(1.3, lineH)));
+        if (totalItems > maxL && availH > 4.2) {
+          const shrink = Math.max(0.68, (availH * 0.90) / (totalItems * lineH));
+          cFs = r2(Math.max(1.25, cFs * shrink));
+          lineH = cFs * 1.32;
+          maxL = Math.max(1, Math.floor(availH / Math.max(1.2, lineH)));
+        }
+        const shownExtra = extraLines.slice(0, Math.max(0, maxL - 1));
+        const totalH = (1 + shownExtra.length) * lineH;
+        const firstCy = inCy - totalH / 2 + lineH * 0.5;
+
+        // Highlighted piece name pill on line 1
+        rects += drawNamePill(inCx, firstCy, pieceLabel, cFs, availW - 0.6, inkC);
+
+        // Optional distinct edge / groove lines below
+        shownExtra.forEach((ln, idx) => {
+          const cyL = firstCy + (idx + 1) * lineH;
+          const maxCh = Math.max(3, Math.floor((availW - (ln.boxed ? 2.0 : 0.6)) / (cFs * 0.54)));
+          const t = ln.txt.length > maxCh ? ln.txt.slice(0, maxCh - 1) + "…" : ln.txt;
+          if (ln.boxed) {
+            const bw = Math.min(availW - 0.6, Math.max(8, t.length * cFs * 0.55 + 2.4));
+            const bh = cFs * 1.24;
+            rects += `<rect x="${r2(inCx - bw / 2)}" y="${r2(cyL - bh / 2)}" width="${r2(bw)}" height="${r2(bh)}" fill="${isBW ? "#FFFFFF" : "#FFF7ED"}" stroke="${isBW ? "#000000" : "#9A3412"}" stroke-width="${uniSw}" rx="0.4"/>`;
+          }
+          rects += `<text x="${r2(inCx)}" y="${r2(cyL + cFs * 0.34)}" text-anchor="middle" font-size="${cFs}" fill="${ln.color}" font-weight="${FW}">${esc(t)}</text>`;
+        });
       }
     }
     rects += `</g>`;
   });
 
   const trimRect = trm > 0
-    ? `<rect x="${r2(padL + trm)}" y="${r2(padT + trm)}" width="${r2(sL - 2 * trm)}" height="${r2(sW - 2 * trm)}" fill="none" stroke="${isBW ? "#000000" : "#DC2626"}" stroke-width="0.45" stroke-dasharray="2,2"/>`
+    ? `<rect x="${r2(padL + trm)}" y="${r2(padT + trm)}" width="${r2(sL - 2 * trm)}" height="${r2(sW - 2 * trm)}" fill="none" stroke="${isBW ? "#000000" : "#DC2626"}" stroke-width="${uniSw}" stroke-dasharray="2,2"/>`
     : "";
 
-  return `<svg viewBox="0 0 ${vw} ${vh}" xmlns="http://www.w3.org/2000/svg">
+  const patSz = r2(Math.max(2.6, 5.2 * u));
+  const hatchSw = r2(Math.max(0.20, uniSw * 0.58));
+  return `<svg viewBox="0 0 ${vw} ${vh}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
     <defs>
-      <pattern id="${patId}" width="5.5" height="5.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <line x1="0" y1="0" x2="0" y2="5.5" stroke="${isBW ? "#777777" : "#CBD5E1"}" stroke-width="${isBW ? "0.6" : "1.2"}"/>
+      <pattern id="${patId}" width="${patSz}" height="${patSz}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="${patSz}" stroke="${isBW ? "#94A3B8" : "#CBD5E1"}" stroke-width="${hatchSw}"/>
       </pattern>
     </defs>
-    <!-- Outer Technical Rulers -->
-    ${rulers}
-    <text x="${r2(padL + sL / 2)}" y="6.8" text-anchor="middle" font-size="5.6" fill="${rulerInk}" font-weight="700" direction="ltr">${sL} cm (طول اللوح / اتجاه العروق)</text>
-    <text x="6.5" y="${r2(padT + sW / 2)}" text-anchor="middle" font-size="5.6" fill="${rulerInk}" font-weight="700" transform="rotate(-90 6.5 ${r2(padT + sW / 2)})" direction="ltr">${sW} cm</text>
-    <!-- Sheet Outer Frame -->
-    <rect x="${padL}" y="${padT}" width="${sL}" height="${sW}" fill="${isBW ? "#FFFFFF" : "#F8FAFC"}" stroke="${isBW ? "#000000" : "#334155"}" stroke-width="${isBW ? "1.1" : "1"}"/>
+    ${outerDims}
+    <!-- Sheet Base: White + Full Diagonal Waste Hatching -->
+    <rect x="${padL}" y="${padT}" width="${sL}" height="${sW}" fill="#FFFFFF"/>
+    <rect x="${padL}" y="${padT}" width="${sL}" height="${sW}" fill="url(#${patId})" stroke="${isBW ? "#000000" : "#334155"}" stroke-width="${uniSw}"/>
     ${trimRect}
     ${rects}
+    <!-- Crisp Outer Frame on Top -->
+    <rect x="${padL}" y="${padT}" width="${sL}" height="${sW}" fill="none" stroke="${isBW ? "#000000" : "#334155"}" stroke-width="${uniSw}"/>
   </svg>`;
 }
 
@@ -3366,7 +3588,7 @@ function compute(p) {
     const withWaste = r3(net * (1 + S.waste));
     const boardsEst = net > 0 ? Math.ceil(withWaste / boardArea - 1e-9) : 0;
     const isGlass = w.cat === "زجاج";
-    const wOffcuts = (p.offcuts || []).filter((o) => o.wood === w.name && +o.qty > 0 && +o.len >= 10 && +o.wid >= 10);
+    const wOffcuts = (p.offcuts || []).filter((o) => o.wood === w.name && +o.qty > 0 && +o.len >= 3 && +o.wid >= 3);
     const cutPlan = (!isGlass && cnt > 0)
       ? optimizeCutPlan(rows, S.boardL, S.boardW, S.kerf ?? 0.4, S.trim ?? 0, DEEP_LEVEL[w.name] || 0, wOffcuts)
       : null;
@@ -3606,7 +3828,7 @@ const QUICK_ACC = [
 ];
 
 const DEFAULTS = {
-  settings: { T: 1.8, edge: 0.2, groove: 1.9, backT: 0.6, strip: 7, sinkStrip: 5, doorDedBH: 3.5, dropAdd: 2, touchDed: 1, oneDoorClr: 1, twoDoorClr: 1.5, slideClr: 2.5, slideClrHidden: 1.5, drawerH: 15, drawerGap: 0.5, boardW: 122, boardL: 244, waste: 0.15, kerf: 0.4, trim: 0, ledDist: 3, plinthH: 10, plinthRec: 0, fridgeVent: 15, addPlinthToArea: true, addPlinthToTallArea: false, svgFontScale: 100, cutTechBW: true, useActualBoards: true },
+  settings: { T: 1.8, edge: 0.2, groove: 1.9, backT: 0.6, strip: 7, sinkStrip: 5, doorDedBH: 3.5, dropAdd: 2, touchDed: 1, oneDoorClr: 1, twoDoorClr: 1.5, slideClr: 2.5, slideClrHidden: 1.5, drawerH: 15, drawerGap: 0.5, boardW: 122, boardL: 244, waste: 0.15, kerf: 0.4, trim: 0, ledDist: 3, plinthH: 10, plinthRec: 0, fridgeVent: 15, addPlinthToArea: true, addPlinthToTallArea: false, svgFontScale: 100, svgLineWeight: "med", cutShowDesc: false, cutTechBW: true, useActualBoards: true },
   woods: [
     { name: "كونتر أبيض عادي 18مم", kind: "كونتر أبيض عادي", rotate: "نعم", cat: "علب داخلية", price: 1650, notes: "الهيكل الداخلي والأرفف" },
     { name: "HPL ضلف (حدد اللون)", kind: "HPL", rotate: "لا", cat: "ضلف / واجهات", price: 2200, notes: "غيّر الاسم للون/الكود الفعلي" },
@@ -3758,6 +3980,8 @@ function fixProject(p) {
   if (p.settings.ledDist === undefined) p.settings.ledDist = 3;
   if (p.settings.svgFontScale === undefined) p.settings.svgFontScale = 100;
   if (p.settings.cutTechBW === undefined) p.settings.cutTechBW = true;
+  if (!p.settings.svgLineWeight) p.settings.svgLineWeight = "med";
+  if (p.settings.cutShowDesc === undefined) p.settings.cutShowDesc = false;
   if (p.settings.plinthH === undefined) p.settings.plinthH = 10;
   if (p.settings.plinthRec === undefined) p.settings.plinthRec = 0;
   if (p.settings.drawerGap === undefined) p.settings.drawerGap = 0.5;
@@ -3806,7 +4030,7 @@ function fixProject(p) {
 
 // ======================= الحالة والحفظ المحلي =======================
 const S = { ks: [], cur: null, tab: "materials", tpl: null, tplUpdated: 0, globalFormulas: {}, formulasUpdated: 0, deleted: {}, autoSaveFormulas: true };
-const UI = { exp: {}, cutWood: null, delArm: false, revFilter: 'all', revQuery: '', revClosed: {}, fGrp: 'all', fHl: null, docView: 'quote', stkWood: '__all', stkExpand: false, layView: 'elev', wallIdx: 0, wallMode: '2d', aiProposals: null, aiReplace: true };
+const UI = { exp: {}, cutWood: null, cutViewMode: 'single', cutSheetIdx: 0, delArm: false, revFilter: 'all', revQuery: '', revClosed: {}, fGrp: 'all', fHl: null, docView: 'quote', stkWood: '__all', stkExpand: false, layView: 'elev', wallIdx: 0, wallMode: '2d', aiProposals: null, aiReplace: true };
 const HIST = { undo: [], redo: [], max: 40, lastInputTs: 0 };
 let toastT = null;
 let res = null;
@@ -3935,7 +4159,7 @@ function updateSyncUI(state, msg) {
 
 function buildSyncPayload() {
   return {
-    version: 26,
+    version: 31,
     updatedAt: Date.now(),
     kitchens: S.ks.map((x) => ({ id: x.id, updated: +x.updated || 0, project: x.project })),
     deleted: S.deleted || {},
@@ -4070,7 +4294,7 @@ function persistAll(skipCloud) {
   if (!skipCloud) scheduleCloudSync();
   if (window.pywebview && window.pywebview.api && window.pywebview.api.save_store) {
     const dbStr = JSON.stringify({
-      version: 26, kitchens: payload, deleted: S.deleted || {},
+      version: 31, kitchens: payload, deleted: S.deleted || {},
       template: S.tpl || null, tplUpdated: S.tplUpdated || 0,
       globalFormulas: S.globalFormulas || {}, formulasUpdated: S.formulasUpdated || 0,
       cloud: { url: CLOUD.url, pin: CLOUD.pin, autoSync: CLOUD.autoSync, lastSync: CLOUD.lastSync }
@@ -4323,27 +4547,50 @@ function offcutsManagerHtml(p, filterWood) {
   const shown = filterWood ? allOffs.filter((x) => x.o.wood === filterWood) : allOffs;
   const totalQty = shown.reduce((s, x) => s + Math.max(0, +x.o.qty || 0), 0);
   const totalM2 = r2(shown.reduce((s, x) => s + ((+x.o.len || 0) * (+x.o.wid || 0) / 10000) * Math.max(0, +x.o.qty || 0), 0));
+  const flippedCount = shown.filter(({ o }) => (+o.wid || 0) > (+o.len || 0) + 0.05).length;
 
   // Build map of used offcut IDs from current cutPlans
   const usedMap = {};
   (res?.byWood || []).forEach((bw) => {
     Object.entries(bw.cutPlan?.usedOffcutIds || {}).forEach(([oid, cnt]) => { usedMap[oid] = (usedMap[oid] || 0) + cnt; });
   });
+  const allPieces = res?.pieces || [];
 
   const rows = shown.map(({ o, oi }) => {
     const usedCnt = usedMap[o.id || ("o" + oi)] || 0;
     const qty = Math.max(0, +o.qty || 0);
-    const stTag = usedCnt > 0
-      ? `<span class="tag cutl">مستغلة (${usedCnt}/${qty}) ✓</span>`
-      : `<span class="cutnote">متاحة</span>`;
+    const oL = +o.len || 0, oW = +o.wid || 0;
+
+    let stTag = `<span class="cutnote">متاحة</span>`;
+    if (usedCnt > 0) {
+      stTag = `<span class="tag cutl">مستغلة (${usedCnt}/${qty}) ✓</span>`;
+    } else if (oL < 3 || oW < 3) {
+      stTag = `<span class="tag grv">أقل من 3 سم (مُهملة)</span>`;
+    } else {
+      // Smart check: could pieces of this wood fit on this offcut if swapped/rotated?
+      let rotFitCnt = 0;
+      allPieces.forEach((x) => {
+        if (x.wood !== o.wood || !(x.qty > 0)) return;
+        const fitsStrict = (x.len <= oL + 1e-4 && x.wid <= oW + 1e-4);
+        const fitsSwapped = (x.wid <= oL + 1e-4 && x.len <= oW + 1e-4);
+        if (!fitsStrict && fitsSwapped) rotFitCnt += (+x.qty || 1);
+      });
+      if (rotFitCnt > 0) {
+        stTag = `<span class="off-hint" title="هناك قطع من نفس الخامة تركب على هذه الفضلة بمجرد عكس اتجاهها أو تفعيل التدوير"><span>تصلح لـ <b>${rotFitCnt}</b> قطعة لو عكست الاتجاه</span><button class="btn sm" data-act="swapoff" data-i="${oi}">عكس ⇄</button></span>`;
+      }
+    }
+
     return `<tr>
       ${filterWood ? "" : `<td><select class="in w4" data-p="offcuts.${oi}.wood" data-t="s" data-rechange="1">${offcutWoodOpts(o.wood)}</select></td>`}
       <td><input class="in num w2" type="number" step="any" data-p="offcuts.${oi}.len" data-t="n" data-rechange="1" value="${esc(o.len)}"></td>
       <td><input class="in num w2" type="number" step="any" data-p="offcuts.${oi}.wid" data-t="n" data-rechange="1" value="${esc(o.wid)}"></td>
       <td><input class="in num w1" type="number" step="1" min="1" data-p="offcuts.${oi}.qty" data-t="n" data-rechange="1" value="${esc(o.qty)}"></td>
       <td><input class="in t w4" type="text" data-p="offcuts.${oi}.note" data-t="s" value="${esc(o.note || "")}" placeholder="مثلاً: باقي مشروع سابق"></td>
-      <td class="ro">${stTag}</td>
-      <td><button class="x" data-act="del" data-arr="offcuts" data-i="${oi}" title="حذف الفضلة">✕</button></td>
+      <td class="c">${stTag}</td>
+      <td style="white-space:nowrap">
+        <button class="btn sm swap-btn" data-act="swapoff" data-i="${oi}" title="عكس الطول والعرض (تغيير اتجاه العروق) ⇄">⇄</button>
+        <button class="x" data-act="del" data-arr="offcuts" data-i="${oi}" title="حذف الفضلة">✕</button>
+      </td>
     </tr>`;
   }).join("");
 
@@ -4356,12 +4603,15 @@ function offcutsManagerHtml(p, filterWood) {
       <div>
         <b style="font-size:14px">${titleTxt}</b>
         ${totalQty > 0 ? `<span class="tag offc" style="margin-inline-start:6px">${totalQty} فضلة · ${nf(totalM2, 2)} م²</span>` : ""}
-        <div class="cutnote">أضف هنا أي فضلة أو فرخ ناقص متاح عندك في الورشة بمقاسه ونوع خشبه، ومحرك التقطيع هيقص منها <b>أولاً</b> قبل ما يحسبلك ألواح جديدة للشراء.</div>
+        <div class="cutnote">أضف هنا أي فضلة متاحة من أول <b>3 سم</b> فأكبر، ومحرك التقطيع هيقص منها <b>أولاً</b>. تذكير: خانة <b>الطول</b> هي اتجاه العروق (الموازي لـ 244 سم) وتقدر تعكس أي فضلة بضغطة <b>⇄</b>.</div>
       </div>
-      <button class="btn pri sm" data-act="addoffcut" data-w="${esc(filterWood || "")}">+ إضافة فضلة متاحة</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        ${flippedCount > 0 ? `<button class="btn sm" data-act="normoff" data-w="${esc(filterWood || "")}" title="يبدّل الطول والعرض في كل فضلة عرضها أكبر من طولها لتوحيد اتجاه العروق">توحيد اتجاه الفضلات (الطول ≥ العرض) ⇄</button>` : ""}
+        <button class="btn pri sm" data-act="addoffcut" data-w="${esc(filterWood || "")}">+ إضافة فضلة متاحة</button>
+      </div>
     </div>
     ${shown.length ? `<div class="tw"><table>
-      <thead><tr>${filterWood ? "" : "<th>نوع الخشب / الخامة</th>"}<th class="n">الطول (سم)</th><th class="n">العرض (سم)</th><th class="n">العدد</th><th>ملاحظة</th><th class="n">الحالة</th><th></th></tr></thead>
+      <thead><tr>${filterWood ? "" : "<th>نوع الخشب / الخامة</th>"}<th class="n">الطول (سم)</th><th class="n">العرض (سم)</th><th class="n">العدد</th><th>ملاحظة</th><th>الحالة والتنبيهات</th><th></th></tr></thead>
       <tbody>${rows}</tbody>
     </table></div>` : `<div class="cutnote">مفيش فضلات مسجلة حالياً — اضغط <b>+ إضافة فضلة متاحة</b> لو عندك بواقي ألواح عايز تقطع منها الأول.</div>`}
   </div>`;
@@ -4899,7 +5149,7 @@ function tUnits(p) {
         </div>`).join("")}
       </div></td>
       <td>${inp(`manual.${i}.note`, m.note, { t: 1, w: "w2" })}</td>
-      <td><button class="x" data-act="del" data-arr="manual" data-i="${i}" title="حذف">✕</button></td></tr>`).join("");
+      <td style="white-space:nowrap"><button class="btn sm swap-btn" data-act="swapman" data-i="${i}" title="عكس الطول والعرض (اتجاه العروق) ⇄">⇄</button> <button class="x" data-act="del" data-arr="manual" data-i="${i}" title="حذف">✕</button></td></tr>`).join("");
 
   const empty = (n, c) => `<tr><td colspan="${c}" class="empty" style="padding:22px">${n}</td></tr>`;
   return `<div id="warn"></div>
@@ -4927,7 +5177,7 @@ function tUnits(p) {
   <h2>قطع خاصة <small>فواصل، جوانب ثلاجة، ظهر TV، أي قطعة بمقاسها المباشر.</small></h2>
   <div class="tw"><table><thead><tr><th>كود / اسم الوحدة</th><th>اسم القطعة</th><th class="n">العدد</th><th class="n">الطول</th><th class="n">العرض</th><th>الخامة</th><th>التدوير</th><th>نوع الشريط</th><th>مفحار / ليد (الضلع والبعد)</th><th>ملاحظة</th><th></th></tr></thead>
   <tbody>${mrows || empty("مفيش قطع خاصة.", 11)}</tbody></table></div>
-  <div class="addrow"><button class="btn sm" data-act="add" data-arr="manual">+ قطعة خاصة</button></div>
+  <div class="addrow"><button class="btn sm" data-act="add" data-arr="manual">+ قطعة خاصة</button>${(p.manual || []).some((m) => (+m.wid || 0) > (+m.len || 0) + 0.05) ? `<button class="btn sm" data-act="normman" title="يبدّل الطول والعرض في القطع الخاصة التي عرضها أكبر من طولها لتوحيد اتجاه العروق مع اللوح">توحيد اتجاه القطع الخاصة (الطول ≥ العرض) ⇄</button>` : ""}</div>
   <div class="step-bar">
     <span class="cutnote">خلّصت إدخال الوحدات؟ راجع كل وحدة بعناصرها ومقاساتها وخشبها وإكسسواراتها قبل القص.</span>
     <button class="btn pri" data-act="tab" data-tab="review">التالي: 3. مراجعة الوحدات ←</button>
@@ -6247,29 +6497,80 @@ function tReview(p) {
 
 // ---------- 3. القص والإفراد ----------
 function cutRows(wood) { return res.pieces.filter((x) => wood === "__all" || x.wood === wood); }
-function renderWoodCutMaps(w, isLastWood) {
-  const plan = w.cutPlan;
-  if (!plan || !plan.sheets.length) return "";
+function renderCuttingBoardViewer(woodList, isAllMode) {
   const p = P();
   const isBW = p?.settings?.cutTechBW !== false;
-  const offTxt = plan.largestOffcut ? `${r1(plan.largestOffcut.w)} × ${r1(plan.largestOffcut.h)} سم` : "—";
-  const unplacedAlert = plan.unplaced.length
-    ? `<div class="alert err"><b>قطع أكبر من مقاس اللوح الصافي (${r1(plan.sheetL - 2*plan.trim)}×${r1(plan.sheetW - 2*plan.trim)}):</b><span>${plan.unplaced.map((x) => `${x.unit} ${x.name} (${x.len}×${x.wid})`).join("، ")}</span></div>`
-    : "";
+  const fScale = p?.settings?.svgFontScale ?? 100;
+  const viewMode = UI.cutViewMode || "single"; // "single" | "grid"
 
-  const totalOfWood = plan.sheets.length;
-  const cards = plan.sheets.map((sh, sIdx) => {
+  // Flatten all sheets across selected wood(s) into a single navigable list!
+  const entries = [];
+  const unplacedAlerts = [];
+  (woodList || []).forEach((w) => {
+    const plan = w?.cutPlan;
+    if (!plan || !plan.sheets.length) return;
+    if (plan.unplaced.length) {
+      unplacedAlerts.push(`<div class="alert err"><b>قطع أكبر من مقاس اللوح الصافي (${esc(w.name)}):</b><span>${plan.unplaced.map((x) => `${x.unit} ${x.name} (${x.len}×${x.wid})`).join("، ")}</span></div>`);
+    }
+    plan.sheets.forEach((sh) => {
+      entries.push({ w, plan, sh });
+    });
+  });
+
+  if (!entries.length) return unplacedAlerts.join("");
+
+  const total = entries.length;
+  if (UI.cutSheetIdx < 0 || UI.cutSheetIdx >= total) UI.cutSheetIdx = 0;
+  const activeIdx = UI.cutSheetIdx;
+  const curEntry = entries[activeIdx];
+
+  // Build quick-jump pills for EVERY board/offcut
+  const pillsHtml = entries.map((e, idx) => {
+    const sh = e.sh;
+    const shortName = sh.isOffcut ? `فضلة #${sh.labelNum}` : `لوح #${sh.labelNum}`;
+    const matPrefix = isAllMode ? `${e.w.name} · ` : "";
+    return `<button class="cut-pill ${idx === activeIdx ? "on" : ""} ${sh.isOffcut ? "is-off" : ""}" data-act="cutsh" data-si="${idx}" title="${esc(e.w.name)} — ${sh.sheetL}×${sh.sheetW} سم (${sh.placed.length} قطعة)">
+      <span>${esc(matPrefix + shortName)}</span>
+      <small>${sh.sheetL}×${sh.sheetW}</small>
+      <small>${sh.utilPct}%</small>
+    </button>`;
+  }).join("");
+
+  const navBarHtml = `<div class="cut-nav-box no-print">
+    <div class="cut-nav-top">
+      <div class="chips" style="margin:0">
+        <button class="chip" data-act="cutview" data-m="single" aria-pressed="${viewMode === "single"}">عرض لوح بلوح (مكبّر ومقروء)</button>
+        <button class="chip" data-act="cutview" data-m="grid" aria-pressed="${viewMode === "grid"}">عرض الشبكة (كل الألواح)</button>
+      </div>
+      ${viewMode === "single" ? `
+      <div style="display:inline-flex;align-items:center;gap:6px;margin-inline-start:6px">
+        <button class="btn sm" data-act="cutstep" data-d="-1" ${activeIdx <= 0 ? "disabled" : ""} title="اللوح السابق (سهم يمين)">→ السابق</button>
+        <span class="cut-nav-counter">لوح ${activeIdx + 1} من ${total}</span>
+        <button class="btn sm" data-act="cutstep" data-d="1" ${activeIdx >= total - 1 ? "disabled" : ""} title="اللوح التالي (سهم يسار)">التالي ←</button>
+      </div>` : `<span class="cutnote">إجمالي المعروض: <b>${total}</b> لوح / فضلة</span>`}
+      <span class="sp"></span>
+      <span class="cutnote">خوارزمية اللوح الحالي: <b>${esc(curEntry.plan.winner)}</b> (${curEntry.plan.strategiesTested} محاولة)</span>
+    </div>
+    ${viewMode === "single" ? `<div class="cut-pills">${pillsHtml}</div>` : ""}
+  </div>`;
+
+  // Render ALL cards (in single-mode, inactive cards get .scard-hidden on screen, but ALL print 1-per-page!)
+  const cardsHtml = entries.map((e, idx) => {
+    const { w, plan, sh } = e;
     const shOff = sh.maxOff ? `${r1(sh.maxOff.w)}×${r1(sh.maxOff.h)} سم` : "—";
-    const isLastCard = isLastWood && (sIdx === totalOfWood - 1);
+    const isLastCard = idx === total - 1;
+    const isHidden = viewMode === "single" && idx !== activeIdx;
     const sheetTitle = sh.isOffcut
       ? `فضلة قديمة #${sh.labelNum}`
-      : `لوح ${sh.labelNum} / ${plan.newSheetsCount || totalOfWood}`;
+      : `لوح ${sh.labelNum} / ${plan.newSheetsCount || plan.sheets.length}`;
     const shEdge = summarizeSheetEdges(sh, w.name);
+    const dispL = sh.sheetW > sh.sheetL + 0.05 ? sh.sheetW : sh.sheetL;
+    const dispW = sh.sheetW > sh.sheetL + 0.05 ? sh.sheetL : sh.sheetW;
 
-    return `<div class="scard ${isBW ? "scard-bw" : ""} ${isLastCard ? "last-sheet-card" : ""}">
+    return `<div class="scard ${isBW ? "scard-bw" : ""} ${isLastCard ? "last-sheet-card" : ""} ${isHidden ? "scard-hidden" : ""}">
       <div class="scard-hdr">
         <span class="scard-num">${sh.isOffcut ? `فضلة قديمة #${sh.labelNum}` : `لوح جديد #${sh.labelNum}`}</span>
-        <span class="tag ${sh.isOffcut ? "offc" : "type"}">${esc(w.name)} (${sh.sheetL}×${sh.sheetW})</span>
+        <span class="tag ${sh.isOffcut ? "offc" : "type"}">${esc(w.name)} (${dispL}×${dispW} سم)</span>
         ${shEdge.hasDiff ? `<span class="tag edg edg-hi">${esc(shEdge.badgeTxt)}</span>` : ""}
         ${sh.isOffcut && sh.offNote ? `<span class="cutnote">(${esc(sh.offNote)})</span>` : ""}
         <div class="scard-stat">
@@ -6280,25 +6581,19 @@ function renderWoodCutMaps(w, isLastWood) {
       </div>
       <div class="scard-tech-bar">
         <div><span class="tb-co">M.H DESIGN</span> · <span>${esc(p?.name || "مشروع")}</span></div>
-        <div class="tb-mat">نوع اللوح: ${esc(w.name)} (${sh.sheetL}×${sh.sheetW} سم) — الإجمالي: ${w.boards} لوح</div>
+        <div class="tb-mat">نوع اللوح: ${esc(w.name)} (${dispL}×${dispW} سم)</div>
         ${shEdge.hasDiff ? `<div class="tb-edge">${esc(shEdge.badgeTxt)}</div>` : ""}
         <div class="tb-num">${esc(sheetTitle)}</div>
       </div>
-      <div class="scard-svg">${renderSheetSvg(w.name, sh, plan, p?.settings?.svgFontScale ?? 100, isBW)}</div>
+      <div class="scard-svg">${renderSheetSvg(w.name, sh, plan, fScale, isBW)}</div>
       <div class="scard-foot">
-        <span><b>القطع:</b> ${sh.placed.length} | <b>صافي:</b> ${nf(sh.usedAreaM2, 2)} م² | <b>استغلال:</b> ${sh.utilPct}% | <b>هالك:</b> ${sh.wastePct}% | <b>أكبر فضلة:</b> ${shOff}${shEdge.footTxt ? ` | <b>الشريط:</b> ${esc(shEdge.footTxt)}` : ""}</span>
-        <span>منشار ${plan.kerf} سم · <b>---</b> مفحار · <b>···</b> ليد · <b>-·-</b> زجاج · <b>[شريط]</b> لون مختلف · <b>↻</b> مُدوّر</span>
+        <span><b>عدد القطع:</b> ${sh.placed.length} | <b>سلاح المنشار:</b> ${plan.kerf} سم${shEdge.footTxt ? ` | <b>الشريط:</b> ${esc(shEdge.footTxt)}` : ""}</span>
+        <span>${sh.placed.some((it) => it.p.ops && it.p.ops.length) ? `<b>---</b> مفحار · <b>···</b> ليد · <b>-·-</b> زجاج · ` : ""}المساحة المخططة = فضلة</span>
       </div>
     </div>`;
   }).join("");
 
-  return `${unplacedAlert}
-  <div class="opt-meta no-print">
-    <span class="tag cutl">تم اختبار ${plan.strategiesTested} طريقة رص</span>${plan.usedOffcutsCount > 0 ? `<span class="tag offc">تم استغلال ${plan.usedOffcutsCount} فضلة قديمة · ألواح جديدة للشراء: ${plan.newSheetsCount}</span>` : ""}
-    <span class="cutnote">أفضل خوارزمية: <b>${esc(plan.winner)}</b></span>
-    <span class="cutnote">· أكبر فضلة في آخر لوح: <b>${offTxt}</b></span>
-  </div>
-  <div class="sheet-grid">${cards}</div>`;
+  return `${unplacedAlerts.join("")}${navBarHtml}<div class="sheet-grid ${viewMode === "single" ? "single-mode" : ""}">${cardsHtml}</div>`;
 }
 
 function tCut(p) {
@@ -6307,7 +6602,7 @@ function tCut(p) {
   const rows = cutRows(UI.cutWood);
   const w = res.byWood.find((x) => x.name === UI.cutWood);
   const all = UI.cutWood === "__all";
-  const body = rows.map((x, i) => `<tr><td class="ro">${i + 1}</td><td class="ro num strong">${nf(x.len, 1)}</td><td class="ro num strong">${nf(x.wid, 1)}</td><td class="ro num strong">${x.qty}</td><td class="c">${pieceRotEditor(x.srcArr, x.srcIdx, x)}</td><td class="c">${esc(x.unit)}</td><td class="c">${esc(x.name)}</td>${all ? `<td class="c">${esc(x.wood)}</td>` : ""}<td class="c">${formatEdgeBadge(x)}</td><td class="c">${formatOpBadge(x.note)}</td><td class="ro num">${nf(x.area, 3)}</td><td class="ro num">${nf(x.edge, 2)}</td></tr>`).join("");
+  const body = rows.map((x, i) => `<tr><td class="ro">${i + 1}</td><td class="ro num strong">${nf(x.len, 1)}</td><td class="ro num strong">${nf(x.wid, 1)}${x.srcArr === "manual" ? `<button class="btn sm dim-swap-inline no-print" data-act="swapman" data-i="${x.srcIdx}" title="عكس الطول والعرض لهذه القطعة ⇄">⇄</button>` : ""}</td><td class="ro num strong">${x.qty}</td><td class="c">${pieceRotEditor(x.srcArr, x.srcIdx, x)}</td><td class="c">${esc(x.unit)}</td><td class="c">${esc(x.name)}</td>${all ? `<td class="c">${esc(x.wood)}</td>` : ""}<td class="c">${formatEdgeBadge(x)}</td><td class="c">${formatOpBadge(x.note)}</td><td class="ro num">${nf(x.area, 3)}</td><td class="ro num">${nf(x.edge, 2)}</td></tr>`).join("");
 
   const woodPlans = used.filter((x) => x.cutPlan && x.cutPlan.sheets.length);
   const totalRealBoards = used.reduce((a, x) => a + x.boards, 0);
@@ -6315,14 +6610,14 @@ function tCut(p) {
     ? r1((1 - woodPlans.reduce((a, x) => a + x.cutPlan.usedAreaM2, 0) / Math.max(0.001, woodPlans.reduce((a, x) => a + x.cutPlan.totalAreaM2, 0))) * 100)
     : 0;
   const mapsSection = all
-    ? woodPlans.map((x, idx) => `<div class="cut-wood-hdr"><span>${esc(x.name)} — ${x.boards === 0 && x.cutPlan?.usedOffcutsCount > 0 ? `0 لوح جديد (${x.cutPlan.usedOffcutsCount} فضلة مستغلة ✓)` : `${x.boards} لوح${x.cutPlan?.usedOffcutsCount > 0 ? ` + ${x.cutPlan.usedOffcutsCount} فضلة` : ""}`} (هالك فعلي ${x.wastePct}%)</span><span class="cutnote">${x.cnt} قطعة · ${nf(x.net, 2)} م²</span></div>${renderWoodCutMaps(x, idx === woodPlans.length - 1)}`).join("")
-    : (w && w.cutPlan ? renderWoodCutMaps(w, true) : (w && w.cat === "زجاج" ? `<div class="alert info">خامة «${esc(w.name)}» مصنفة كـ زجاج، لذلك لا تُرص على ألواح خشب 122×244.</div>` : ""));
+    ? renderCuttingBoardViewer(woodPlans, true)
+    : (w && w.cutPlan ? renderCuttingBoardViewer([w], false) : (w && w.cat === "زجاج" ? `<div class="alert info">خامة «${esc(w.name)}» مصنفة كـ زجاج، لذلك لا تُرص على ألواح خشب 122×244.</div>` : ""));
 
   const deepLvl = (!all && w) ? (DEEP_LEVEL[w.name] || 0) : 0;
   const summaryWoods = all ? woodPlans : (w && w.cutPlan ? [w] : []);
   const printSummaryBar = summaryWoods.length ? `<div class="cut-print-summary">
     <b>M.H DESIGN — ملخص الألواح (${all ? totalRealBoards : w.boards} لوح):</b>
-    ${summaryWoods.map((x) => { const de = summarizeWoodPlanEdges(x); return `<span class="cps-item">${esc(x.name)}: ${x.boards} لوح${de.length ? ` (شريط: ${esc(de.join(" + "))})` : ""}</span>`; }).join("")}
+    ${summaryWoods.map((x) => { const de = summarizeWoodPlanEdges(x); const offC = x.cutPlan?.usedOffcutsCount || 0; const bTxt = x.boards > 0 ? `${x.boards} لوح${offC > 0 ? ` + ${offC} فضلة` : ""}` : `${offC} فضلة قديمة`; return `<span class="cps-item">${esc(x.name)}: ${bTxt}${de.length ? ` (شريط: ${esc(de.join(" + "))})` : ""}</span>`; }).join("")}
   </div>` : "";
 
   return `${printSummaryBar}
@@ -6350,13 +6645,25 @@ function tCut(p) {
       <button class="btn sm" data-act="fontstep" data-d="10" style="padding:1px 7px">+</button>
       <b id="svgfontval" class="num" style="min-width:36px;text-align:center">${p.settings.svgFontScale ?? 100}%</b>
     </div>
+    <div class="font-ctrl" title="التحكم في وضوح وتخانة خطوط القطع والإطار">
+      <span>تخانة الخطوط:</span>
+      <select class="in" style="width:auto;padding:2px 6px;font-size:12px" data-p="settings.svgLineWeight" data-t="s" data-re="1">
+        <option value="thin" ${p.settings.svgLineWeight === "thin" ? "selected" : ""}>رفيع</option>
+        <option value="med" ${(!p.settings.svgLineWeight || p.settings.svgLineWeight === "med") ? "selected" : ""}>متوسط (واضح)</option>
+        <option value="thick" ${p.settings.svgLineWeight === "thick" ? "selected" : ""}>سميك (للطباعة)</option>
+      </select>
+    </div>
+    <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;padding-bottom:6px;cursor:pointer" title="الافتراضي إظهار رقم/كود القطعة فقط لتبسيط اللوحة للصنايعي">
+      <input type="checkbox" data-p="settings.cutShowDesc" data-t="b" data-re="1" ${p.settings.cutShowDesc ? "checked" : ""}>
+      <span>إظهار وصف القطعة</span>
+    </label>
     <span class="sp"></span>
     ${!all && w && w.cutPlan ? `<button class="btn" data-act="deepopt" data-w="${esc(w.name)}" title="يجرب +250 محاولة رص ذكية إضافية (3-مراحل + مقصّي) لأقل هدر">بحث أعمق لأقل هدر${deepLvl > 0 ? ` (+${deepLvl})` : ""}</button>` : ""}
     <button class="btn pri" data-act="printcut">طباعة الألواح (Landscape أبيض وأسود)</button>
   </div>
   <div class="svg-legend no-print">
     <b>دليل الرسم التكنيكال:</b>
-    <span class="lg-item"><b>الأرقام على الحافة العلوية واليسرى</b> = طول وعرض كل قطعة</span>
+    <span class="lg-item"><b>المقاس أسفل الضلع السفلي</b> = البُعد الأفقي · <b>المقاس على الضلع الأيمن</b> = البُعد الرأسي · <b>التهشير</b> = فضلة</span>
     <span class="lg-item"><span class="lg-line" style="border-top-color:#000"></span> <b>---</b> مفحار</span>
     <span class="lg-item"><span class="lg-line" style="border-top-style:dotted;border-top-color:#000"></span> <b>···</b> مفحار ليد</span>
     <span class="lg-item"><span class="lg-line" style="border-top-color:#000"></span> <b>-·-</b> مفحار زجاج</span>
@@ -7641,7 +7948,10 @@ async function act(el) {
   if (a === "add") { pushHistory("إضافة بند"); const arr = getPath(p, el.dataset.arr); arr.push(ARR_NEW[el.dataset.arr]()); touch(true); return; }
   if (a === "dupu") { const arr = getPath(p, el.dataset.arr), i = +el.dataset.i; pushHistory(`نسخ ${arr[i]?.code || "وحدة"}`); const c = clone(arr[i]); c.code = nextCode(arr, "وحدة"); arr.splice(i + 1, 0, c); UI.exp = {}; touch(true); return; }
   if (a === "del") { const arr = getPath(p, el.dataset.arr), idx = +el.dataset.i, lbl = arr[idx]?.code || arr[idx]?.desc || arr[idx]?.name || "عنصر"; pushHistory(`حذف ${lbl}`); arr.splice(idx, 1); UI.exp = {}; touch(true); showUndoToast(`تم حذف "${lbl}"`); return; }
-  if (a === "cutw") { UI.cutWood = el.dataset.w; renderTab(); return; }
+  if (a === "cutw") { UI.cutWood = el.dataset.w; UI.cutSheetIdx = 0; renderTab(); return; }
+  if (a === "cutview") { UI.cutViewMode = el.dataset.m || "single"; renderTab(); return; }
+  if (a === "cutsh") { UI.cutSheetIdx = Math.max(0, +el.dataset.si || 0); renderTab(); return; }
+  if (a === "cutstep") { UI.cutSheetIdx = Math.max(0, (UI.cutSheetIdx || 0) + (+el.dataset.d || 0)); renderTab(); return; }
   if (a === "revf") { UI.revFilter = el.dataset.f; renderTab(); return; }
   if (a === "revtog") { UI.revClosed[el.dataset.ref] = !UI.revClosed[el.dataset.ref]; renderTab(); return; }
   if (a === "revall") {
@@ -7841,6 +8151,56 @@ async function act(el) {
     p.offcuts.push({ id: uid(), wood: defW, len: 120, wid: 100, qty: 1, note: "" });
     OPT_CACHE.clear();
     touch(true); return;
+  }
+  if (a === "swapoff") {
+    const o = p.offcuts?.[+el.dataset.i];
+    if (!o) return;
+    pushHistory("عكس اتجاه فضلة");
+    const tmp = o.len; o.len = o.wid; o.wid = tmp;
+    OPT_CACHE.clear();
+    touch(true);
+    setStatus(`تم عكس الفضلة إلى ${o.len}×${o.wid} سم ✓`);
+    return;
+  }
+  if (a === "normoff") {
+    const fw = el.dataset.w || "";
+    let cnt = 0;
+    pushHistory("توحيد اتجاه الفضلات");
+    (p.offcuts || []).forEach((o) => {
+      if (fw && o.wood !== fw) return;
+      if ((+o.wid || 0) > (+o.len || 0) + 0.05) {
+        const tmp = o.len; o.len = o.wid; o.wid = tmp;
+        cnt++;
+      }
+    });
+    OPT_CACHE.clear();
+    touch(true);
+    setStatus(cnt ? `تم توحيد اتجاه ${cnt} فضلة (الطول ≥ العرض) ✓` : "كل الفضلات موحّدة بالفعل");
+    return;
+  }
+  if (a === "swapman") {
+    const m = p.manual?.[+el.dataset.i];
+    if (!m) return;
+    pushHistory(`عكس اتجاه ${m.name || m.code || "قطعة خاصة"}`);
+    const tmp = m.len; m.len = m.wid; m.wid = tmp;
+    OPT_CACHE.clear();
+    touch(true);
+    setStatus(`تم عكس القطعة إلى ${m.len}×${m.wid} سم ✓`);
+    return;
+  }
+  if (a === "normman") {
+    let cnt = 0;
+    pushHistory("توحيد اتجاه القطع الخاصة");
+    (p.manual || []).forEach((m) => {
+      if ((+m.wid || 0) > (+m.len || 0) + 0.05) {
+        const tmp = m.len; m.len = m.wid; m.wid = tmp;
+        cnt++;
+      }
+    });
+    OPT_CACHE.clear();
+    touch(true);
+    setStatus(cnt ? `تم توحيد اتجاه ${cnt} قطعة خاصة (الطول ≥ العرض) ✓` : "كل القطع الخاصة موحّدة بالفعل");
+    return;
   }
   if (a === "bulkrot") {
     const targetW = el.dataset.w, val = el.dataset.v;
@@ -8165,10 +8525,11 @@ async function exportXlsx() {
     ws.addRow(["الخامة", "رقم اللوح", "X (سم)", "Y (سم)", "الطول (سم)", "العرض (سم)", "مُدوّر؟", "الوحدة — القطعة", "نوع الشريط", "مفحار / تشغيل"]); hdr(ws, ws.rowCount);
     w.cutPlan.sheets.forEach((sh) => {
       sh.placed.forEach((it) => {
-        ws.addRow([w.name, `لوح #${sh.index}`, +it.x.toFixed(1), +it.y.toFixed(1), +it.w.toFixed(1), +it.h.toFixed(1), it.rotated ? "نعم ↻" : "لا", `${it.p.unit} - ${it.p.name}`, it.p.edgeWood, it.p.note]);
+        const shLbl = sh.isOffcut ? `فضلة #${sh.labelNum} (${sh.sheetL}×${sh.sheetW})` : `لوح جديد #${sh.labelNum} (${sh.sheetL}×${sh.sheetW})`;
+        ws.addRow([w.name, shLbl, +it.x.toFixed(1), +it.y.toFixed(1), +it.w.toFixed(1), +it.h.toFixed(1), it.rotated ? "نعم ↻" : "لا", `${it.p.unit} - ${it.p.name}`, it.p.edgeWood, it.p.note]);
       });
       const offStr = sh.maxOff ? `${r1(sh.maxOff.w)}×${r1(sh.maxOff.h)} سم` : "-";
-      const sumR = ws.addRow(["", `ملخص لوح #${sh.index}`, "", "", "", "", "", `القطع: ${sh.placed.length} | استغلال: ${sh.utilPct}% | هالك: ${sh.wastePct}%`, `أكبر فضلة: ${offStr}`, ""]);
+      const sumR = ws.addRow(["", sh.isOffcut ? `ملخص فضلة #${sh.labelNum} (${sh.sheetL}×${sh.sheetW})` : `ملخص لوح جديد #${sh.labelNum}`, "", "", "", "", "", `القطع: ${sh.placed.length} | استغلال: ${sh.utilPct}% | هالك: ${sh.wastePct}%`, `أكبر فضلة: ${offStr}`, ""]);
       sumR.font = { bold: true };
     });
     ws.addRow([]);
@@ -8256,7 +8617,7 @@ function renderSvgTipHtml(woodName, shIdx, pi) {
       <span class="ft-title">${esc(p.unit)} — ${esc(p.name)}</span>
       <span class="ft-badge ${it.rotated ? "mod" : ""}">${it.rotated ? "تم التدوير ↻" : "اتجاه طبيعي"}</span>
     </div>
-    <div class="ft-row"><span class="ft-lbl">المقاس على اللوح (لوح #${sh.index}):</span><span class="ft-calc">${r1(it.w)} × ${r1(it.h)} سم</span></div>
+    <div class="ft-row"><span class="ft-lbl">المقاس على ${sh.isOffcut ? `فضلة قديمة #${sh.labelNum}` : `لوح جديد #${sh.labelNum}`} (${sh.sheetL}×${sh.sheetW} سم):</span><span class="ft-calc">${r1(it.w)} × ${r1(it.h)} سم</span></div>
     <div class="ft-row"><span class="ft-lbl">الموقع (X, Y):</span><span class="ft-code">X: ${r1(it.x)} سم , Y: ${r1(it.y)} سم</span></div>
     <div class="ft-vars">
       <span><b>الخامة:</b> ${esc(p.wood)}</span>
@@ -8298,6 +8659,21 @@ window.addEventListener("scroll", hideTip, true);
 
 // ======================= اختصارات لوحة المفاتيح (Ctrl+Z تراجع / Ctrl+Y إعادة) =======================
 document.addEventListener("keydown", (e) => {
+  if (S.tab === "cut" && (UI.cutViewMode || "single") === "single" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const active = document.activeElement;
+    const isTyping = active && (active.tagName === "TEXTAREA" || active.tagName === "SELECT" || (active.tagName === "INPUT" && active.type !== "button"));
+    if (!isTyping && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      // RTL: ArrowLeft = Next sheet (+1), ArrowRight = Prev sheet (-1)
+      const delta = e.key === "ArrowLeft" ? 1 : -1;
+      const pills = document.querySelectorAll(".cut-pill");
+      if (pills.length > 1) {
+        e.preventDefault();
+        UI.cutSheetIdx = Math.max(0, Math.min(pills.length - 1, (UI.cutSheetIdx || 0) + delta));
+        renderTab();
+        return;
+      }
+    }
+  }
   if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
   const k = (e.key || "").toLowerCase();
   const isUndo = (k === "z" && !e.shiftKey) || e.code === "KeyZ" && !e.shiftKey;
