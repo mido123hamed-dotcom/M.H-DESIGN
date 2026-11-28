@@ -448,6 +448,16 @@ tr.row-new td{animation:rowFlash .9s ease-out}
   .wall3d-stage{height:320px}
   .save{font-size:11px}
 }
+
+/* v26: Per-Piece Rotation Controls + Upfront Offcuts Warehouse */
+.rot-sel{font-size:11.5px!important;padding:2px 5px!important;min-width:96px;border:1px solid var(--line)!important;background:var(--surface)!important;border-radius:5px;cursor:pointer}
+.rot-sel.rot-yes{border-color:var(--good)!important;background:var(--good-soft)!important;color:var(--good)!important;font-weight:700}
+.rot-sel.rot-no{border-color:var(--warn)!important;background:rgba(154,100,18,.12)!important;color:var(--warn)!important;font-weight:700}
+.offcut-card{border-inline-start:4px solid var(--wood)!important}
+.tag.rot-lock{background:rgba(154,100,18,.14);color:var(--warn);border:1px solid rgba(154,100,18,.35)}
+.tag.rot-free{background:var(--good-soft);color:var(--good);border:1px solid rgba(29,116,72,.3)}
+@media print{.rot-sel,.rot-bulk-bar{display:none!important}}
+
 @media print{.sync-btn,#installBtn{display:none!important}}
 
 @media print{
@@ -566,7 +576,7 @@ tr.row-new td{animation:rowFlash .9s ease-out}
     <div class="brand-wrap">
       <span class="brand-mark"></span>
       <div class="brand-txt">
-        <h1 class="brand">M.H DESIGN <span class="ver-pill">v25</span></h1>
+        <h1 class="brand">M.H DESIGN <span class="ver-pill">v26</span></h1>
         <span class="brand-eng">المهندس محمد حامد</span>
       </div>
     </div>
@@ -1199,6 +1209,7 @@ function standardPieces(u, S, formulas, proj) {
       edgeWood: eSides === "none" ? EDGE_NONE : ew,
       edgeSides: eSides,
       edgeOverride: ops[partKey]?.edgeWood || EDGE_INH,
+      rotOverride: ops[partKey]?.rot || "auto",
       opType: op.opType, opSide: op.opSide, opDist: op.opDist,
       extraOps: op.extraOps, ops: op.ops,
       opOverride: ops[partKey]?.opType || "auto",
@@ -1219,6 +1230,7 @@ function standardPieces(u, S, formulas, proj) {
       edgeWood: eSides === "none" ? EDGE_NONE : ew,
       edgeSides: eSides,
       edgeOverride: ops[partKey]?.edgeWood || EDGE_INH,
+      rotOverride: ops[partKey]?.rot || "auto",
       opType: op.opType, opSide: op.opSide, opDist: op.opDist,
       extraOps: op.extraOps, ops: op.ops,
       opOverride: ops[partKey]?.opType || "auto",
@@ -1360,6 +1372,7 @@ function cornerPieces(u, S, formulas, proj) {
       edgeWood: eSides === "none" ? EDGE_NONE : ew,
       edgeSides: eSides,
       edgeOverride: ops[partKey]?.edgeWood || EDGE_INH,
+      rotOverride: ops[partKey]?.rot || "auto",
       opType: op.opType, opSide: op.opSide, opDist: op.opDist,
       extraOps: op.extraOps, ops: op.ops,
       opOverride: ops[partKey]?.opType || "auto",
@@ -1487,6 +1500,7 @@ function customUnitPieces(u, S, formulas, proj) {
       edgeWood: eSides === "none" ? EDGE_NONE : ew,
       edgeSides: eSides,
       edgeOverride: it.edgeWood || EDGE_SAME,
+      rotOverride: it.rot || "auto",
       opType: op.opType, opSide: op.opSide, opDist: op.opDist,
       extraOps: op.extraOps, ops: op.ops,
       opOverride: it.opType || "none",
@@ -1535,6 +1549,7 @@ function manualPieces(m, S) {
     edgeWood: eSides === "none" ? EDGE_NONE : ew,
     edgeSides: eSides,
     edgeOverride: m.edgeWood || EDGE_SAME,
+    rotOverride: m.rot || "auto",
     opType: op.opType, opSide: op.opSide, opDist: op.opDist,
     extraOps: op.extraOps, ops: op.ops,
     opOverride: m.opType || "none", opShort: opTxt,
@@ -1594,17 +1609,20 @@ function optimizeCutPlan(rows, sheetL, sheetW, kerf, trim, extraTrials, offcutsL
     return { sheets: [], newSheetsCount: 0, usedOffcutsCount: 0, unplaced: [], strategiesTested: 0, winner: "-", sheetL: sL, sheetW: sW, kerf: krf, trim: trm, usedAreaM2: 0, totalAreaM2: 0, wastePct: 0, utilPct: 0, largestOffcut: null };
   }
 
-  // Cache key based on exact piece dimensions, rotation, sheet size, kerf, trim, and deep level
-  const offBins = [];
-  (offcutsList || []).forEach((o) => {
+  // Prepare available offcuts (sorted largest-first and smallest-first for dual trial)
+  const offBinsRaw = [];
+  (offcutsList || []).forEach((o, oi) => {
     const q = Math.max(0, Math.round(+o.qty || 0));
     const oL = Math.max(0, +o.len || 0), oW = Math.max(0, +o.wid || 0);
     if (oL >= 10 && oW >= 10 && q > 0) {
-      for (let k = 0; k < q; k++) offBins.push({ L: oL, W: oW, note: o.note || "" });
+      for (let k = 0; k < q; k++) offBinsRaw.push({ oid: o.id || ("o" + oi), L: oL, W: oW, note: o.note || "" });
     }
   });
-  const offSig = offBins.map((b) => `${b.L}x${b.W}`).join(",");
-  const sig = `${sL}|${sW}|${krf}|${trm}|${jitterN}|${offSig}|` + rows.map((x) => `${x.unit}:${x.name}:${x.qty}:${x.len}:${x.wid}:${x.rot}:${x.edgeWood}:${x.edgeSides}:${x.edgeDiff?1:0}:${(x.ops||[]).map(o=>o.opType+o.opSide+o.opDist).join(",")}:${x.note}`).join(";");
+  const offBinsDesc = offBinsRaw.slice().sort((a, b) => (b.L * b.W) - (a.L * a.W));
+  const offBinsAsc  = offBinsRaw.slice().sort((a, b) => (a.L * a.W) - (b.L * b.W));
+
+  const offSig = offBinsDesc.map((b) => `${b.L}x${b.W}`).join(",");
+  const sig = `v26|${sL}|${sW}|${krf}|${trm}|${jitterN}|${offSig}|` + rows.map((x) => `${x.unit}:${x.name}:${x.qty}:${x.len}:${x.wid}:${x.rot}:${x.rotCustom?1:0}:${x.edgeWood}:${x.edgeSides}:${x.edgeDiff?1:0}:${(x.ops||[]).map(o=>o.opType+o.opSide+o.opDist).join(",")}:${x.note}`).join(";");
   if (OPT_CACHE.has(sig)) return OPT_CACHE.get(sig);
 
   // Expand quantities into individual physical panels
@@ -1618,6 +1636,7 @@ function optimizeCutPlan(rows, sheetL, sheetW, kerf, trim, extraTrials, offcutsL
         len: +x.len || 0,
         wid: +x.wid || 0,
         rot: canRot,
+        rotCustom: !!x.rotCustom,
         unit: x.unit || "",
         name: x.name || "",
         wood: x.wood || "",
@@ -1634,11 +1653,19 @@ function optimizeCutPlan(rows, sheetL, sheetW, kerf, trim, extraTrials, offcutsL
     }
   });
 
+  const fitsAnyBin = (p) => {
+    if (!(p.len > 0 && p.wid > 0)) return false;
+    if ((p.len <= uL + EPS && p.wid <= uW + EPS) || (p.rot && p.wid <= uL + EPS && p.len <= uW + EPS)) return true;
+    for (let i = 0; i < offBinsDesc.length; i++) {
+      const b = offBinsDesc[i];
+      if ((p.len <= b.L + EPS && p.wid <= b.W + EPS) || (p.rot && p.wid <= b.L + EPS && p.len <= b.W + EPS)) return true;
+    }
+    return false;
+  };
+
   const feasible = [], unplaced = [];
   expanded.forEach((p) => {
-    const okN = p.len > 0 && p.wid > 0 && p.len <= uL + EPS && p.wid <= uW + EPS;
-    const okR = p.rot && p.len > 0 && p.wid > 0 && p.wid <= uL + EPS && p.len <= uW + EPS;
-    if (okN || okR) feasible.push(p);
+    if (fitsAnyBin(p)) feasible.push(p);
     else unplaced.push(p);
   });
 
@@ -1648,6 +1675,11 @@ function optimizeCutPlan(rows, sheetL, sheetW, kerf, trim, extraTrials, offcutsL
     return out;
   }
 
+  // Theoretical lower bound on new sheets after subtracting total offcut area
+  const totalPieceArea = feasible.reduce((a, p) => a + p.len * p.wid, 0);
+  const totalOffArea = offBinsDesc.reduce((a, b) => a + b.L * b.W, 0);
+  const minPossibleNew = Math.max(0, Math.ceil((totalPieceArea - totalOffArea - EPS) / (uL * uW)));
+
   function splitRect(fr, pw, ph, rule) {
     const fx = fr.x, fy = fr.y, fw = fr.w, fh = fr.h;
     const remR = fw - pw - krf;
@@ -1655,8 +1687,6 @@ function optimizeCutPlan(rows, sheetL, sheetW, kerf, trim, extraTrials, offcutsL
     let horiz;
     if (rule === "H") horiz = true;
     else if (rule === "V") horiz = false;
-    else if (rule === "SAS") horiz = fw < fh;
-    else if (rule === "LAS") horiz = fw >= fh;
     else if (rule === "SLAS") horiz = remR <= remB;
     else {
       // MAXA: maximize the single largest free leftover rectangle
@@ -1664,64 +1694,84 @@ function optimizeCutPlan(rows, sheetL, sheetW, kerf, trim, extraTrials, offcutsL
       const maxV = Math.max(Math.max(0, remR) * fh, pw * Math.max(0, remB));
       horiz = maxH >= maxV;
     }
-    const resRects = [];
+    const out = [];
     if (horiz) {
-      if (remR > EPS) resRects.push({ x: fx + pw + krf, y: fy, w: remR, h: ph });
-      if (remB > EPS) resRects.push({ x: fx, y: fy + ph + krf, w: fw, h: remB });
+      if (remR > EPS) out.push({ x: fx + pw + krf, y: fy, w: remR, h: ph });
+      if (remB > EPS) out.push({ x: fx, y: fy + ph + krf, w: fw, h: remB });
     } else {
-      if (remR > EPS) resRects.push({ x: fx + pw + krf, y: fy, w: remR, h: fh });
-      if (remB > EPS) resRects.push({ x: fx, y: fy + ph + krf, w: pw, h: remB });
+      if (remR > EPS) out.push({ x: fx + pw + krf, y: fy, w: remR, h: fh });
+      if (remB > EPS) out.push({ x: fx, y: fy + ph + krf, w: pw, h: remB });
     }
-    return resRects;
+    return out;
   }
 
   function scoreFit(fr, pw, ph, heur) {
     const rw = fr.w - pw, rh = fr.h - ph;
-    if (heur === "BSSF") return [Math.min(rw, rh), Math.max(rw, rh)];
-    if (heur === "BLSF") return [Math.max(rw, rh), Math.min(rw, rh)];
-    if (heur === "BAF")  return [fr.w * fr.h - pw * ph, Math.min(rw, rh)];
-    return [fr.y, fr.x];
+    if (heur === "BEM") {
+      // Best Edge Match: rewards exact flush fit (0 scrap sliver & fewer saw setups)
+      const exact = (rw < 0.08 || rh < 0.08) ? 0 : 1;
+      return [exact, Math.min(rw, rh), Math.max(rw, rh)];
+    }
+    if (heur === "BSSF") return [Math.min(rw, rh), Math.max(rw, rh), 0];
+    if (heur === "BAF")  return [fr.w * fr.h - pw * ph, Math.min(rw, rh), 0];
+    return [Math.max(rw, rh), Math.min(rw, rh), 0];
   }
-  const better2 = (a, b) => a[0] < b[0] - EPS || (Math.abs(a[0] - b[0]) <= EPS && a[1] < b[1] - EPS);
+  const better3 = (a, b) =>
+    a[0] < b[0] - EPS ||
+    (Math.abs(a[0] - b[0]) <= EPS && (a[1] < b[1] - EPS || (Math.abs(a[1] - b[1]) <= EPS && a[2] < b[2] - EPS)));
 
-  function packGuillotine(ordered, heur, splitRule, globalBest) {
+  function getPieceCands(p) {
+    const c = [[p.len, p.wid, false]];
+    if (p.rot && Math.abs(p.len - p.wid) > EPS) c.push([p.wid, p.len, true]);
+    return c;
+  }
+
+  // Algorithm 1: Enhanced Guillotine (always prioritizes available offcuts FIRST, then new sheets)
+  function packGuillotine(ordered, offBins, heur, splitRule, globalBest) {
     const sheets = offBins.map((b) => ({
       placed: [], free: [{ x: 0, y: 0, w: b.L, h: b.W }], used: 0,
-      isOffcut: true, sheetL: b.L, sheetW: b.W, trim: 0, offNote: b.note
+      isOffcut: true, oid: b.oid, sheetL: b.L, sheetW: b.W, trim: 0, offNote: b.note
     }));
+    const nOff = offBins.length;
+
     for (let pi = 0; pi < ordered.length; pi++) {
       const p = ordered[pi];
-      const cands = [];
-      if (p.len <= uL + EPS && p.wid <= uW + EPS) cands.push([p.len, p.wid, false]);
-      if (p.rot && Math.abs(p.len - p.wid) > EPS && p.wid <= uL + EPS && p.len <= uW + EPS) cands.push([p.wid, p.len, true]);
-
+      const cands = getPieceCands(p);
       let best = null;
-      for (let si = 0; si < sheets.length; si++) {
-        const free = sheets[si].free;
-        for (let fi = 0; fi < free.length; fi++) {
-          const fr = free[fi];
-          for (let ci = 0; ci < cands.length; ci++) {
-            const pw = cands[ci][0], ph = cands[ci][1], rotated = cands[ci][2];
-            if (pw <= fr.w + EPS && ph <= fr.h + EPS) {
-              const sc = scoreFit(fr, pw, ph, heur);
-              if (!best || better2(sc, best.sc)) best = { sc, si, fi, pw, ph, rotated };
+
+      // Pass A: try fitting into available offcuts first (save buying new boards!)
+      // Pass B: fit into already-open new sheets
+      const phases = nOff > 0 ? [[0, nOff], [nOff, sheets.length]] : [[0, sheets.length]];
+      for (let phIdx = 0; phIdx < phases.length; phIdx++) {
+        const sStart = phases[phIdx][0], sEnd = phases[phIdx][1];
+        for (let si = sStart; si < sEnd; si++) {
+          const free = sheets[si].free;
+          for (let fi = 0; fi < free.length; fi++) {
+            const fr = free[fi];
+            for (let ci = 0; ci < cands.length; ci++) {
+              const pw = cands[ci][0], ph = cands[ci][1], rotated = cands[ci][2];
+              if (pw <= fr.w + EPS && ph <= fr.h + EPS) {
+                const sc = scoreFit(fr, pw, ph, heur);
+                if (!best || better3(sc, best.sc)) best = { sc, si, fi, pw, ph, rotated };
+              }
             }
           }
+          if (!globalBest && best) break;
         }
-        if (!globalBest && best) break;
+        if (best) break;
       }
 
       if (!best) {
-        const sh = { placed: [], free: [{ x: trm, y: trm, w: uL, h: uW }], used: 0, isOffcut: false, sheetL: sL, sheetW: sW, trim: trm, offNote: "" };
-        sheets.push(sh);
+        const sh = { placed: [], free: [{ x: trm, y: trm, w: uL, h: uW }], used: 0, isOffcut: false, oid: "", sheetL: sL, sheetW: sW, trim: trm, offNote: "" };
         const fr = sh.free[0];
         for (let ci = 0; ci < cands.length; ci++) {
           const pw = cands[ci][0], ph = cands[ci][1], rotated = cands[ci][2];
           if (pw <= fr.w + EPS && ph <= fr.h + EPS) {
             const sc = scoreFit(fr, pw, ph, heur);
-            if (!best || better2(sc, best.sc)) best = { sc, si: sheets.length - 1, fi: 0, pw, ph, rotated };
+            if (!best || better3(sc, best.sc)) best = { sc, si: sheets.length, fi: 0, pw, ph, rotated };
           }
         }
+        if (best) sheets.push(sh);
       }
 
       if (!best) continue;
@@ -1735,107 +1785,176 @@ function optimizeCutPlan(rows, sheetL, sheetW, kerf, trim, extraTrials, offcutsL
     return sheets.filter((sh) => sh.placed.length > 0);
   }
 
-  function packStrips(ordered, vertical) {
-    const sheets = [];
-    const mainMax = vertical ? uL : uW;
-    const crossMax = vertical ? uW : uL;
+  // Algorithm 2: True 3-Stage Industrial Panel-Saw Strips (Rip-First & Cross-First)
+  // Uses offcuts FIRST, creates straight full-span strips, AND sub-stacks smaller pieces inside strip pockets!
+  function pack3StageStrips(ordered, offBins, vertical) {
+    const mkSheet = (bL, bW, t, isOff, oid, note) => ({
+      strips: [], cursor: t, placed: [], free: [], used: 0,
+      isOffcut: isOff, oid: oid || "", sheetL: bL, sheetW: bW, trim: t, offNote: note || "",
+      mainMax: vertical ? (bL - 2 * t) : (bW - 2 * t),
+      crossMax: vertical ? (bW - 2 * t) : (bL - 2 * t)
+    });
+
+    const sheets = offBins.map((b) => mkSheet(b.L, b.W, 0, true, b.oid, b.note));
+    const nOff = offBins.length;
 
     for (let pi = 0; pi < ordered.length; pi++) {
       const p = ordered[pi];
-      const cands = [];
-      if (!vertical) {
-        if (p.len <= uL + EPS && p.wid <= uW + EPS) cands.push([p.wid, p.len, false]);
-        if (p.rot && Math.abs(p.len - p.wid) > EPS && p.wid <= uL + EPS && p.len <= uW + EPS) cands.push([p.len, p.wid, true]);
-      } else {
-        if (p.len <= uL + EPS && p.wid <= uW + EPS) cands.push([p.len, p.wid, false]);
-        if (p.rot && Math.abs(p.len - p.wid) > EPS && p.wid <= uL + EPS && p.len <= uW + EPS) cands.push([p.wid, p.len, true]);
-      }
+      const rawCands = getPieceCands(p);
+      // [stripHeight, itemLengthAlongStrip, rotated]
+      const cands = rawCands.map(([pw, ph, rot]) => [vertical ? pw : ph, vertical ? ph : pw, rot]);
 
-      let best = null;
-      for (let si = 0; si < sheets.length; si++) {
-        const strips = sheets[si].strips;
-        for (let sti = 0; sti < strips.length; sti++) {
-          const st = strips[sti];
-          const remC = (trm + crossMax) - st.cursor;
-          for (let ci = 0; ci < cands.length; ci++) {
-            const shH = cands[ci][0], itL = cands[ci][1], rotated = cands[ci][2];
-            if (shH <= st.size + EPS && itL <= remC + EPS) {
-              const sc = [st.size - shH, remC - itL];
-              if (!best || better2(sc, best.sc)) best = { sc, si, sti, shH, itL, rotated };
+      let placedOk = false;
+      const phases = nOff > 0 ? [[0, nOff], [nOff, sheets.length]] : [[0, sheets.length]];
+
+      for (let phIdx = 0; phIdx < phases.length && !placedOk; phIdx++) {
+        const sStart = phases[phIdx][0], sEnd = phases[phIdx][1];
+
+        // Stage 3: try fitting inside an existing sub-stacking pocket (0 extra strip length!)
+        let bestSub = null;
+        for (let si = sStart; si < sEnd; si++) {
+          const free = sheets[si].free;
+          for (let fi = 0; fi < free.length; fi++) {
+            const fr = free[fi];
+            for (let ci = 0; ci < rawCands.length; ci++) {
+              const pw = rawCands[ci][0], ph = rawCands[ci][1], rot = rawCands[ci][2];
+              if (pw <= fr.w + EPS && ph <= fr.h + EPS) {
+                const sc = [fr.w * fr.h - pw * ph, Math.min(fr.w - pw, fr.h - ph), 0];
+                if (!bestSub || better3(sc, bestSub.sc)) bestSub = { sc, si, fi, pw, ph, rot };
+              }
             }
           }
         }
-      }
-
-      if (best) {
-        const sh = sheets[best.si], st = sh.strips[best.sti];
-        const px = vertical ? st.pos : st.cursor;
-        const py = vertical ? st.cursor : st.pos;
-        const pw = vertical ? best.shH : best.itL;
-        const ph = vertical ? best.itL : best.shH;
-        sh.placed.push({ x: px, y: py, w: pw, h: ph, rotated: best.rotated, p });
-        sh.used += pw * ph;
-        if (st.size - best.shH - krf > EPS) {
-          if (!vertical) sh.free.push({ x: px, y: py + best.shH + krf, w: pw, h: st.size - best.shH - krf });
-          else sh.free.push({ x: px + best.shH + krf, y: py, w: st.size - best.shH - krf, h: ph });
+        if (bestSub) {
+          const sh = sheets[bestSub.si];
+          const fr = sh.free.splice(bestSub.fi, 1)[0];
+          sh.placed.push({ x: fr.x, y: fr.y, w: bestSub.pw, h: bestSub.ph, rotated: bestSub.rot, p });
+          sh.used += bestSub.pw * bestSub.ph;
+          const kids = splitRect(fr, bestSub.pw, bestSub.ph, "MAXA");
+          for (let ki = 0; ki < kids.length; ki++) sh.free.push(kids[ki]);
+          placedOk = true;
+          break;
         }
-        st.cursor += best.itL + krf;
-        continue;
-      }
 
-      let bestNS = null;
-      for (let si = 0; si < sheets.length; si++) {
-        const remM = (trm + mainMax) - sheets[si].cursor;
-        for (let ci = 0; ci < cands.length; ci++) {
-          const shH = cands[ci][0], itL = cands[ci][1], rotated = cands[ci][2];
-          if (shH <= remM + EPS && itL <= crossMax + EPS) {
-            const sc = [remM - shH, crossMax - itL];
-            if (!bestNS || better2(sc, bestNS.sc)) bestNS = { sc, si, shH, itL, rotated };
+        // Stage 2: try fitting along an existing straight strip (prefer tightest strip height match)
+        let bestSt = null;
+        for (let si = sStart; si < sEnd; si++) {
+          const sh = sheets[si], t = sh.trim;
+          for (let sti = 0; sti < sh.strips.length; sti++) {
+            const st = sh.strips[sti];
+            const remC = (t + sh.crossMax) - st.cursor;
+            for (let ci = 0; ci < cands.length; ci++) {
+              const shH = cands[ci][0], itL = cands[ci][1], rot = cands[ci][2];
+              if (shH <= st.size + EPS && itL <= remC + EPS) {
+                const sc = [st.size - shH, remC - itL, 0];
+                if (!bestSt || better3(sc, bestSt.sc)) bestSt = { sc, si, sti, shH, itL, rot };
+              }
+            }
           }
         }
+        if (bestSt) {
+          const sh = sheets[bestSt.si], st = sh.strips[bestSt.sti];
+          const px = vertical ? st.pos : st.cursor;
+          const py = vertical ? st.cursor : st.pos;
+          const pw = vertical ? bestSt.shH : bestSt.itL;
+          const ph = vertical ? bestSt.itL : bestSt.shH;
+          sh.placed.push({ x: px, y: py, w: pw, h: ph, rotated: bestSt.rot, p });
+          sh.used += pw * ph;
+          const remSub = st.size - bestSt.shH - krf;
+          if (remSub > EPS) {
+            if (!vertical) sh.free.push({ x: px, y: py + bestSt.shH + krf, w: pw, h: remSub });
+            else sh.free.push({ x: px + bestSt.shH + krf, y: py, w: remSub, h: ph });
+          }
+          st.cursor += bestSt.itL + krf;
+          placedOk = true;
+          break;
+        }
+
+        // Stage 1: open a new straight strip on an existing sheet in this phase
+        let bestNS = null;
+        for (let si = sStart; si < sEnd; si++) {
+          const sh = sheets[si], t = sh.trim;
+          const remM = (t + sh.mainMax) - sh.cursor;
+          for (let ci = 0; ci < cands.length; ci++) {
+            const shH = cands[ci][0], itL = cands[ci][1], rot = cands[ci][2];
+            if (shH <= remM + EPS && itL <= sh.crossMax + EPS) {
+              const sc = [shH, sh.crossMax - itL, 0];
+              if (!bestNS || better3(sc, bestNS.sc)) bestNS = { sc, si, shH, itL, rot };
+            }
+          }
+        }
+        if (bestNS) {
+          const sh = sheets[bestNS.si], t = sh.trim;
+          const st = { pos: sh.cursor, size: bestNS.shH, cursor: t + bestNS.itL + krf };
+          sh.strips.push(st);
+          sh.cursor += bestNS.shH + krf;
+          const px = vertical ? st.pos : t;
+          const py = vertical ? t : st.pos;
+          const pw = vertical ? bestNS.shH : bestNS.itL;
+          const ph = vertical ? bestNS.itL : bestNS.shH;
+          sh.placed.push({ x: px, y: py, w: pw, h: ph, rotated: bestNS.rot, p });
+          sh.used += pw * ph;
+          placedOk = true;
+          break;
+        }
       }
 
-      let sh, shH, itL, rotated;
-      if (!bestNS) {
-        sh = { strips: [], cursor: trm, placed: [], free: [], used: 0, isOffcut: false, sheetL: sL, sheetW: sW, trim: trm, offNote: "" };
+      if (!placedOk) {
+        const sh = mkSheet(sL, sW, trm, false, "", "");
+        const fitC = cands.filter(([shH, itL]) => shH <= sh.mainMax + EPS && itL <= sh.crossMax + EPS);
+        if (!fitC.length) continue;
+        fitC.sort((a, b) => (a[0] - b[0]) || (b[1] - a[1]));
+        const [shH, itL, rot] = fitC[0];
         sheets.push(sh);
-        if (!cands.length) continue;
-        cands.sort((a, b) => (a[0] - b[0]) || (b[1] - a[1]));
-        shH = cands[0][0]; itL = cands[0][1]; rotated = cands[0][2];
-      } else {
-        sh = sheets[bestNS.si]; shH = bestNS.shH; itL = bestNS.itL; rotated = bestNS.rotated;
+        const st = { pos: sh.cursor, size: shH, cursor: trm + itL + krf };
+        sh.strips.push(st);
+        sh.cursor += shH + krf;
+        const px = vertical ? st.pos : trm;
+        const py = vertical ? trm : st.pos;
+        const pw = vertical ? shH : itL;
+        const ph = vertical ? itL : shH;
+        sh.placed.push({ x: px, y: py, w: pw, h: ph, rotated: rot, p });
+        sh.used += pw * ph;
       }
-      const st = { pos: sh.cursor, size: shH, cursor: trm + itL + krf };
-      sh.strips.push(st);
-      sh.cursor += shH + krf;
-      const px = vertical ? st.pos : trm;
-      const py = vertical ? trm : st.pos;
-      const pw = vertical ? shH : itL;
-      const ph = vertical ? itL : shH;
-      sh.placed.push({ x: px, y: py, w: pw, h: ph, rotated, p });
-      sh.used += pw * ph;
     }
 
-    sheets.forEach((sh) => {
-      sh.strips.forEach((st) => {
-        const remC = (trm + crossMax) - st.cursor;
-        if (remC > EPS) sh.free.push(vertical ? { x: st.pos, y: st.cursor, w: st.size, h: remC } : { x: st.cursor, y: st.pos, w: remC, h: st.size });
-      });
-      const remM = (trm + mainMax) - sh.cursor;
-      if (remM > EPS) sh.free.push(vertical ? { x: sh.cursor, y: trm, w: remM, h: uW } : { x: trm, y: sh.cursor, w: uL, h: remM });
-    });
-    return sheets;
+    const usedSheets = [];
+    for (let si = 0; si < sheets.length; si++) {
+      const sh = sheets[si];
+      if (!sh.placed.length) continue;
+      const t = sh.trim;
+      for (let sti = 0; sti < sh.strips.length; sti++) {
+        const st = sh.strips[sti];
+        const remC = (t + sh.crossMax) - st.cursor;
+        if (remC > EPS) {
+          sh.free.push(vertical
+            ? { x: st.pos, y: st.cursor, w: st.size, h: remC }
+            : { x: st.cursor, y: st.pos, w: remC, h: st.size }
+          );
+        }
+      }
+      const remM = (t + sh.mainMax) - sh.cursor;
+      if (remM > EPS) {
+        sh.free.push(vertical
+          ? { x: sh.cursor, y: t, w: remM, h: sh.crossMax }
+          : { x: t, y: sh.cursor, w: sh.crossMax, h: remM }
+        );
+      }
+      usedSheets.push(sh);
+    }
+    return usedSheets;
   }
 
-  // Objective: 1) fewest sheets, 2) consolidate fullest sheets (minimize last sheet used area), 3) maximize single largest offcut on last sheet
+  // Objective: 1) fewest NEW boards to buy, 2) fewest total sheets, 3) concentrate waste onto last sheet, 4) maximize single largest usable offcut!
   function evalSolution(sheets) {
-    const newSh = sheets.filter((s) => !s.isOffcut);
-    const nNew = newSh.length;
-    const nTot = sheets.length;
-    const pool = nNew > 0 ? newSh : sheets;
-    let minUsed = Infinity, least = pool[0];
-    for (let i = 0; i < pool.length; i++) {
-      if (pool[i].used < minUsed) { minUsed = pool[i].used; least = pool[i]; }
+    let nNew = 0, minUsed = Infinity, least = null;
+    for (let i = 0; i < sheets.length; i++) {
+      if (!sheets[i].isOffcut) nNew++;
+    }
+    for (let i = 0; i < sheets.length; i++) {
+      const s = sheets[i];
+      if (nNew > 0 && s.isOffcut) continue;
+      if (s.used < minUsed) { minUsed = s.used; least = s; }
     }
     let maxRem = 0;
     if (least) {
@@ -1844,24 +1963,22 @@ function optimizeCutPlan(rows, sheetL, sheetW, kerf, trim, extraTrials, offcutsL
         if (a > maxRem) maxRem = a;
       }
     }
-    return [nNew, nTot, Math.round(minUsed * 10) / 10, -Math.round(maxRem * 10) / 10];
+    return [nNew, sheets.length, Math.round(minUsed * 10) / 10, -Math.round(maxRem * 10) / 10];
   }
   const betterSol = (a, b) => a[0] !== b[0] ? a[0] < b[0] : (a[1] !== b[1] ? a[1] < b[1] : (a[2] !== b[2] ? a[2] < b[2] : a[3] < b[3]));
 
   const sorts = [
     ["المساحة تنازلي", (a, b) => (b.len * b.wid - a.len * a.wid) || (Math.max(b.len, b.wid) - Math.max(a.len, a.wid))],
-    ["أكبر ضلع", (a, b) => (Math.max(b.len, b.wid) - Math.max(a.len, a.wid)) || (b.len * b.wid - a.len * a.wid)],
-    ["أصغر ضلع", (a, b) => (Math.min(b.len, b.wid) - Math.min(a.len, a.wid)) || (Math.max(b.len, b.wid) - Math.max(a.len, a.wid))],
-    ["الطول تنازلي", (a, b) => (b.len - a.len) || (b.wid - a.wid)],
-    ["العرض تنازلي", (a, b) => (b.wid - a.wid) || (b.len - a.len)],
-    ["المحيط تنازلي", (a, b) => ((b.len + b.wid) - (a.len + a.wid)) || (b.len * b.wid - a.len * a.wid)],
-    ["الفرق بين الأضلاع", (a, b) => (Math.abs(b.len - b.wid) - Math.abs(a.len - a.wid)) || (b.len * b.wid - a.len * a.wid)],
-    ["تجميع العروض", (a, b) => (Math.round(b.wid * 2) - Math.round(a.wid * 2)) || (b.len - a.len)],
-    ["تجميع الأطوال", (a, b) => (Math.round(b.len * 2) - Math.round(a.len * 2)) || (b.wid - a.wid)]
+    ["أكبر ضلع",       (a, b) => (Math.max(b.len, b.wid) - Math.max(a.len, a.wid)) || (b.len * b.wid - a.len * a.wid)],
+    ["تجميع العروض",   (a, b) => (Math.round(b.wid * 2) - Math.round(a.wid * 2)) || (b.len - a.len)],
+    ["تجميع الأطوال",  (a, b) => (Math.round(b.len * 2) - Math.round(a.len * 2)) || (b.wid - a.wid)],
+    ["المحيط تنازلي",  (a, b) => ((b.len + b.wid) - (a.len + a.wid)) || (b.len * b.wid - a.len * a.wid)],
+    ["أصغر ضلع",       (a, b) => (Math.min(b.len, b.wid) - Math.min(a.len, a.wid)) || (Math.max(b.len, b.wid) - Math.max(a.len, a.wid))]
   ];
 
   let bestSc = null, bestSheets = null, bestWinner = "", tested = 0;
   const tryCand = (sheets, label) => {
+    if (!sheets || !sheets.length) return;
     tested++;
     const sc = evalSolution(sheets);
     if (!bestSc || betterSol(sc, bestSc)) {
@@ -1869,48 +1986,85 @@ function optimizeCutPlan(rows, sheetL, sheetW, kerf, trim, extraTrials, offcutsL
     }
   };
 
-  // Phase 1: Exhaustive deterministic portfolio (9 sorts x [3 heuristics x 4 splits x 2 modes + 2 strips] = 234 strategies)
-  const heurs = ["BSSF", "BAF", "BLSF"];
-  const splits = ["MAXA", "SLAS", "H", "V"];
+  // Phase 1: High-yield, fast deterministic portfolio (~48 strategies — 5x lighter than v25, higher yield!)
+  const heurs = ["BEM", "BSSF", "BAF"];
+  const splits = ["MAXA", "SLAS"];
   for (let si = 0; si < sorts.length; si++) {
     const ordered = feasible.slice().sort(sorts[si][1]);
+    // 3-Stage Industrial Panel-Saw Strips (Rip-First & Cross-First)
+    tryCand(pack3StageStrips(ordered, offBinsDesc, false), `قص طولي 3-مراحل (${sorts[si][0]})`);
+    tryCand(pack3StageStrips(ordered, offBinsDesc, true),  `قص عرضي 3-مراحل (${sorts[si][0]})`);
+    if (offBinsAsc.length > 1) {
+      tryCand(pack3StageStrips(ordered, offBinsAsc, false), `قص طولي 3-مراحل · فضلات أصغر (${sorts[si][0]})`);
+    }
+    // Enhanced Guillotine with BEM/BSSF/BAF
     for (let hi = 0; hi < heurs.length; hi++) {
       for (let pi = 0; pi < splits.length; pi++) {
-        tryCand(packGuillotine(ordered, heurs[hi], splits[pi], true),  `مقصّي (${sorts[si][0]} · ${heurs[hi]} · ${splits[pi]})`);
-        tryCand(packGuillotine(ordered, heurs[hi], splits[pi], false), `مقصّي متتابع (${sorts[si][0]} · ${heurs[hi]} · ${splits[pi]})`);
+        tryCand(packGuillotine(ordered, offBinsDesc, heurs[hi], splits[pi], true), `مقصّي هندسي (${sorts[si][0]} · ${heurs[hi]} · ${splits[pi]})`);
       }
     }
-    tryCand(packStrips(ordered, false), `شرائح أفقية (${sorts[si][0]})`);
-    tryCand(packStrips(ordered, true),  `شرائح رأسية (${sorts[si][0]})`);
   }
 
-  // Phase 2: Deterministic seeded priority-jitter exploration (16 base + extra deep search trials if requested)
-  const totalJitter = 16 + jitterN;
-  const rng = mulberry32(20261122);
-  const jSplits = ["MAXA", "H", "V", "SLAS"];
-  const jHeurs = ["BSSF", "BAF"];
+  // Phase 2: Smart randomized exploration (only runs 8 light passes normally, or +jitterN when user requests Deep Search)
+  const hitOptimalBound = bestSc && bestSc[0] <= minPossibleNew && jitterN === 0;
+  const totalJitter = hitOptimalBound ? 4 : (10 + jitterN);
+  const rng = mulberry32(20261128);
+  const jSplits = ["MAXA", "SLAS", "H", "V"];
+  const jHeurs = ["BEM", "BSSF", "BAF"];
   for (let t = 0; t < totalJitter; t++) {
     const mode = t % 3;
     const weights = feasible.map((p) => {
       const baseW = mode === 0 ? (p.len * p.wid) : mode === 1 ? Math.max(p.len, p.wid) : Math.min(p.len, p.wid);
-      return { p, score: baseW * (0.65 + 0.7 * rng()) };
+      return { p, score: baseW * (0.68 + 0.64 * rng()) };
     });
     weights.sort((a, b) => b.score - a.score);
     const ordered = weights.map((x) => x.p);
-    const sp = jSplits[t % jSplits.length];
-    const hr = jHeurs[(t >> 2) % jHeurs.length];
-    tryCand(packGuillotine(ordered, hr, sp, (t % 2) === 0), `بحث ذكي #${t + 1} (${hr} · ${sp})`);
-    if (t % 4 === 0) tryCand(packStrips(ordered, (t % 8) === 0), `شرائح ذكية #${t + 1}`);
+    const ob = (offBinsAsc.length > 1 && (t % 3 === 1)) ? offBinsAsc : offBinsDesc;
+    if (t % 3 === 0) {
+      tryCand(pack3StageStrips(ordered, ob, (t % 6) === 0), `شرائح ذكية 3-مراحل #${t + 1}`);
+    } else {
+      const sp = jSplits[t % jSplits.length];
+      const hr = jHeurs[(t >> 1) % jHeurs.length];
+      tryCand(packGuillotine(ordered, ob, hr, sp, (t % 2) === 0), `بحث هندسي #${t + 1} (${hr} · ${sp})`);
+    }
   }
 
   if (!bestSheets) bestSheets = [];
-  // Put used old offcuts first, then new full sheets sorted fullest-first
+  // Sort: used offcuts first, then new full sheets fullest-first
   bestSheets.sort((a, b) => (a.isOffcut === b.isOffcut ? b.used - a.used : (a.isOffcut ? -1 : 1)));
+
+  // Phase 3: Last-Sheet Offcut Consolidation Pass (re-pack the final partial new sheet to maximize 1 clean reusable offcut!)
+  const lastIdx = bestSheets.length - 1;
+  if (lastIdx >= 0 && !bestSheets[lastIdx].isOffcut && bestSheets[lastIdx].placed.length >= 2) {
+    const lastS = bestSheets[lastIdx];
+    const lastUtil = lastS.used / (sL * sW);
+    if (lastUtil < 0.84) {
+      const lastPcs = lastS.placed.map((x) => x.p).sort((a, b) => (b.len * b.wid) - (a.len * a.wid));
+      const maxFreeArea = (sh) => sh.free.reduce((mx, f) => Math.max(mx, f.w * f.h), 0);
+      let bestLast = lastS, bestFree = maxFreeArea(lastS);
+      const lastCands = [
+        pack3StageStrips(lastPcs, [], false),
+        pack3StageStrips(lastPcs, [], true),
+        packGuillotine(lastPcs, [], "BSSF", "MAXA", true),
+        packGuillotine(lastPcs, [], "BEM", "H", true),
+        packGuillotine(lastPcs, [], "BEM", "V", true)
+      ];
+      lastCands.forEach((cand) => {
+        if (cand.length === 1 && cand[0].placed.length === lastPcs.length) {
+          const fa = maxFreeArea(cand[0]);
+          if (fa > bestFree + 50) { bestFree = fa; bestLast = cand[0]; }
+        }
+      });
+      bestSheets[lastIdx] = bestLast;
+    }
+  }
+
   const totalUsed = bestSheets.reduce((a, sh) => a + sh.used, 0);
   const totalBoardArea = bestSheets.reduce((a, sh) => a + ((sh.sheetL || sL) * (sh.sheetW || sW)), 0);
   const utilPct = totalBoardArea > 0 ? (totalUsed / totalBoardArea) * 100 : 0;
   const wastePct = Math.max(0, 100 - utilPct);
   let newIdx = 0, offIdx = 0;
+  const usedOffcutIds = {};
 
   const finalSheets = bestSheets.map((sh, idx) => {
     const bL = sh.sheetL || sL, bW = sh.sheetW || sW, bArea = bL * bW;
@@ -1918,10 +2072,12 @@ function optimizeCutPlan(rows, sheetL, sheetW, kerf, trim, extraTrials, offcutsL
     const maxOff = offcuts[0] || null;
     const sUtil = bArea > 0 ? (sh.used / bArea) * 100 : 0;
     const labelNum = sh.isOffcut ? ++offIdx : ++newIdx;
+    if (sh.isOffcut && sh.oid) usedOffcutIds[sh.oid] = (usedOffcutIds[sh.oid] || 0) + 1;
     return {
       index: idx + 1,
       labelNum,
       isOffcut: !!sh.isOffcut,
+      oid: sh.oid || "",
       offNote: sh.offNote || "",
       sheetL: bL,
       sheetW: bW,
@@ -1941,6 +2097,7 @@ function optimizeCutPlan(rows, sheetL, sheetW, kerf, trim, extraTrials, offcutsL
     sheets: finalSheets,
     newSheetsCount: newIdx,
     usedOffcutsCount: offIdx,
+    usedOffcutIds,
     unplaced,
     strategiesTested: tested,
     winner: bestWinner,
@@ -2988,7 +3145,10 @@ function compute(p) {
     }
     x.edgeDiff = x.edgeWood !== EDGE_NONE && x.edgeWood !== x.wood;
     x.area = r4(x.len * x.wid * 0.0001 * x.qty);
-    x.rot = rot(x.wood);
+    x.woodRot = rot(x.wood);
+    x.rotOverride = (x.rotOverride === "نعم" || x.rotOverride === "لا") ? x.rotOverride : "auto";
+    x.rot = x.rotOverride === "auto" ? x.woodRot : x.rotOverride;
+    x.rotCustom = x.rotOverride !== "auto";
     x.bad = !(x.len > 0 && x.wid > 0) || !pw;
     return x;
   };
@@ -3026,7 +3186,7 @@ function compute(p) {
     const n = +u.qty || 0;
     if (!(n > 0)) return;
     const up = UPPER.includes(u.type);
-    const uPieces = standardPieces(u, S, p.formulas, p).map(enrichPiece);
+    const uPieces = standardPieces(u, S, p.formulas, p).map((x) => { x.srcArr = "units"; x.srcIdx = i; return enrichPiece(x); });
     pieces.push(...uPieces);
 
     const uAcc = [];
@@ -3098,7 +3258,7 @@ function compute(p) {
     const n = +u.qty || 0;
     if (!(n > 0)) return;
     const isUpL = u.type === "ركنة L علوي";
-    const uPieces = cornerPieces(u, S, p.formulas, p).map(enrichPiece);
+    const uPieces = cornerPieces(u, S, p.formulas, p).map((x) => { x.srcArr = "lunits"; x.srcIdx = i; return enrichPiece(x); });
     pieces.push(...uPieces);
 
     const uAcc = [];
@@ -3155,7 +3315,7 @@ function compute(p) {
     const n = +u.qty || 0;
     if (!(n > 0)) return;
     const loc = u.loc || "سفلي";
-    const uPieces = customUnitPieces(u, S, p.formulas, p).map(enrichPiece);
+    const uPieces = customUnitPieces(u, S, p.formulas, p).map((x) => { x.srcArr = "cunits"; x.srcIdx = i; return enrichPiece(x); });
     pieces.push(...uPieces);
 
     const uAcc = [];
@@ -3190,8 +3350,8 @@ function compute(p) {
   });
 
   // القطع الخاصة
-  (p.manual || []).forEach((m) => {
-    const mp = manualPieces(m, S).map(enrichPiece);
+  (p.manual || []).forEach((m, mi) => {
+    const mp = manualPieces(m, S).map((x) => { x.srcArr = "manual"; x.srcIdx = mi; return enrichPiece(x); });
     pieces.push(...mp);
     manualList.push(...mp);
   });
@@ -3625,6 +3785,7 @@ function fixProject(p) {
     });
   });
   if (!Array.isArray(p.offcuts)) p.offcuts = [];
+  p.offcuts.forEach((o) => { if (!o.id) o.id = uid(); });
   if (!p.quote || typeof p.quote !== "object") p.quote = clone(newProject("").quote);
   if (!Array.isArray(p.walls) || !p.walls.length) {
     p.walls = [{ id: "w1", name: "حائط 1 (الرئيسي)", length: 360, ceilingH: 270, counterH: 90, counterT: 4, backsplashH: 60, items: [] }];
@@ -3774,7 +3935,7 @@ function updateSyncUI(state, msg) {
 
 function buildSyncPayload() {
   return {
-    version: 25,
+    version: 26,
     updatedAt: Date.now(),
     kitchens: S.ks.map((x) => ({ id: x.id, updated: +x.updated || 0, project: x.project })),
     deleted: S.deleted || {},
@@ -3909,7 +4070,7 @@ function persistAll(skipCloud) {
   if (!skipCloud) scheduleCloudSync();
   if (window.pywebview && window.pywebview.api && window.pywebview.api.save_store) {
     const dbStr = JSON.stringify({
-      version: 25, kitchens: payload, deleted: S.deleted || {},
+      version: 26, kitchens: payload, deleted: S.deleted || {},
       template: S.tpl || null, tplUpdated: S.tplUpdated || 0,
       globalFormulas: S.globalFormulas || {}, formulasUpdated: S.formulasUpdated || 0,
       cloud: { url: CLOUD.url, pin: CLOUD.pin, autoSync: CLOUD.autoSync, lastSync: CLOUD.lastSync }
@@ -4133,6 +4294,77 @@ function pieceEdgeOpts(ovVal, resolvedEdge) {
   h += P().woods.filter((w) => w.cat !== "زجاج").map((w) => `<option value="${esc(w.name)}" ${w.name === cur ? "selected" : ""}>${esc(w.name)}</option>`).join("");
   h += `<option value="${EDGE_NONE}" ${cur === EDGE_NONE ? "selected" : ""}>بدون شريط</option>`;
   return h;
+}
+
+function pieceRotEditor(arrName, uIdx, x) {
+  if (!arrName || uIdx === undefined || uIdx === null) {
+    return `<span class="ro">${x.rot === "نعم" ? "يدور ↻" : "لا يدور"}</span>`;
+  }
+  const ov = x.rotOverride || "auto";
+  const defLbl = x.woodRot === "نعم" ? "يدور" : "لا يدور";
+  const cls = ov === "نعم" ? "rot-yes" : ov === "لا" ? "rot-no" : "";
+  const pk = x.partKey || "manual";
+  return `<select class="in rot-sel ${cls} no-print" data-pop-arr="${arrName}" data-pop-i="${uIdx}" data-pop-k="${esc(pk)}" data-pop-f="rot" title="التحكم في تدوير هذه القطعة على لوح التقطيع">
+    <option value="auto" ${ov === "auto" ? "selected" : ""}>افتراضي (${defLbl})</option>
+    <option value="نعم" ${ov === "نعم" ? "selected" : ""}>يدور ↻ (أقل هدر)</option>
+    <option value="لا" ${ov === "لا" ? "selected" : ""}>لا يدور ⛔ (ثابت)</option>
+  </select><span class="print-only">${x.rot === "نعم" ? "يدور" : "لا يدور"}</span>`;
+}
+
+function offcutWoodOpts(selectedName) {
+  const nonGlass = P().woods.filter((w) => w.cat !== "زجاج");
+  const list = nonGlass.length ? nonGlass : P().woods;
+  return list.map((w) => `<option value="${esc(w.name)}" ${w.name === selectedName ? "selected" : ""}>${esc(w.name)}</option>`).join("")
+    + (selectedName && !list.some((w) => w.name === selectedName) ? `<option value="${esc(selectedName)}" selected>${esc(selectedName)}</option>` : "");
+}
+
+function offcutsManagerHtml(p, filterWood) {
+  const allOffs = (p.offcuts || []).map((o, oi) => ({ o, oi }));
+  const shown = filterWood ? allOffs.filter((x) => x.o.wood === filterWood) : allOffs;
+  const totalQty = shown.reduce((s, x) => s + Math.max(0, +x.o.qty || 0), 0);
+  const totalM2 = r2(shown.reduce((s, x) => s + ((+x.o.len || 0) * (+x.o.wid || 0) / 10000) * Math.max(0, +x.o.qty || 0), 0));
+
+  // Build map of used offcut IDs from current cutPlans
+  const usedMap = {};
+  (res?.byWood || []).forEach((bw) => {
+    Object.entries(bw.cutPlan?.usedOffcutIds || {}).forEach(([oid, cnt]) => { usedMap[oid] = (usedMap[oid] || 0) + cnt; });
+  });
+
+  const rows = shown.map(({ o, oi }) => {
+    const usedCnt = usedMap[o.id || ("o" + oi)] || 0;
+    const qty = Math.max(0, +o.qty || 0);
+    const stTag = usedCnt > 0
+      ? `<span class="tag cutl">مستغلة (${usedCnt}/${qty}) ✓</span>`
+      : `<span class="cutnote">متاحة</span>`;
+    return `<tr>
+      ${filterWood ? "" : `<td><select class="in w4" data-p="offcuts.${oi}.wood" data-t="s" data-rechange="1">${offcutWoodOpts(o.wood)}</select></td>`}
+      <td><input class="in num w2" type="number" step="any" data-p="offcuts.${oi}.len" data-t="n" data-rechange="1" value="${esc(o.len)}"></td>
+      <td><input class="in num w2" type="number" step="any" data-p="offcuts.${oi}.wid" data-t="n" data-rechange="1" value="${esc(o.wid)}"></td>
+      <td><input class="in num w1" type="number" step="1" min="1" data-p="offcuts.${oi}.qty" data-t="n" data-rechange="1" value="${esc(o.qty)}"></td>
+      <td><input class="in t w4" type="text" data-p="offcuts.${oi}.note" data-t="s" value="${esc(o.note || "")}" placeholder="مثلاً: باقي مشروع سابق"></td>
+      <td class="ro">${stTag}</td>
+      <td><button class="x" data-act="del" data-arr="offcuts" data-i="${oi}" title="حذف الفضلة">✕</button></td>
+    </tr>`;
+  }).join("");
+
+  const titleTxt = filterWood
+    ? `مخزن الفضلات المتاحة لخامة «${esc(filterWood)}»`
+    : `مخزن الفضلات المتاحة قبل الشراء (الألواح الموجودة عندك بالفعل)`;
+
+  return `<div class="card offcut-card no-print" style="margin-bottom:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+      <div>
+        <b style="font-size:14px">${titleTxt}</b>
+        ${totalQty > 0 ? `<span class="tag offc" style="margin-inline-start:6px">${totalQty} فضلة · ${nf(totalM2, 2)} م²</span>` : ""}
+        <div class="cutnote">أضف هنا أي فضلة أو فرخ ناقص متاح عندك في الورشة بمقاسه ونوع خشبه، ومحرك التقطيع هيقص منها <b>أولاً</b> قبل ما يحسبلك ألواح جديدة للشراء.</div>
+      </div>
+      <button class="btn pri sm" data-act="addoffcut" data-w="${esc(filterWood || "")}">+ إضافة فضلة متاحة</button>
+    </div>
+    ${shown.length ? `<div class="tw"><table>
+      <thead><tr>${filterWood ? "" : "<th>نوع الخشب / الخامة</th>"}<th class="n">الطول (سم)</th><th class="n">العرض (سم)</th><th class="n">العدد</th><th>ملاحظة</th><th class="n">الحالة</th><th></th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>` : `<div class="cutnote">مفيش فضلات مسجلة حالياً — اضغط <b>+ إضافة فضلة متاحة</b> لو عندك بواقي ألواح عايز تقطع منها الأول.</div>`}
+  </div>`;
 }
 
 function pieceEdgeEditor(arrName, uIdx, x) {
@@ -4406,6 +4638,9 @@ function tMaterials(p) {
     ${QUICK_WOODS.map((q, idx) => `<button class="btn sm" data-act="addqw" data-qi="${idx}">${esc(q.label)}</button>`).join("")}
   </div>
 
+  <h2>مخزن الفضلات المتاحة قبل الشراء <small>سجّل أي بواقي ألواح عندك من البداية بمقاسها وخامتها عشان التقطيع يبدأ بيها ويخصمها من الألواح الجديدة.</small></h2>
+  ${offcutsManagerHtml(p, "")}
+
   <h2>توزيع الخامات والشريط الافتراضي للوحدات الجديدة <small>تقدر تختار شريط مختلف عن خشب العلبة (مثلاً علبة أبيض وشريط HPL خشبي) من نفس أنواع الخشب.</small></h2>
   <div class="card" style="margin-bottom:18px"><div class="grid2">
     ${matSelects("mat", p.mat, ["m1", "m2", "base", "top", "door", "shelf", "back"])}
@@ -4490,6 +4725,7 @@ function customUnitEditorHtml(uIdx, u, p) {
       </td>
       <td class="ro cu-prev" id="cuprev_${uIdx}_${ii}">${!lr.err && !wr.err ? `${nf(lr.val, 1)} × ${nf(wr.val, 1)}` : `<span style="color:var(--bad)">خطأ</span>`}</td>
       <td>${sel(`cunits.${uIdx}.items.${ii}.wood`, woodOpts(it.wood), it.wood, { w: "w3", re: 1 })}</td>
+      <td><select class="in rot-sel" data-p="cunits.${uIdx}.items.${ii}.rot" data-t="s" data-re="1"><option value="auto" ${(!it.rot || it.rot === "auto") ? "selected" : ""}>افتراضي</option><option value="نعم" ${it.rot === "نعم" ? "selected" : ""}>يدور ↻</option><option value="لا" ${it.rot === "لا" ? "selected" : ""}>لا يدور ⛔</option></select></td>
       <td><div class="edge-ed">
         <select class="in edge-sel ${isDiff ? "diff" : ""}" data-p="cunits.${uIdx}.items.${ii}.edgeWood" data-t="s" data-re="1">${edgeOpts(curEdge)}</select>
         ${curEdge !== EDGE_NONE ? `<select class="in edge-sides-sel" data-p="cunits.${uIdx}.items.${ii}.edgeSides" data-t="s" data-re="1">${sideOpts}</select>` : ""}
@@ -4524,8 +4760,8 @@ function customUnitEditorHtml(uIdx, u, p) {
   return `<div class="det-sec">
     <h3 class="sub">عناصر الوحدة المخصصة <span style="font-weight:400;color:var(--muted)">— اكتب الطول والعرض <b>رقم مباشر</b> (مثلاً <code>78</code>) أو <b>معادلة</b> باستخدام (<code>W, H, D, T, E, G, B, BD, STR, VD, D1G, D2G</code>)</span></h3>
     <div class="tw"><table>
-      <thead><tr><th>اسم العنصر</th><th class="n">العدد</th><th>الطول (رقم أو معادلة)</th><th>العرض (رقم أو معادلة)</th><th class="n">المقاس (سم)</th><th>الخشب</th><th>الشريط والأضلاع</th><th>مفحار / ليد / زجاج</th><th></th></tr></thead>
-      <tbody>${rows || `<tr><td colspan="9" class="empty" style="padding:16px">اضغط على أي زر تحت لإضافة عناصر هذه الوحدة (جنب، قاعدة، سقف، رف، ضلفة...).</td></tr>`}</tbody>
+      <thead><tr><th>اسم العنصر</th><th class="n">العدد</th><th>الطول (رقم أو معادلة)</th><th>العرض (رقم أو معادلة)</th><th class="n">المقاس (سم)</th><th>الخشب</th><th>التدوير</th><th>الشريط والأضلاع</th><th>مفحار / ليد / زجاج</th><th></th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="10" class="empty" style="padding:16px">اضغط على أي زر تحت لإضافة عناصر هذه الوحدة (جنب، قاعدة، سقف، رف، ضلفة...).</td></tr>`}</tbody>
     </table></div>
     <div class="addrow" style="margin-top:8px">
       ${CUST_ITEM_PRESETS.map((pr, pi) => `<button class="btn sm ${pi === 0 ? "pri" : ""}" data-act="addcitem" data-i="${uIdx}" data-pi="${pi}">${esc(pr.label)}</button>`).join("")}
@@ -4638,6 +4874,7 @@ function tUnits(p) {
       <td>${inp(`manual.${i}.code`, m.code, { t: 1, w: "w3" })}</td><td>${inp(`manual.${i}.name`, m.name, { t: 1, w: "w4" })}</td>
       <td>${inp(`manual.${i}.qty`, m.qty, { w: "w1" })}</td><td>${inp(`manual.${i}.len`, m.len, { w: "w1" })}</td><td>${inp(`manual.${i}.wid`, m.wid, { w: "w1" })}</td>
       <td>${sel(`manual.${i}.wood`, woodOpts(m.wood), m.wood, { w: "w3" })}</td>
+      <td><select class="in rot-sel" data-p="manual.${i}.rot" data-t="s" data-re="1"><option value="auto" ${(!m.rot || m.rot === "auto") ? "selected" : ""}>افتراضي</option><option value="نعم" ${m.rot === "نعم" ? "selected" : ""}>يدور ↻</option><option value="لا" ${m.rot === "لا" ? "selected" : ""}>لا يدور ⛔</option></select></td>
       <td>${sel(`manual.${i}.edgeWood`, edgeOpts(m.edgeWood), m.edgeWood, { w: "w3" })}</td>
       <td><div class="ops-stack">
         <div class="op-ed">
@@ -4688,8 +4925,8 @@ function tUnits(p) {
   </div>
 
   <h2>قطع خاصة <small>فواصل، جوانب ثلاجة، ظهر TV، أي قطعة بمقاسها المباشر.</small></h2>
-  <div class="tw"><table><thead><tr><th>كود / اسم الوحدة</th><th>اسم القطعة</th><th class="n">العدد</th><th class="n">الطول</th><th class="n">العرض</th><th>الخامة</th><th>نوع الشريط</th><th>مفحار / ليد (الضلع والبعد)</th><th>ملاحظة</th><th></th></tr></thead>
-  <tbody>${mrows || empty("مفيش قطع خاصة.", 10)}</tbody></table></div>
+  <div class="tw"><table><thead><tr><th>كود / اسم الوحدة</th><th>اسم القطعة</th><th class="n">العدد</th><th class="n">الطول</th><th class="n">العرض</th><th>الخامة</th><th>التدوير</th><th>نوع الشريط</th><th>مفحار / ليد (الضلع والبعد)</th><th>ملاحظة</th><th></th></tr></thead>
+  <tbody>${mrows || empty("مفيش قطع خاصة.", 11)}</tbody></table></div>
   <div class="addrow"><button class="btn sm" data-act="add" data-arr="manual">+ قطعة خاصة</button></div>
   <div class="step-bar">
     <span class="cutnote">خلّصت إدخال الوحدات؟ راجع كل وحدة بعناصرها ومقاساتها وخشبها وإكسسواراتها قبل القص.</span>
@@ -5868,6 +6105,7 @@ function tReview(p) {
       <td class="ro num strong dim-cell ${x.lenInfo?.isCustom ? "custom" : ""}" data-tip-ref="${esc(u.ref)}" data-tip-pi="${pi}" data-tip-ax="len" data-act="gotoformula" data-fkey="${esc(x.fKey || "")}"><span class="dv">${nf(x.len, 1)}</span></td>
       <td class="ro num strong dim-cell ${x.widInfo?.isCustom ? "custom" : ""}" data-tip-ref="${esc(u.ref)}" data-tip-pi="${pi}" data-tip-ax="wid" data-act="gotoformula" data-fkey="${esc(x.fKey || "")}"><span class="dv">${nf(x.wid, 1)}</span></td>
       <td class="c">${esc(x.wood)}</td>
+      <td class="c">${pieceRotEditor(u.arr, u.idx, x)}</td>
       <td class="c">${pieceEdgeEditor(u.arr, u.idx, x)}</td>
       <td class="c">${pieceOpEditor(u.arr, u.idx, x)}</td>
       <td class="ro num">${nf(x.edge, 2)}</td>
@@ -5934,9 +6172,9 @@ function tReview(p) {
         <div>
           <div class="ucard-sec-t"><span>أولاً: عناصر الوحدة والخشب والمقاسات</span><span>${u.piecesQty} قطعة · ${nf(u.piecesArea, 2)} م² · شريط ${nf(u.piecesEdge, 1)} م</span></div>
           <div class="tw"><table>
-            <thead><tr><th>العنصر / القطعة</th><th class="n">العدد</th><th class="n">الطول (سم)</th><th class="n">العرض (سم)</th><th>نوع الخشب</th><th>نوع الشريط</th><th>مفحار / تشغيل</th><th class="n">شريط (م)</th><th class="n">م²</th></tr></thead>
+            <thead><tr><th>العنصر / القطعة</th><th class="n">العدد</th><th class="n">الطول (سم)</th><th class="n">العرض (سم)</th><th>نوع الخشب</th><th>التدوير</th><th>نوع الشريط</th><th>مفحار / تشغيل</th><th class="n">شريط (م)</th><th class="n">م²</th></tr></thead>
             <tbody>${woodRows}</tbody>
-            <tfoot><tr><td>إجمالي الخشب للوحدة</td><td class="ro">${u.piecesQty}</td><td colspan="5"></td><td class="ro">${nf(u.piecesEdge, 2)}</td><td class="ro">${nf(u.piecesArea, 3)}</td></tr></tfoot>
+            <tfoot><tr><td>إجمالي الخشب للوحدة</td><td class="ro">${u.piecesQty}</td><td colspan="6"></td><td class="ro">${nf(u.piecesEdge, 2)}</td><td class="ro">${nf(u.piecesArea, 3)}</td></tr></tfoot>
           </table></div>
         </div>
         <div>
@@ -6069,7 +6307,7 @@ function tCut(p) {
   const rows = cutRows(UI.cutWood);
   const w = res.byWood.find((x) => x.name === UI.cutWood);
   const all = UI.cutWood === "__all";
-  const body = rows.map((x, i) => `<tr><td class="ro">${i + 1}</td><td class="ro num strong">${nf(x.len, 1)}</td><td class="ro num strong">${nf(x.wid, 1)}</td><td class="ro num strong">${x.qty}</td><td class="ro">${x.rot === "نعم" ? "يدور" : "لا يدور"}</td><td class="c">${esc(x.unit)}</td><td class="c">${esc(x.name)}</td>${all ? `<td class="c">${esc(x.wood)}</td>` : ""}<td class="c">${formatEdgeBadge(x)}</td><td class="c">${formatOpBadge(x.note)}</td><td class="ro num">${nf(x.area, 3)}</td><td class="ro num">${nf(x.edge, 2)}</td></tr>`).join("");
+  const body = rows.map((x, i) => `<tr><td class="ro">${i + 1}</td><td class="ro num strong">${nf(x.len, 1)}</td><td class="ro num strong">${nf(x.wid, 1)}</td><td class="ro num strong">${x.qty}</td><td class="c">${pieceRotEditor(x.srcArr, x.srcIdx, x)}</td><td class="c">${esc(x.unit)}</td><td class="c">${esc(x.name)}</td>${all ? `<td class="c">${esc(x.wood)}</td>` : ""}<td class="c">${formatEdgeBadge(x)}</td><td class="c">${formatOpBadge(x.note)}</td><td class="ro num">${nf(x.area, 3)}</td><td class="ro num">${nf(x.edge, 2)}</td></tr>`).join("");
 
   const woodPlans = used.filter((x) => x.cutPlan && x.cutPlan.sheets.length);
   const totalRealBoards = used.reduce((a, x) => a + x.boards, 0);
@@ -6077,7 +6315,7 @@ function tCut(p) {
     ? r1((1 - woodPlans.reduce((a, x) => a + x.cutPlan.usedAreaM2, 0) / Math.max(0.001, woodPlans.reduce((a, x) => a + x.cutPlan.totalAreaM2, 0))) * 100)
     : 0;
   const mapsSection = all
-    ? woodPlans.map((x, idx) => `<div class="cut-wood-hdr"><span>${esc(x.name)} — ${x.boards} لوح (هالك فعلي ${x.wastePct}%)</span><span class="cutnote">${x.cnt} قطعة · ${nf(x.net, 2)} م²</span></div>${renderWoodCutMaps(x, idx === woodPlans.length - 1)}`).join("")
+    ? woodPlans.map((x, idx) => `<div class="cut-wood-hdr"><span>${esc(x.name)} — ${x.boards === 0 && x.cutPlan?.usedOffcutsCount > 0 ? `0 لوح جديد (${x.cutPlan.usedOffcutsCount} فضلة مستغلة ✓)` : `${x.boards} لوح${x.cutPlan?.usedOffcutsCount > 0 ? ` + ${x.cutPlan.usedOffcutsCount} فضلة` : ""}`} (هالك فعلي ${x.wastePct}%)</span><span class="cutnote">${x.cnt} قطعة · ${nf(x.net, 2)} م²</span></div>${renderWoodCutMaps(x, idx === woodPlans.length - 1)}`).join("")
     : (w && w.cutPlan ? renderWoodCutMaps(w, true) : (w && w.cat === "زجاج" ? `<div class="alert info">خامة «${esc(w.name)}» مصنفة كـ زجاج، لذلك لا تُرص على ألواح خشب 122×244.</div>` : ""));
 
   const deepLvl = (!all && w) ? (DEEP_LEVEL[w.name] || 0) : 0;
@@ -6113,7 +6351,7 @@ function tCut(p) {
       <b id="svgfontval" class="num" style="min-width:36px;text-align:center">${p.settings.svgFontScale ?? 100}%</b>
     </div>
     <span class="sp"></span>
-    ${!all && w && w.cutPlan ? `<button class="btn" data-act="deepopt" data-w="${esc(w.name)}" title="يجرب +500 محاولة رص إضافية للبحث عن هدر أقل">بحث أعمق لأقل هدر${deepLvl > 0 ? ` (+${deepLvl})` : ""}</button>` : ""}
+    ${!all && w && w.cutPlan ? `<button class="btn" data-act="deepopt" data-w="${esc(w.name)}" title="يجرب +250 محاولة رص ذكية إضافية (3-مراحل + مقصّي) لأقل هدر">بحث أعمق لأقل هدر${deepLvl > 0 ? ` (+${deepLvl})` : ""}</button>` : ""}
     <button class="btn pri" data-act="printcut">طباعة الألواح (Landscape أبيض وأسود)</button>
   </div>
   <div class="svg-legend no-print">
@@ -6135,27 +6373,21 @@ function tCut(p) {
     <div class="card"><b>شريط قطع الخامة (م)</b><span>${nf(all ? res.tot.edge : w.pieceEdge, 1)}</span></div>
   </div>
 
-  ${!all && w && w.cat !== "زجاج" ? (() => {
-    const wOffs = (p.offcuts || []).map((o, oi) => ({ o, oi })).filter((x) => x.o.wood === w.name);
-    return `<div class="offcut-box no-print">
-      <div class="offcut-hdr">
-        <span><b>مخزن الفضلات المتاحة لخامة «${esc(w.name)}»</b> <span class="cutnote">(لو عندك بواقي ألواح من مطبخ فات، دخل مقاسها هنا والمحرك هيرص عليها الأول ويخصمها من الألواح الجديدة)</span></span>
-        <button class="btn sm pri" data-act="addoffcut" data-w="${esc(w.name)}">+ إضافة فضلة قديمة</button>
-      </div>
-      ${wOffs.length ? wOffs.map(({ o, oi }) => `<div class="offcut-row">
-        <span class="cutnote">الطول:</span><input class="in num" type="number" step="any" data-p="offcuts.${oi}.len" data-t="n" data-rechange="1" value="${esc(o.len)}">
-        <span class="cutnote">العرض:</span><input class="in num" type="number" step="any" data-p="offcuts.${oi}.wid" data-t="n" data-rechange="1" value="${esc(o.wid)}">
-        <span class="cutnote">العدد:</span><input class="in num" type="number" step="1" style="width:62px" data-p="offcuts.${oi}.qty" data-t="n" data-rechange="1" value="${esc(o.qty)}">
-        <input class="in note-in" type="text" data-p="offcuts.${oi}.note" data-t="s" value="${esc(o.note || "")}" placeholder="ملاحظة (مثلاً: باقي مشروع سابق)">
-        <button class="x" data-act="del" data-arr="offcuts" data-i="${oi}" title="حذف الفضلة">✕</button>
-      </div>`).join("") : `<div class="cutnote">لا توجد فضلات مسجلة لهذه الخامة حالياً.</div>`}
-    </div>`;
-  })() : ""}
+  ${(!all && w && w.cat === "زجاج") ? "" : offcutsManagerHtml(p, all ? "" : (w ? w.name : ""))}
   ${mapsSection}
 
   <div class="cut-table-wrap">
     <h2 style="margin-top:16px">جدول المقاسات <small>جاهز للمراجعة أو النسخ المباشر لـ Cutting Optimization Pro لو المصنع طلبه.</small></h2>
-    <div class="addrow" style="margin:0 0 8px"><button class="btn pri sm" data-act="copycut">نسخ للقص (طول، عرض، كمية، تدوير، وصف)</button><button class="btn sm" data-act="copyall">نسخ الجدول كامل بالمفحار والشريط</button><span class="cutnote" id="copyst" style="align-self:center"></span></div>
+    <div class="addrow rot-bulk-bar" style="margin:0 0 8px">
+      <button class="btn pri sm" data-act="copycut">نسخ للقص (طول، عرض، كمية، تدوير، وصف)</button>
+      <button class="btn sm" data-act="copyall">نسخ الجدول كامل بالمفحار والشريط</button>
+      <span class="sp"></span>
+      <span class="cutnote">تحكم سريع بالتدوير ${all ? "(لكل القطع)" : `لـ «${esc(w?.name || "")}»`}:</span>
+      <button class="btn sm" data-act="bulkrot" data-w="${esc(UI.cutWood)}" data-v="نعم" title="السماح بتدوير كل قطع هذه الخامة لتقليل الهدر">تدوير الكل ↻</button>
+      <button class="btn sm" data-act="bulkrot" data-w="${esc(UI.cutWood)}" data-v="لا" title="منع تدوير كل قطع هذه الخامة والالتزام بالأبعاد">تثبيت الكل ⛔</button>
+      <button class="btn sm" data-act="bulkrot" data-w="${esc(UI.cutWood)}" data-v="auto" title="إرجاع كل القطع لإعداد الخامة الافتراضي">افتراضي الخامة</button>
+      <span class="cutnote" id="copyst" style="align-self:center"></span>
+    </div>
     <div class="tw"><table><thead><tr><th class="n">م</th><th class="n">الطول</th><th class="n">العرض</th><th class="n">الكمية</th><th>التدوير</th><th>الكود</th><th>القطعة</th>${all ? "<th>الخامة</th>" : ""}<th>نوع الشريط</th><th>مفحار / تشغيل</th><th class="n">م²</th><th class="n">شريط (م)</th></tr></thead><tbody>${body}</tbody></table></div>
   </div>`}`;
 }
@@ -6862,10 +7094,19 @@ document.addEventListener("input", (e) => {
     const p = P(); if (!p) return;
     const arr = p[t.dataset.popArr], u = arr?.[+t.dataset.popI];
     if (!u) return;
+    if (t.dataset.popArr === "manual") {
+      const fldName = t.dataset.popF;
+      if (fldName === "rot") {
+        u.rot = t.value === "auto" ? "auto" : t.value;
+        OPT_CACHE.clear();
+        touch(true); return;
+      }
+    }
     if (t.dataset.popArr === "cunits" && String(t.dataset.popK || "").startsWith("c_")) {
       const ii = +String(t.dataset.popK).slice(2), it = u.items?.[ii];
       if (!it) return;
       const fldName = t.dataset.popF;
+      if (fldName === "rot") { it.rot = t.value === "auto" ? "auto" : t.value; OPT_CACHE.clear(); touch(true); return; }
       if (fldName === "edgeWood") it.edgeWood = t.value === EDGE_INH ? EDGE_SAME : t.value;
       else if (fldName === "edgeSides") it.edgeSides = t.value;
       else if (fldName === "opType") {
@@ -6890,6 +7131,13 @@ document.addEventListener("input", (e) => {
     if (!u.pieceOps) u.pieceOps = {};
     const k = t.dataset.popK, fldName = t.dataset.popF;
     if (!u.pieceOps[k]) u.pieceOps[k] = {};
+    if (fldName === "rot") {
+      if (t.value === "auto") delete u.pieceOps[k].rot;
+      else u.pieceOps[k].rot = t.value;
+      OPT_CACHE.clear();
+      touch(true);
+      return;
+    }
     if (fldName === "edgeWood") {
       if (t.value === EDGE_INH) delete u.pieceOps[k].edgeWood;
       else u.pieceOps[k].edgeWood = t.value;
@@ -7064,6 +7312,7 @@ document.addEventListener("change", (e) => {
     [...p.units, ...p.lunits, ...(p.cunits || [])].forEach((u) => { Object.values(u.pieceOps || {}).forEach((op) => { if (op.edgeWood === old) op.edgeWood = nw; }); });
     (p.cunits || []).forEach((u) => { if (u.plinthWood === old) u.plinthWood = nw; (u.items || []).forEach((it) => { if (it.wood === old) it.wood = nw; if (it.edgeWood === old) it.edgeWood = nw; }); });
     p.manual.forEach((m) => { if (m.wood === old) m.wood = nw; if (m.edgeWood === old) m.edgeWood = nw; });
+    (p.offcuts || []).forEach((o) => { if (o.wood === old) o.wood = nw; });
     Object.keys(p.mat).forEach((k) => { if (p.mat[k] === old) p.mat[k] = nw; });
     touch(true);
   }
@@ -7080,7 +7329,7 @@ document.addEventListener("change", (e) => {
 });
 
 const ARR_NEW = {
-  manual: () => ({ code: "قطعة خاصة", name: "", qty: 1, len: 0, wid: 0, wood: P().woods[0]?.name || "", edgeWood: EDGE_SAME, opType: "none", opSide: "L1", opDist: P().settings.groove, extraOps: [], note: "-" }),
+  manual: () => ({ code: "قطعة خاصة", name: "", qty: 1, len: 0, wid: 0, wood: P().woods[0]?.name || "", rot: "auto", edgeWood: EDGE_SAME, opType: "none", opSide: "L1", opDist: P().settings.groove, extraOps: [], note: "-" }),
   laborExtra: () => ({ code: "تجليدات", desc: "", qty: 1, w: 100, h: 100, rate: 0 }),
   "track.payments": () => ({ date: today(), desc: "", method: "كاش", amount: 0 }),
   "track.expenses": () => ({ date: today(), desc: "", cat: "خامات", amount: 0 }),
@@ -7254,6 +7503,7 @@ async function act(el) {
     [...p.units, ...p.lunits].forEach((u) => { if (u.edgeBody === nm) u.edgeBody = EDGE_SAME; if (u.edgeDoor === nm) u.edgeDoor = EDGE_SAME; if (u.plinthWood === nm) u.plinthWood = PLINTH_INH; Object.values(u.pieceOps || {}).forEach((op) => { if (op.edgeWood === nm) op.edgeWood = EDGE_INH; }); });
     (p.cunits || []).forEach((u) => { if (u.plinthWood === nm) u.plinthWood = PLINTH_INH; (u.items || []).forEach((it) => { if (it.edgeWood === nm) it.edgeWood = EDGE_SAME; }); });
     p.manual.forEach((m) => { if (m.edgeWood === nm) m.edgeWood = EDGE_SAME; });
+    p.offcuts = (p.offcuts || []).filter((o) => o.wood !== nm);
     touch(true); showUndoToast(`تم حذف الخامة "${nm}"`); return;
   }
   if (a === "adda") {
@@ -7586,9 +7836,37 @@ async function act(el) {
   }
   if (a === "addoffcut") {
     if (!Array.isArray(p.offcuts)) p.offcuts = [];
-    p.offcuts.push({ id: uid(), wood: el.dataset.w || p.woods[0]?.name || "", len: 120, wid: 100, qty: 1, note: "" });
+    const defW = el.dataset.w || (p.woods.find((w) => w.cat !== "زجاج")?.name) || p.woods[0]?.name || "";
+    pushHistory("إضافة فضلة متاحة");
+    p.offcuts.push({ id: uid(), wood: defW, len: 120, wid: 100, qty: 1, note: "" });
     OPT_CACHE.clear();
     touch(true); return;
+  }
+  if (a === "bulkrot") {
+    const targetW = el.dataset.w, val = el.dataset.v;
+    const rows = cutRows(targetW);
+    if (!rows.length) return;
+    pushHistory("تعديل تدوير القطع");
+    rows.forEach((x) => {
+      if (!x.srcArr || x.srcIdx === undefined) return;
+      const item = p[x.srcArr]?.[x.srcIdx];
+      if (!item) return;
+      if (x.srcArr === "manual") {
+        item.rot = val;
+      } else if (x.srcArr === "cunits" && String(x.partKey || "").startsWith("c_")) {
+        const ci = item.items?.[+String(x.partKey).slice(2)];
+        if (ci) ci.rot = val;
+      } else {
+        if (!item.pieceOps) item.pieceOps = {};
+        if (!item.pieceOps[x.partKey]) item.pieceOps[x.partKey] = {};
+        if (val === "auto") delete item.pieceOps[x.partKey].rot;
+        else item.pieceOps[x.partKey].rot = val;
+      }
+    });
+    OPT_CACHE.clear();
+    touch(true);
+    setStatus(val === "نعم" ? "تم السماح بتدوير كل القطع ↻" : val === "لا" ? "تم تثبيت اتجاه كل القطع ⛔" : "تمت استعادة إعداد الخامة الافتراضي ✓");
+    return;
   }
   if (a === "drwcust") {
     const u = p.units?.[+el.dataset.i];
@@ -7659,7 +7937,7 @@ async function act(el) {
   if (a === "deepopt") {
     const wn = el.dataset.w;
     if (wn) {
-      DEEP_LEVEL[wn] = Math.min(2000, (DEEP_LEVEL[wn] || 0) + 500);
+      DEEP_LEVEL[wn] = Math.min(1200, (DEEP_LEVEL[wn] || 0) + 250);
       recalc();
       renderTab();
       updateBinds();
@@ -7982,6 +8260,7 @@ function renderSvgTipHtml(woodName, shIdx, pi) {
     <div class="ft-row"><span class="ft-lbl">الموقع (X, Y):</span><span class="ft-code">X: ${r1(it.x)} سم , Y: ${r1(it.y)} سم</span></div>
     <div class="ft-vars">
       <span><b>الخامة:</b> ${esc(p.wood)}</span>
+      <span><b>التدوير:</b> ${p.rot ? "مسموح ↻" : "ممنوع ⛔ (اتجاه ثابت)"}${p.rotCustom ? " · مخصص للقطعة" : " · افتراضي الخامة"}</span>
       <span><b>الشريط:</b> ${p.edgeWood === EDGE_NONE ? "بدون شريط" : `${esc(p.edgeWood)} (${esc(edgeSidesShort(p.edgeSides))})`}${p.edgeDiff ? " ★ (مميز)" : ""}</span>
       <span><b>التشغيل:</b> ${(p.ops && p.ops.length) ? p.ops.map((o) => `${o.opType === "led" ? "مفحار ليد" : o.opType === "glass" ? "مفحار زجاج" : "مفحار"} على ${esc(opSideFull(o.opSide))} بُعد ${r1(o.opDist)} سم`).join(" | ") : esc(p.note)}</span>
     </div>`;
