@@ -1,5 +1,5 @@
-// M.H DESIGN v31 — Offline-First Service Worker for Android PWA
-const CACHE_NAME = "mh-design-pwa-v31";
+// M.H DESIGN v32 — Offline-First Service Worker for Android PWA
+const CACHE_NAME = "mh-design-pwa-v32";
 const CORE_ASSETS = [
   "./",
   "./index.html",
