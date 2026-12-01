@@ -503,6 +503,191 @@ tr.row-new td{animation:rowFlash .9s ease-out}
 .scard-bw .scard-edge-note.is-mixed,.scard-bw .scard-edge-note.is-diff{background:#F1F5F9!important;border-bottom:1.2px solid #000!important}
 .edge-tri-ico{display:inline-block;width:10px;height:10px;vertical-align:middle;margin:0 3px}
 
+
+/* v33: A4 Manual Review Units Print Sheet & Top Action Bar */
+.units-print-sheet{display:none}
+.units-top-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.units-top-bar .utb-txt{font-size:12.5px;color:var(--muted)}
+.units-top-bar .utb-btns{display:flex;gap:8px;flex-wrap:wrap}
+
+
+/* v37: Refined Review Print — Clean Rectangular Badges (No Oval Circles) + Tuned A4 Landscape & Portrait Proportions */
+@media print{
+  body.print-rev-mode{background:#fff!important;color:#000!important;margin:0;padding:0}
+  body.print-rev-mode .top,
+  body.print-rev-mode #warn,
+  body.print-rev-mode h2,
+  body.print-rev-mode .stat,
+  body.print-rev-mode .alert.info,
+  body.print-rev-mode .step-bar,
+  body.print-rev-mode .no-print,
+  body.print-rev-mode .rev-3d-bar,
+  body.print-rev-mode #undotoast,
+  body.print-rev-mode #ftip{display:none!important}
+  body.print-rev-mode .wrap{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
+
+  body.print-rev-mode .print-hdr{
+    display:flex!important;justify-content:space-between;align-items:flex-end;
+    border-bottom:1.4pt solid #0F172A;padding-bottom:1.8mm;margin-bottom:2.5mm;
+    page-break-after:avoid;break-after:avoid;
+  }
+  body.print-rev-mode .print-hdr-co{font-size:13pt;font-weight:800;color:#0F172A}
+  body.print-rev-mode .print-hdr-sub{font-size:8.5pt;color:#334155}
+  body.print-rev-mode .print-hdr-meta{font-size:8.2pt;color:#1E293B;line-height:1.4}
+
+  /* Clean Rectangular Micro-Badges — replaces the heavy pill circles inside header & table cells */
+  body.print-rev-mode .tag{
+    display:inline-block!important;
+    background:#F8FAFC!important;color:#0F172A!important;
+    border:0.55pt solid #64748B!important;border-radius:3px!important;
+    padding:1px 6px!important;margin:1px 2px!important;
+    font-size:7.6pt!important;font-weight:600!important;line-height:1.3!important;
+    white-space:normal!important;max-width:100%!important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  body.print-rev-mode td .tag{
+    display:inline-block!important;
+    background:#F1F5F9!important;border:0.5pt solid #94A3B8!important;border-radius:2.5px!important;
+    padding:1px 4.5px!important;margin:1px 1px!important;font-size:7.2pt!important;line-height:1.25!important;
+  }
+  body.print-rev-mode .print-only{
+    display:inline-flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;line-height:1.25;
+  }
+
+  /* Unit Card Frame */
+  body.print-rev-mode .ucard{
+    display:block!important;width:100%!important;max-width:100%!important;
+    border:0.9pt solid #1E293B!important;border-radius:4px!important;background:#fff!important;color:#000!important;
+    margin:0!important;box-shadow:none!important;overflow:visible!important;
+    page-break-inside:avoid!important;break-inside:avoid!important;
+    page-break-after:always!important;break-after:page!important;
+  }
+  body.print-rev-mode .ucard:last-of-type{
+    page-break-after:auto!important;break-after:auto!important;
+  }
+  body.print-rev-mode .ucard-hdr{
+    display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:5px 7px!important;
+    background:#F1F5F9!important;color:#0F172A!important;border-bottom:0.8pt solid #334155!important;
+    padding:1.8mm 3mm!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  body.print-rev-mode .ucard-code{color:#0F172A!important;font-size:11.5pt!important;font-weight:800!important}
+  body.print-rev-mode .ucard-desc{color:#1E293B!important;font-size:9.5pt!important;font-weight:700!important;margin-inline-end:4px}
+  body.print-rev-mode .ucard-dims{
+    background:#fff!important;color:#1E293B!important;border-bottom:0.6pt dashed #94A3B8!important;
+    padding:1.3mm 3mm!important;font-size:8.2pt!important;gap:6px 12px!important;
+  }
+  body.print-rev-mode .ucard-body{padding:2mm 3mm!important;gap:2.2mm!important}
+
+  /* 3D Preview + Unit Specs Strip */
+  body.print-rev-mode .rev-3d-row{
+    display:grid!important;align-items:stretch!important;gap:7px!important;
+  }
+  body.print-rev-mode .rev-3d-card{
+    background:#fff!important;border:0.6pt solid #94A3B8!important;border-radius:3px!important;padding:1.2mm!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+  }
+  body.print-rev-mode .rev-3d-info{
+    background:#FAFAFA!important;border:0.6pt solid #94A3B8!important;border-radius:3px!important;
+    padding:1.8mm 2.8mm!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  body.print-rev-mode .rev-3d-legend{
+    padding-top:1.2mm!important;border-top:0.5pt dashed #CBD5E1!important;font-size:7.6pt!important;color:#334155!important;
+  }
+
+  /* Tables Base */
+  body.print-rev-mode .ucard-sec-t{
+    color:#0F172A!important;font-size:8.6pt!important;font-weight:700!important;margin:0 0 1mm!important;
+  }
+  body.print-rev-mode .tw{
+    overflow:visible!important;border:0.65pt solid #334155!important;border-radius:0!important;width:100%!important;
+  }
+  body.print-rev-mode table{
+    width:100%!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;
+  }
+  body.print-rev-mode th{
+    background:#E2E8F0!important;color:#0F172A!important;border:0.55pt solid #475569!important;
+    font-weight:700!important;text-align:center!important;white-space:normal!important;line-height:1.2!important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  body.print-rev-mode td,body.print-rev-mode tfoot td{
+    border:0.45pt solid #94A3B8!important;color:#000!important;background:#fff!important;
+    white-space:normal!important;word-break:break-word!important;line-height:1.25!important;
+  }
+  body.print-rev-mode tbody tr:nth-child(even) td{
+    background:#F8FAFC!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  body.print-rev-mode tfoot td{
+    background:#EEF2F6!important;font-weight:700!important;border-top:0.7pt solid #334155!important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+
+  /* ===== A4 LANDSCAPE PROPORTIONS (281mm usable width) ===== */
+  body.print-rev-land{font-size:8.8pt}
+  body.print-rev-land .rev-3d-row{grid-template-columns:182px 1fr!important}
+  body.print-rev-land .rev-3d-canvas{width:170px!important;height:122px!important;border:0!important}
+  body.print-rev-land .rev-3d-info{font-size:8.4pt!important}
+  body.print-rev-land .rev-3d-specs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px 10px!important}
+  body.print-rev-land table{font-size:8.1pt!important}
+  body.print-rev-land th{padding:1.2mm 1.5mm!important;font-size:7.9pt!important}
+  body.print-rev-land td,body.print-rev-land tfoot td{padding:1.05mm 1.5mm!important}
+  /* Balanced 10-column widths for Wood Pieces Table on Landscape */
+  body.print-rev-land .rev-wood-tbl th:nth-child(1){width:17%}  /* العنصر */
+  body.print-rev-land .rev-wood-tbl th:nth-child(2){width:5%}   /* العدد */
+  body.print-rev-land .rev-wood-tbl th:nth-child(3){width:7.5%} /* الطول */
+  body.print-rev-land .rev-wood-tbl th:nth-child(4){width:7.5%} /* العرض */
+  body.print-rev-land .rev-wood-tbl th:nth-child(5){width:15%}  /* نوع الخشب */
+  body.print-rev-land .rev-wood-tbl th:nth-child(6){width:7%}   /* التدوير */
+  body.print-rev-land .rev-wood-tbl th:nth-child(7){width:14%}  /* نوع الشريط */
+  body.print-rev-land .rev-wood-tbl th:nth-child(8){width:14%}  /* مفحار / تشغيل */
+  body.print-rev-land .rev-wood-tbl th:nth-child(9){width:6.5%} /* شريط م */
+  body.print-rev-land .rev-wood-tbl th:nth-child(10){width:6.5%}/* م² */
+  /* Balanced 6-column widths for Accessories Table on Landscape */
+  body.print-rev-land .rev-acc-tbl th:nth-child(1){width:22%}
+  body.print-rev-land .rev-acc-tbl th:nth-child(2){width:34%}
+  body.print-rev-land .rev-acc-tbl th:nth-child(3){width:10%}
+  body.print-rev-land .rev-acc-tbl th:nth-child(4){width:10%}
+  body.print-rev-land .rev-acc-tbl th:nth-child(5){width:11%}
+  body.print-rev-land .rev-acc-tbl th:nth-child(6){width:13%}
+
+  /* ===== A4 PORTRAIT PROPORTIONS (196mm usable width) ===== */
+  body.print-rev-port{font-size:8pt}
+  body.print-rev-port .ucard-hdr{padding:1.5mm 2.5mm!important;gap:4px 5px!important}
+  body.print-rev-port .ucard-code{font-size:10.5pt!important}
+  body.print-rev-port .ucard-desc{font-size:8.8pt!important}
+  body.print-rev-port .ucard-dims{padding:1.1mm 2.5mm!important;font-size:7.6pt!important;gap:3px 8px!important}
+  body.print-rev-port .ucard-body{padding:1.6mm 2.5mm!important;gap:1.8mm!important}
+  body.print-rev-port .rev-3d-row{grid-template-columns:138px 1fr!important;gap:5px!important}
+  body.print-rev-port .rev-3d-canvas{width:130px!important;height:94px!important;border:0!important}
+  body.print-rev-port .rev-3d-info{padding:1.3mm 2mm!important;font-size:7.5pt!important}
+  body.print-rev-port .rev-3d-specs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2px 6px!important}
+  body.print-rev-port .rev-3d-specs div b{font-size:6.8pt!important}
+  body.print-rev-port .ucard-sec-t{font-size:8pt!important;margin:0 0 0.8mm!important}
+  body.print-rev-port table{font-size:7.1pt!important}
+  body.print-rev-port th{padding:0.95mm 0.9mm!important;font-size:6.9pt!important}
+  body.print-rev-port td,body.print-rev-port tfoot td{padding:0.85mm 0.9mm!important}
+  body.print-rev-port .tag{font-size:6.8pt!important;padding:0.5px 4px!important}
+  body.print-rev-port td .tag{font-size:6.5pt!important;padding:0.5px 3px!important}
+  /* Tuned 10-column widths for 196mm Portrait width so NO column is squeezed or clipped! */
+  body.print-rev-port .rev-wood-tbl th:nth-child(1){width:17%}  /* العنصر */
+  body.print-rev-port .rev-wood-tbl th:nth-child(2){width:4.8%} /* العدد */
+  body.print-rev-port .rev-wood-tbl th:nth-child(3){width:6.8%} /* الطول */
+  body.print-rev-port .rev-wood-tbl th:nth-child(4){width:6.8%} /* العرض */
+  body.print-rev-port .rev-wood-tbl th:nth-child(5){width:15.5%}/* نوع الخشب */
+  body.print-rev-port .rev-wood-tbl th:nth-child(6){width:6.6%} /* التدوير */
+  body.print-rev-port .rev-wood-tbl th:nth-child(7){width:14.5%}/* نوع الشريط */
+  body.print-rev-port .rev-wood-tbl th:nth-child(8){width:15%}  /* مفحار / تشغيل */
+  body.print-rev-port .rev-wood-tbl th:nth-child(9){width:6.5%} /* شريط م */
+  body.print-rev-port .rev-wood-tbl th:nth-child(10){width:6.5%}/* م² */
+  /* Tuned 6-column widths for Accessories Table on Portrait */
+  body.print-rev-port .rev-acc-tbl th:nth-child(1){width:23%}
+  body.print-rev-port .rev-acc-tbl th:nth-child(2){width:33%}
+  body.print-rev-port .rev-acc-tbl th:nth-child(3){width:10%}
+  body.print-rev-port .rev-acc-tbl th:nth-child(4){width:9%}
+  body.print-rev-port .rev-acc-tbl th:nth-child(5){width:11%}
+  body.print-rev-port .rev-acc-tbl th:nth-child(6){width:14%}
+}
+
 @media print{
   body.print-cut-mode .scard-edge-note{
     display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap;gap:4px 10px;
@@ -648,7 +833,7 @@ tr.row-new td{animation:rowFlash .9s ease-out}
     <div class="brand-wrap">
       <span class="brand-mark"></span>
       <div class="brand-txt">
-        <h1 class="brand">M.H DESIGN <span class="ver-pill">v32</span></h1>
+        <h1 class="brand">M.H DESIGN <span class="ver-pill">v37</span></h1>
         <span class="brand-eng">المهندس محمد حامد</span>
       </div>
     </div>
@@ -1694,7 +1879,7 @@ function optimizeCutPlan(rows, sheetL, sheetW, kerf, trim, extraTrials, offcutsL
   const offBinsAsc  = offBinsRaw.slice().sort((a, b) => (a.L * a.W) - (b.L * b.W));
 
   const offSig = offBinsDesc.map((b) => `${b.L}x${b.W}`).join(",");
-  const sig = `v32|${sL}|${sW}|${krf}|${trm}|${jitterN}|${offSig}|` + rows.map((x) => `${x.unit}:${x.name}:${x.qty}:${x.len}:${x.wid}:${x.rot}:${x.rotCustom?1:0}:${x.edgeWood}:${x.edgeSides}:${x.edgeDiff?1:0}:${(x.ops||[]).map(o=>o.opType+o.opSide+o.opDist).join(",")}:${x.note}`).join(";");
+  const sig = `v37|${sL}|${sW}|${krf}|${trm}|${jitterN}|${offSig}|` + rows.map((x) => `${x.unit}:${x.name}:${x.qty}:${x.len}:${x.wid}:${x.rot}:${x.rotCustom?1:0}:${x.edgeWood}:${x.edgeSides}:${x.edgeDiff?1:0}:${(x.ops||[]).map(o=>o.opType+o.opSide+o.opDist).join(",")}:${x.note}`).join(";");
   if (OPT_CACHE.has(sig)) return OPT_CACHE.get(sig);
 
   // Expand quantities into individual physical panels
@@ -4271,7 +4456,7 @@ function updateSyncUI(state, msg) {
 
 function buildSyncPayload() {
   return {
-    version: 32,
+    version: 37,
     updatedAt: Date.now(),
     kitchens: S.ks.map((x) => ({ id: x.id, updated: +x.updated || 0, project: x.project })),
     deleted: S.deleted || {},
@@ -4406,7 +4591,7 @@ function persistAll(skipCloud) {
   if (!skipCloud) scheduleCloudSync();
   if (window.pywebview && window.pywebview.api && window.pywebview.api.save_store) {
     const dbStr = JSON.stringify({
-      version: 32, kitchens: payload, deleted: S.deleted || {},
+      version: 37, kitchens: payload, deleted: S.deleted || {},
       template: S.tpl || null, tplUpdated: S.tplUpdated || 0,
       globalFormulas: S.globalFormulas || {}, formulasUpdated: S.formulasUpdated || 0,
       cloud: { url: CLOUD.url, pin: CLOUD.pin, autoSync: CLOUD.autoSync, lastSync: CLOUD.lastSync }
@@ -5143,6 +5328,288 @@ function customUnitEditorHtml(uIdx, u, p) {
   </div>`;
 }
 
+function unitFacadeM2(u, isL, S) {
+  if (typeof unitFacadeArea === "function") return +unitFacadeArea(u, isL, S) || 0;
+  const q = +u?.qty || 0, w = (isL ? (+u?.W1 || 0) : (+u?.W || 0)), h = +u?.H || 0;
+  return r2((w * h * q) / 10000);
+}
+function customUnitFacadeM2(u, S) {
+  const q = +u?.qty || 0, w = +u?.W || 0;
+  const baseH = +u?.H || 0;
+  const plAdd = (S?.addPlinthToTallArea && (u?.loc === "كامل الارتفاع" || u?.loc === "بلت-إن") && u?.plinthMode && u?.plinthMode !== "none") ? (+S?.plinthH || 0) : 0;
+  return r2((w * (baseH + plAdd) * q) / 10000);
+}
+
+function safePlinthModeLabel(mode, isL) {
+  if (typeof plinthModeLabel === "function") return plinthModeLabel(mode, !!isL);
+  const list = isL ? (typeof PLINTH_L_MODES !== "undefined" ? PLINTH_L_MODES : []) : (typeof PLINTH_STD_MODES !== "undefined" ? PLINTH_STD_MODES : []);
+  const f = list.find((x) => x[0] === (mode || "none"));
+  return f ? (f[2] || f[1]) : (mode && mode !== "none" ? String(mode) : "بدون");
+}
+
+function buildUnitsPrintSheetHtml(p) {
+  const accName = (id) => (id && res?.accById?.[id] ? res.accById[id].desc : "");
+  const unitAccSummary = (u) => {
+    const parts = [];
+    if (u.hingeId && accName(u.hingeId)) parts.push(`مفصلة: ${accName(u.hingeId)}`);
+    if (u.slideId && (+u.drawers > 0) && accName(u.slideId)) parts.push(`مجرى: ${accName(u.slideId)}`);
+    if (u.handleId && accName(u.handleId)) parts.push(`مقبض: ${accName(u.handleId)}`);
+    (u.extraAcc || []).filter((x) => x.id && +x.qty > 0).forEach((x) => {
+      const nm = accName(x.id);
+      if (nm) parts.push(`${nm} ×${x.qty}`);
+    });
+    return parts.join(" | ") || "—";
+  };
+  const edgeLbl = (ew, woodFallback) => {
+    if (!ew || ew === EDGE_SAME) return "نفس الخشب";
+    if (ew === EDGE_NONE) return "بدون شريط";
+    return ew;
+  };
+  const plinthLbl = (pm) => {
+    return safePlinthModeLabel(pm, false);
+  };
+  const matSummary = (u) => {
+    const b = u.m1 || "-";
+    const d = u.door || "-";
+    const eb = edgeLbl(u.edgeBody, b);
+    const ed = edgeLbl(u.edgeDoor, d);
+    let s = `علبة: ${b} | ضلفة: ${d}`;
+    if (eb !== "نفس الخشب" || ed !== "نفس الخشب") s += ` | شريط: ${eb === ed ? eb : `علبة ${eb} / ضلفة ${ed}`}`;
+    return s;
+  };
+
+  const stdQty = (p.units || []).reduce((s, u) => s + (+u.qty || 0), 0);
+  const lQty   = (p.lunits || []).reduce((s, u) => s + (+u.qty || 0), 0);
+  const cQty   = (p.cunits || []).reduce((s, u) => s + (+u.qty || 0), 0);
+  const manQty = (p.manual || []).reduce((s, m) => s + (+m.qty || 0), 0);
+  const offQty = (p.offcuts || []).reduce((s, o) => s + Math.max(0, +o.qty || 0), 0);
+
+  // 1) Standard units table
+  let secStd = "";
+  if ((p.units || []).length) {
+    let totF = 0;
+    const trs = p.units.map((u, i) => {
+      const fArea = unitFacadeM2(u, false, p.settings);
+      totF += fArea;
+      const specBits = [];
+      if (+u.doors > 0) specBits.push(`${u.doors} ضلفة`);
+      if (+u.shelves > 0) specBits.push(`${u.shelves} رف`);
+      if (+u.drawers > 0) specBits.push(`${u.drawers} درج`);
+      const blBits = [u.hasBack !== false ? "بظهر" : "بدون ظهر"];
+      if (UPPER.includes(u.type) && u.hasLed) blBits.push("ليد");
+      if (u.plinthMode && u.plinthMode !== "none") blBits.push(`وزر: ${plinthLbl(u.plinthMode)}`);
+      return `<tr>
+        <td class="tc">${i + 1}</td>
+        <td class="tc"><b>${esc(u.code || "")}</b></td>
+        <td>${esc(u.desc || "—")}${u.note ? ` <small>(${esc(u.note)})</small>` : ""}</td>
+        <td class="tc">${esc(u.type || "")}</td>
+        <td class="tn">${u.qty}</td>
+        <td class="tn">${u.W}×${u.H}×${u.D}</td>
+        <td class="tc">${specBits.join(" · ") || "—"}</td>
+        <td class="tc">${blBits.join(" · ")}</td>
+        <td>${esc(matSummary(u))}</td>
+        <td>${esc(unitAccSummary(u))}</td>
+        <td class="tn">${nf(fArea, 2)}</td>
+        <td class="tchk">☐</td>
+      </tr>`;
+    }).join("");
+    secStd = `<div class="ups-sec">
+      <h3 class="ups-sec-t">أولاً: الوحدات القياسية (${p.units.length} بند · إجمالي العدد: ${stdQty})</h3>
+      <table class="ups-tbl">
+        <thead><tr><th>م</th><th>الكود</th><th>الوصف</th><th>النوع</th><th>العدد</th><th>عرض×ارتفاع×عمق</th><th>ضلف / رفوف / أدراج</th><th>الظهر / الليد / الوزر</th><th>الخامات والشريط</th><th>الإكسسوارات والميكانزمات</th><th>م² واجهة</th><th>✓</th></tr></thead>
+        <tbody>${trs}</tbody>
+        <tfoot><tr><td colspan="4">إجمالي الوحدات القياسية</td><td class="tn">${stdQty}</td><td colspan="5"></td><td class="tn">${nf(totF, 2)}</td><td></td></tr></tfoot>
+      </table>
+    </div>`;
+  }
+
+  // 2) L-Corner units table
+  let secL = "";
+  if ((p.lunits || []).length) {
+    let totFL = 0;
+    const trs = p.lunits.map((u, i) => {
+      const fArea = unitFacadeM2(u, true, p.settings);
+      totFL += fArea;
+      const specBits = [];
+      if (+u.doors > 0) specBits.push(`${u.doors} ضلفة`);
+      if (+u.shelves > 0) specBits.push(`${u.shelves} رف`);
+      const blBits = [u.hasBack !== false ? "بظهر" : "بدون ظهر"];
+      if (u.type === "ركنة L علوي" && u.hasLed) blBits.push("ليد");
+      if (u.plinthMode && u.plinthMode !== "none") blBits.push(`وزر: ${plinthLbl(u.plinthMode)}`);
+      return `<tr>
+        <td class="tc">${i + 1}</td>
+        <td class="tc"><b>${esc(u.code || "")}</b></td>
+        <td>${esc(u.desc || "—")}${u.note ? ` <small>(${esc(u.note)})</small>` : ""}</td>
+        <td class="tc">${esc(u.type || "")}</td>
+        <td class="tn">${u.qty}</td>
+        <td class="tn">${u.W1}×${u.D1} | ${u.W2}×${u.D2} | ع ${u.H}</td>
+        <td class="tc">${specBits.join(" · ") || "—"}</td>
+        <td class="tc">${blBits.join(" · ")}</td>
+        <td>${esc(matSummary(u))}</td>
+        <td>${esc(unitAccSummary(u))}</td>
+        <td class="tn">${nf(fArea, 2)}</td>
+        <td class="tchk">☐</td>
+      </tr>`;
+    }).join("");
+    secL = `<div class="ups-sec">
+      <h3 class="ups-sec-t">ثانياً: وحدات الركنة حرف L (${p.lunits.length} بند · إجمالي العدد: ${lQty})</h3>
+      <table class="ups-tbl">
+        <thead><tr><th>م</th><th>الكود</th><th>الوصف</th><th>النوع</th><th>العدد</th><th>ذراع 1 | ذراع 2 | الارتفاع</th><th>ضلف / رفوف</th><th>الظهر / الليد / الوزر</th><th>الخامات والشريط</th><th>الإكسسوارات</th><th>م² واجهة</th><th>✓</th></tr></thead>
+        <tbody>${trs}</tbody>
+        <tfoot><tr><td colspan="4">إجمالي وحدات الركنة</td><td class="tn">${lQty}</td><td colspan="5"></td><td class="tn">${nf(totFL, 2)}</td><td></td></tr></tfoot>
+      </table>
+    </div>`;
+  }
+
+  // 3) Custom Units + their detailed wood pieces!
+  let secC = "";
+  if ((p.cunits || []).length) {
+    let totFC = 0;
+    const sumTrs = p.cunits.map((u, i) => {
+      const fArea = customUnitFacadeM2(u, p.settings);
+      totFC += fArea;
+      const itemsCnt = (u.items || []).reduce((s, it) => s + (+it.qty || 0), 0);
+      return `<tr>
+        <td class="tc">${i + 1}</td>
+        <td class="tc"><b>${esc(u.code || "")}</b></td>
+        <td>${esc(u.desc || "—")}</td>
+        <td class="tc">${esc(u.loc || "سفلي")}</td>
+        <td class="tn">${u.qty}</td>
+        <td class="tn">${u.W}×${u.H}×${u.D}</td>
+        <td class="tn">${itemsCnt}</td>
+        <td>${esc(unitAccSummary(u))}</td>
+        <td class="tn">${nf(fArea, 2)}</td>
+        <td class="tchk">☐</td>
+      </tr>`;
+    }).join("");
+
+    // Detailed pieces of custom units from res.unitDetails (kind === "custom")
+    const customDetails = (res?.unitDetails || []).filter((d) => d.kind === "custom");
+    let cpTrs = "", cpIdx = 0, cpQtyTot = 0, cpAreaTot = 0;
+    customDetails.forEach((d) => {
+      (d.pieces || []).forEach((x) => {
+        cpIdx++; cpQtyTot += (+x.qty || 0); cpAreaTot += (+x.area || 0);
+        cpTrs += `<tr>
+          <td class="tc">${cpIdx}</td>
+          <td class="tc"><b>${esc(d.code)}</b></td>
+          <td>${esc(x.name)}</td>
+          <td class="tn">${x.qty}</td>
+          <td class="tn">${nf(x.len, 1)}</td>
+          <td class="tn">${nf(x.wid, 1)}</td>
+          <td>${esc(x.wood)}</td>
+          <td class="tc">${x.rot === "نعم" ? "يدور" : "لا يدور"}</td>
+          <td>${esc(x.edgeWood === EDGE_NONE ? "بدون شريط" : x.edgeWood)}</td>
+          <td>${esc(x.note || "—")}</td>
+          <td class="tchk">☐</td>
+        </tr>`;
+      });
+    });
+
+    secC = `<div class="ups-sec">
+      <h3 class="ups-sec-t">ثالثاً: الوحدات المخصصة (${p.cunits.length} وحدة · إجمالي العدد: ${cQty})</h3>
+      <table class="ups-tbl">
+        <thead><tr><th>م</th><th>الكود</th><th>الوصف</th><th>المكان</th><th>العدد</th><th>عرض×ارتفاع×عمق</th><th>عدد القطع</th><th>الإكسسوارات</th><th>م² واجهة</th><th>✓</th></tr></thead>
+        <tbody>${sumTrs}</tbody>
+        <tfoot><tr><td colspan="4">إجمالي الوحدات المخصصة</td><td class="tn">${cQty}</td><td colspan="3"></td><td class="tn">${nf(totFC, 2)}</td><td></td></tr></tfoot>
+      </table>
+      ${cpTrs ? `<table class="ups-tbl" style="margin-top:2mm">
+        <thead><tr><th>م</th><th>الوحدة المخصصة</th><th>اسم القطعة</th><th>العدد</th><th>الطول (سم)</th><th>العرض (سم)</th><th>الخامة</th><th>التدوير</th><th>الشريط</th><th>مفحار / ملاحظة</th><th>✓</th></tr></thead>
+        <tbody>${cpTrs}</tbody>
+        <tfoot><tr><td colspan="3">إجمالي قطع الوحدات المخصصة</td><td class="tn">${cpQtyTot}</td><td colspan="6">إجمالي المساحة الصافية: ${nf(cpAreaTot, 3)} م²</td><td></td></tr></tfoot>
+      </table>` : ""}
+    </div>`;
+  }
+
+  // 4) Manual Special Wood Pieces (القطع الخاصة)
+  let secMan = "";
+  const manPieces = res?.manualList || [];
+  if (manPieces.length) {
+    let mArea = 0, mEdge = 0, mQty = 0;
+    const trs = manPieces.map((x, i) => {
+      mQty += (+x.qty || 0); mArea += (+x.area || 0); mEdge += (+x.edge || 0);
+      return `<tr>
+        <td class="tc">${i + 1}</td>
+        <td class="tc"><b>${esc(x.unit || "قطعة خاصة")}</b></td>
+        <td>${esc(x.name || "—")}</td>
+        <td class="tn">${x.qty}</td>
+        <td class="tn">${nf(x.len, 1)}</td>
+        <td class="tn">${nf(x.wid, 1)}</td>
+        <td>${esc(x.wood || "—")}</td>
+        <td class="tc">${x.rot === "نعم" ? "يدور" : "لا يدور"}</td>
+        <td>${esc(x.edgeWood === EDGE_NONE ? "بدون شريط" : x.edgeWood)}</td>
+        <td>${esc(x.note || "—")}</td>
+        <td class="tn">${nf(x.area, 3)}</td>
+        <td class="tchk">☐</td>
+      </tr>`;
+    }).join("");
+    secMan = `<div class="ups-sec">
+      <h3 class="ups-sec-t">رابعاً: القطع الخاصة — قطع الخشب المضافة يدوياً (${manPieces.length} بند · إجمالي العدد: ${mQty})</h3>
+      <table class="ups-tbl">
+        <thead><tr><th>م</th><th>الكود / الوحدة</th><th>اسم القطعة</th><th>العدد</th><th>الطول (سم)</th><th>العرض (سم)</th><th>الخامة</th><th>التدوير</th><th>نوع الشريط</th><th>مفحار / ملاحظة</th><th>م²</th><th>✓</th></tr></thead>
+        <tbody>${trs}</tbody>
+        <tfoot><tr><td colspan="3">إجمالي القطع الخاصة</td><td class="tn">${mQty}</td><td colspan="4"></td><td colspan="2">شريط: ${nf(mEdge, 2)} م</td><td class="tn">${nf(mArea, 3)}</td><td></td></tr></tfoot>
+      </table>
+    </div>`;
+  }
+
+  // 5) Available Offcuts (الفضلات المتاحة)
+  let secOff = "";
+  if ((p.offcuts || []).length) {
+    let offArea = 0;
+    const trs = p.offcuts.map((o, i) => {
+      const a = ((+o.len || 0) * (+o.wid || 0) / 10000) * (+o.qty || 0);
+      offArea += a;
+      return `<tr>
+        <td class="tc">${i + 1}</td>
+        <td><b>${esc(o.wood || "—")}</b></td>
+        <td class="tn">${nf(o.len, 1)}</td>
+        <td class="tn">${nf(o.wid, 1)}</td>
+        <td class="tn">${o.qty}</td>
+        <td>${esc(o.note || "—")}</td>
+        <td class="tn">${nf(a, 3)}</td>
+        <td class="tchk">☐</td>
+      </tr>`;
+    }).join("");
+    secOff = `<div class="ups-sec">
+      <h3 class="ups-sec-t">خامساً: الفضلات المتاحة في المخزن (${offQty} فضلة · ${nf(offArea, 2)} م²)</h3>
+      <table class="ups-tbl">
+        <thead><tr><th>م</th><th>الخامة</th><th>الطول (سم)</th><th>العرض (سم)</th><th>العدد</th><th>ملاحظة</th><th>م²</th><th>✓</th></tr></thead>
+        <tbody>${trs}</tbody>
+      </table>
+    </div>`;
+  }
+
+  const emptyMsg = (!secStd && !secL && !secC && !secMan)
+    ? `<p style="text-align:center;padding:20px;border:1pt solid #334155">لا توجد وحدات أو قطع خشب مسجلة في هذا المشروع حالياً.</p>`
+    : "";
+
+  return `<div class="units-print-sheet">
+    <div class="ups-hdr">
+      <div>
+        <div class="ups-co">M.H DESIGN</div>
+        <div class="ups-sub">كشف الوحدات والقطع الخاصة للمراجعة اليدوية — ${esc(p.engineer || "المهندس محمد حامد")}</div>
+      </div>
+      <div class="ups-meta">
+        <div><b>المشروع:</b> ${esc(p.name || "—")}${p.client ? ` | <b>العميل:</b> ${esc(p.client)}` : ""}</div>
+        <div>${p.site ? `<b>الموقع:</b> ${esc(p.site)} | ` : ""}<b>التاريخ:</b> ${esc(p.date || today())}</div>
+      </div>
+    </div>
+    <div class="ups-kpis">
+      <div class="ups-kpi"><b>إجمالي الوحدات:</b> ${stdQty + lQty + cQty}</div>
+      <div class="ups-kpi"><b>القطع الخاصة:</b> ${manQty}</div>
+      <div class="ups-kpi"><b>إجمالي قطع الخشب:</b> ${res?.tot?.cnt || 0}</div>
+      <div class="ups-kpi"><b>صافي الخشب:</b> ${nf(res?.tot?.net || 0, 2)} م²</div>
+      <div class="ups-kpi"><b>إجمالي الشريط:</b> ${nf(res?.tot?.edge || 0, 1)} م</div>
+      <div class="ups-kpi"><b>الألواح المطلوبة:</b> ${res?.tot?.boards || 0} لوح</div>
+    </div>
+    ${emptyMsg}${secStd}${secL}${secC}${secMan}${secOff}
+    <div class="ups-foot-note">
+      <span>M.H DESIGN — جدول المراجعة اليدوية (A4) | عمود (✓) للتعليم اليدوي بالقلم أثناء المراجعة</span>
+      <span>تاريخ الطباعة: ${today()}</span>
+    </div>
+  </div>`;
+}
+
 function tUnits(p) {
   const rows = p.units.map((u, i) => {
     const x = UI.exp["U" + i];
@@ -5264,7 +5731,16 @@ function tUnits(p) {
       <td style="white-space:nowrap"><button class="btn sm swap-btn" data-act="swapman" data-i="${i}" title="عكس الطول والعرض (اتجاه العروق) ⇄">⇄</button> <button class="x" data-act="del" data-arr="manual" data-i="${i}" title="حذف">✕</button></td></tr>`).join("");
 
   const empty = (n, c) => `<tr><td colspan="${c}" class="empty" style="padding:22px">${n}</td></tr>`;
-  return `<div id="warn"></div>
+  return `${buildUnitsPrintSheetHtml(p)}
+  <div class="units-screen-wrap">
+  <div id="warn"></div>
+  <div class="units-top-bar no-print">
+    <div class="utb-txt"><b>طباعة ومراجعة الوحدات يدوياً (A4):</b> اطبع كل الوحدات القياسية والركنات والمخصصة والقطع الخاصة في جدول واحد منظّم بعمود مراجعة (☐)، أو صدّرها شيت إكسيل جاهز للطباعة A4 مباشرة.</div>
+    <div class="utb-btns">
+      <button class="btn pri sm" data-act="printunits">طباعة جدول الوحدات (A4)</button>
+      <button class="btn sm" data-act="xlsxunits">تصدير جدول الوحدات فقط (Excel A4)</button>
+    </div>
+  </div>
   <div class="alert info"><b>تذكير سريع:</b><span>اضغط <b>خامات وإكسسوارات</b> جنب أي وحدة عشان تغيّر خامتها أو تختار نوع المفصلة/المجرى/المقبض أو تضيف لها ميكانزم (مطبقية، ترولي زيت، باسكت...). كل حاجة بتتجمع أوتوماتيك في الحصر والتسعير.</span></div>
 
   <h2>الوحدات القياسية <small>المقاسات بالسنتيمتر.</small></h2>
@@ -5293,6 +5769,7 @@ function tUnits(p) {
   <div class="step-bar">
     <span class="cutnote">خلّصت إدخال الوحدات؟ راجع كل وحدة بعناصرها ومقاساتها وخشبها وإكسسواراتها قبل القص.</span>
     <button class="btn pri" data-act="tab" data-tab="review">التالي: 3. مراجعة الوحدات ←</button>
+  </div>
   </div>`;
 }
 
@@ -6533,7 +7010,7 @@ function tReview(p) {
         </div>
         <div>
           <div class="ucard-sec-t"><span>أولاً: عناصر الوحدة والخشب والمقاسات</span><span>${u.piecesQty} قطعة · ${nf(u.piecesArea, 2)} م² · شريط ${nf(u.piecesEdge, 1)} م</span></div>
-          <div class="tw"><table>
+          <div class="tw"><table class="rev-wood-tbl">
             <thead><tr><th>العنصر / القطعة</th><th class="n">العدد</th><th class="n">الطول (سم)</th><th class="n">العرض (سم)</th><th>نوع الخشب</th><th>التدوير</th><th>نوع الشريط</th><th>مفحار / تشغيل</th><th class="n">شريط (م)</th><th class="n">م²</th></tr></thead>
             <tbody>${woodRows}</tbody>
             <tfoot><tr><td>إجمالي الخشب للوحدة</td><td class="ro">${u.piecesQty}</td><td colspan="6"></td><td class="ro">${nf(u.piecesEdge, 2)}</td><td class="ro">${nf(u.piecesArea, 3)}</td></tr></tfoot>
@@ -6541,7 +7018,7 @@ function tReview(p) {
         </div>
         <div>
           <div class="ucard-sec-t"><span>ثانياً: إكسسوارات وميكانزمات الوحدة وعددها</span><span>إجمالي الإكسسوارات: ${nf(u.accTotal, 0)} ج.م</span></div>
-          ${accRows ? `<div class="tw"><table>
+          ${accRows ? `<div class="tw"><table class="rev-acc-tbl">
             <thead><tr><th>التصنيف / النوع</th><th>الإكسسوار / الميكانزم</th><th class="n">العدد / الكمية</th><th class="n">الوحدة</th><th class="n">سعر الوحدة</th><th class="n">الإجمالي (ج.م)</th></tr></thead>
             <tbody>${accRows}</tbody>
             <tfoot><tr><td colspan="5">إجمالي تكلفة إكسسوارات الوحدة</td><td class="ro">${nf(u.accTotal, 0)}</td></tr></tfoot>
@@ -6598,7 +7075,8 @@ function tReview(p) {
     </div>
     <input class="rev-search" id="revsearch" type="search" value="${esc(UI.revQuery || "")}" placeholder="ابحث بكود الوحدة، نوع الخشب، أو اسم الإكسسوار...">
     <button class="btn sm" data-act="revall">${allCollapsed ? "فتح كل البطاقات" : "طي كل البطاقات"}</button>
-    <button class="btn pri sm" data-act="printrev">طباعة بطاقات المراجعة</button>
+    <button class="btn pri sm" data-act="printrevland">طباعة المراجعة (A4 Landscape)</button>
+    <button class="btn sm" data-act="printrev">طباعة (A4 Portrait)</button>
   </div>
   ${cardsHtml || manualCard ? (cardsHtml + manualCard) : `<div class="empty">مفيش وحدات مطابقة للبحث أو الفلتر الحالي.</div>`}
   <div class="step-bar no-print">
@@ -8082,7 +8560,10 @@ async function act(el) {
   }
   if (a === "printcut") { runTechnicalPrint("cut"); return; }
   if (a === "printelev") { runTechnicalPrint("elev"); return; }
-  if (a === "printrev" || a === "printdoc") { runTechnicalPrint("portrait"); return; }
+  if (a === "printunits") { runTechnicalPrint("units"); return; }
+  if (a === "printrevland") { runTechnicalPrint("rev-land"); return; }
+  if (a === "printrev") { runTechnicalPrint("rev-port"); return; }
+  if (a === "printdoc") { runTechnicalPrint("portrait"); return; }
   if (a === "layv") { UI.layView = el.dataset.v; renderTab(); return; }
   if (a === "selwall") { UI.wallIdx = +el.dataset.wi || 0; renderTab(); return; }
   if (a === "wallmode") { UI.wallMode = el.dataset.m; renderTab(); return; }
@@ -8482,6 +8963,7 @@ async function act(el) {
   }
   if (a === "jsonin") { document.getElementById("jsonfile").click(); return; }
   if (a === "xlsx") { await exportXlsx(); return; }
+  if (a === "xlsxunits") { await exportUnitsXlsx(); return; }
 }
 document.addEventListener("click", (e) => { const el = e.target.closest("[data-act]"); if (el && !el.dataset.actChange) { Promise.resolve(act(el)).catch((err) => { setStatus("خطأ: " + (err?.message || err), true); }); } });
 
@@ -8547,6 +9029,298 @@ function downloadBlob(filename, content, mime) {
 }
 
 // ======================= تصدير إكسيل =======================
+// ======================= مساعدات تنسيق الإكسيل للطباعة A4 =======================
+function createXlsxHelpers(wb, p) {
+  const FONT = "Arial";
+  const C_DARK = "FF15232C";
+  const C_ACC  = "FF0E6B7A";
+  const C_ZEB  = "FFF8FAFC";
+  const C_TOT  = "FFE2E8F0";
+  const C_SUB  = "FFF1F5F9";
+  const B_THIN = { style: "thin", color: { argb: "FFCBD5E1" } };
+  const B_MED  = { style: "thin", color: { argb: "FF334155" } };
+
+  const mkSheet = (name, widths, opts = {}) => {
+    const clean = name.replace(/[\\/?*\[\]:]/g, "-").slice(0, 31);
+    const freezeY = opts.freezeY || 0;
+    const viewObj = freezeY > 0
+      ? { rightToLeft: true, state: "frozen", ySplit: freezeY, showGridLines: true }
+      : { rightToLeft: true, showGridLines: true };
+    const ws = wb.addWorksheet(clean, {
+      views: [viewObj],
+      pageSetup: {
+        paperSize: 9, // A4
+        orientation: opts.orientation || "landscape",
+        fitToPage: true,
+        fitToWidth: 1,
+        fitToHeight: 0,
+        horizontalCentered: true,
+        margins: { left: 0.28, right: 0.28, top: 0.48, bottom: 0.48, header: 0.22, footer: 0.22 }
+      },
+      headerFooter: {
+        oddHeader: `&R M.H DESIGN — ${String(p.name || "").replace(/&/g, "")} &L ${String(p.date || today())}`,
+        oddFooter: `&R ${String(p.engineer || "المهندس محمد حامد").replace(/&/g, "")} &C &A &L صفحة &P من &N`
+      }
+    });
+    ws.columns = widths.map((w) => ({ width: w }));
+    if (opts.printTitlesRow) ws.pageSetup.printTitlesRow = opts.printTitlesRow;
+    return ws;
+  };
+
+  const title = (ws, t, n) => {
+    const rIdx = ws.rowCount + 1;
+    ws.addRow([t]);
+    ws.mergeCells(rIdx, 1, rIdx, n);
+    const r = ws.getRow(rIdx);
+    const c = ws.getCell(rIdx, 1);
+    c.font = { name: FONT, bold: true, size: 13, color: { argb: "FFFFFFFF" } };
+    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: C_DARK } };
+    c.alignment = { horizontal: "right", vertical: "middle", wrapText: true };
+    r.height = 28;
+    for (let k = 1; k <= n; k++) {
+      ws.getCell(rIdx, k).border = { top: B_MED, bottom: B_MED, left: B_MED, right: B_MED };
+    }
+  };
+
+  const metaBar = (ws, text, n) => {
+    const rIdx = ws.rowCount + 1;
+    ws.addRow([text]);
+    ws.mergeCells(rIdx, 1, rIdx, n);
+    const r = ws.getRow(rIdx);
+    const c = ws.getCell(rIdx, 1);
+    c.font = { name: FONT, size: 10, bold: true, color: { argb: C_DARK } };
+    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: C_SUB } };
+    c.alignment = { horizontal: "right", vertical: "middle", wrapText: true };
+    r.height = 22;
+    for (let k = 1; k <= n; k++) {
+      ws.getCell(rIdx, k).border = { top: B_THIN, bottom: B_MED, left: B_THIN, right: B_THIN };
+    }
+  };
+
+  const secHdr = (ws, text, n) => {
+    const rIdx = ws.rowCount + 1;
+    ws.addRow([text]);
+    ws.mergeCells(rIdx, 1, rIdx, n);
+    const r = ws.getRow(rIdx);
+    const c = ws.getCell(rIdx, 1);
+    c.font = { name: FONT, bold: true, size: 11, color: { argb: "FFFFFFFF" } };
+    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: C_DARK } };
+    c.alignment = { horizontal: "right", vertical: "middle" };
+    r.height = 23;
+    for (let k = 1; k <= n; k++) {
+      ws.getCell(rIdx, k).border = { top: B_MED, bottom: B_MED, left: B_MED, right: B_MED };
+    }
+  };
+
+  const hdr = (ws, rowIdx, nCols) => {
+    const r = ws.getRow(rowIdx);
+    const cnt = nCols || r.cellCount;
+    r.height = 25;
+    for (let k = 1; k <= cnt; k++) {
+      const c = r.getCell(k);
+      c.font = { name: FONT, bold: true, size: 10, color: { argb: "FFFFFFFF" } };
+      c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: C_ACC } };
+      c.alignment = { horizontal: "center", vertical: "middle", wrapText: true };
+      c.border = { top: B_MED, bottom: B_MED, left: B_MED, right: B_MED };
+    }
+  };
+
+  const dataRow = (ws, vals, rowNumInTbl, centerCols = [], numCols = [], nCols) => {
+    const r = ws.addRow(vals);
+    const cnt = nCols || vals.length;
+    const isAlt = (rowNumInTbl % 2) === 1;
+    let maxLines = 1;
+    for (let k = 1; k <= cnt; k++) {
+      const c = r.getCell(k);
+      const isNum = typeof c.value === "number" || numCols.includes(k);
+      const isCtr = isNum || centerCols.includes(k) || c.value === "☐";
+      c.font = { name: FONT, size: c.value === "☐" ? 12 : 9.5, color: { argb: C_DARK } };
+      if (isAlt) c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: C_ZEB } };
+      c.alignment = { horizontal: isCtr ? "center" : "right", vertical: "middle", wrapText: true };
+      c.border = { top: B_THIN, bottom: B_THIN, left: B_THIN, right: B_THIN };
+      if (typeof c.value === "number") c.numFmt = "#,##0.##";
+      // Estimate wrapped line count for clean A4 row height (never clip text!)
+      const colW = (ws.columns[k - 1]?.width || 12);
+      const txt = String(c.value ?? "");
+      if (txt.length > 0) {
+        const lines = Math.ceil(txt.length / Math.max(6, colW * 0.85));
+        if (lines > maxLines) maxLines = lines;
+      }
+    }
+    r.height = Math.max(20, Math.min(72, maxLines * 14.5 + 6));
+    return r;
+  };
+
+  const totRow = (ws, vals, nCols) => {
+    const r = ws.addRow(vals);
+    const cnt = nCols || vals.length;
+    r.height = 22;
+    for (let k = 1; k <= cnt; k++) {
+      const c = r.getCell(k);
+      c.font = { name: FONT, bold: true, size: 10, color: { argb: C_DARK } };
+      c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: C_TOT } };
+      c.alignment = { horizontal: typeof c.value === "number" ? "center" : "right", vertical: "middle", wrapText: true };
+      c.border = { top: B_MED, bottom: B_MED, left: B_THIN, right: B_THIN };
+      if (typeof c.value === "number") c.numFmt = "#,##0.##";
+    }
+    return r;
+  };
+
+  return { FONT, C_DARK, C_ACC, C_ZEB, C_TOT, B_THIN, B_MED, mkSheet, title, metaBar, secHdr, hdr, dataRow, totRow };
+}
+
+function buildUnitsExcelSheet(wb, p, accName, extrasText, H) {
+  // 13 clean, balanced columns engineered to print crisply on ONE A4 Landscape page width!
+  const COLS = 13;
+  const widths = [5, 13, 22, 14, 7, 17, 15, 13, 24, 24, 14, 9, 7];
+  const ws = H.mkSheet("الوحدات", widths, { orientation: "landscape" });
+
+  const stdQty = (p.units || []).reduce((s, u) => s + (+u.qty || 0), 0);
+  const lQty   = (p.lunits || []).reduce((s, u) => s + (+u.qty || 0), 0);
+  const cQty   = (p.cunits || []).reduce((s, u) => s + (+u.qty || 0), 0);
+  const manQty = (p.manual || []).reduce((s, m) => s + (+m.qty || 0), 0);
+
+  H.title(ws, `M.H DESIGN — جدول الوحدات والقطع الخاصة للمراجعة اليدوية | ${p.name || ""}${p.client ? " — العميل: " + p.client : ""}`, COLS);
+  H.metaBar(ws, `المهندس: ${p.engineer || "المهندس محمد حامد"}  |  التاريخ: ${p.date || today()}${p.site ? "  |  الموقع: " + p.site : ""}  |  إجمالي الوحدات: ${stdQty + lQty + cQty}  |  قطع خاصة: ${manQty}  |  إجمالي قطع الخشب: ${res.tot.cnt}  |  الألواح: ${res.tot.boards}`, COLS);
+  ws.addRow([]);
+
+  const edgeLbl = (ew) => (!ew || ew === EDGE_SAME) ? "نفس الخشب" : (ew === EDGE_NONE ? "بدون شريط" : ew);
+  const matTxt = (u) => {
+    const b = u.m1 || "-", d = u.door || "-", eb = edgeLbl(u.edgeBody), ed = edgeLbl(u.edgeDoor);
+    let s = `علبة: ${b}\nضلفة: ${d}`;
+    if (eb !== "نفس الخشب" || ed !== "نفس الخشب") s += `\nشريط: ${eb === ed ? eb : `علبة ${eb} / ضلفة ${ed}`}`;
+    return s;
+  };
+  const accTxt = (u) => {
+    const out = [];
+    if (u.hingeId && accName(u.hingeId) !== "-") out.push(`مفصلة: ${accName(u.hingeId)}`);
+    if (u.slideId && (+u.drawers > 0) && accName(u.slideId) !== "-") out.push(`مجرى: ${accName(u.slideId)}`);
+    if (u.handleId && accName(u.handleId) !== "-") out.push(`مقبض: ${accName(u.handleId)}`);
+    const ex = extrasText(u);
+    if (ex && ex !== "-") out.push(ex);
+    return out.join(" | ") || "-";
+  };
+
+  // 1) الوحدات القياسية
+  if ((p.units || []).length) {
+    H.secHdr(ws, `أولاً: الوحدات القياسية (${p.units.length} بند — إجمالي العدد: ${stdQty})`, COLS);
+    ws.addRow(["م", "الكود", "الوصف", "النوع", "العدد", "الأبعاد (ع×ر×ق)", "ضلف / رفوف / أدراج", "الظهر / الليد", "الخامات والشريط", "الإكسسوارات والميكانزمات", "ملاحظات", "م² واجهة", "مراجعة"]);
+    H.hdr(ws, ws.rowCount, COLS);
+    let totF = 0;
+    p.units.forEach((u, i) => {
+      const f = unitFacadeM2(u, false, p.settings); totF += f;
+      const sp = [];
+      if (+u.doors > 0) sp.push(`${u.doors} ضلفة`);
+      if (+u.shelves > 0) sp.push(`${u.shelves} رف`);
+      if (+u.drawers > 0) sp.push(`${u.drawers} درج`);
+      const bl = (u.hasBack !== false ? "بظهر" : "بدون ظهر") + (UPPER.includes(u.type) && u.hasLed ? " + ليد" : "");
+      H.dataRow(ws, [i + 1, u.code, u.desc || "-", u.type, +u.qty || 0, `${u.W} × ${u.H} × ${u.D}`, sp.join(" · ") || "-", bl, matTxt(u), accTxt(u), u.note || "-", +f.toFixed(2), "☐"], i, [1, 2, 4, 5, 6, 7, 8, 12, 13], [5, 12], COLS);
+    });
+    H.totRow(ws, ["", "إجمالي الوحدات القياسية", "", "", stdQty, "", "", "", "", "", "", +totF.toFixed(2), ""], COLS);
+    ws.addRow([]);
+  }
+
+  // 2) وحدات الركنة حرف L
+  if ((p.lunits || []).length) {
+    H.secHdr(ws, `ثانياً: وحدات الركنة حرف L (${p.lunits.length} بند — إجمالي العدد: ${lQty})`, COLS);
+    ws.addRow(["م", "الكود", "الوصف", "النوع", "العدد", "الأبعاد (ذراع1 | ذراع2 | ع)", "ضلف / رفوف", "الظهر / الليد", "الخامات والشريط", "الإكسسوارات والميكانزمات", "ملاحظات", "م² واجهة", "مراجعة"]);
+    H.hdr(ws, ws.rowCount, COLS);
+    let totFL = 0;
+    p.lunits.forEach((u, i) => {
+      const f = unitFacadeM2(u, true, p.settings); totFL += f;
+      const sp = [];
+      if (+u.doors > 0) sp.push(`${u.doors} ضلفة`);
+      if (+u.shelves > 0) sp.push(`${u.shelves} رف`);
+      const bl = (u.hasBack !== false ? "بظهر" : "بدون ظهر") + (u.type === "ركنة L علوي" && u.hasLed ? " + ليد" : "");
+      H.dataRow(ws, [i + 1, u.code, u.desc || "-", u.type, +u.qty || 0, `${u.W1}×${u.D1} | ${u.W2}×${u.D2} | ع ${u.H}`, sp.join(" · ") || "-", bl, matTxt(u), accTxt(u), u.note || "-", +f.toFixed(2), "☐"], i, [1, 2, 4, 5, 6, 7, 8, 12, 13], [5, 12], COLS);
+    });
+    H.totRow(ws, ["", "إجمالي وحدات الركنة", "", "", lQty, "", "", "", "", "", "", +totFL.toFixed(2), ""], COLS);
+    ws.addRow([]);
+  }
+
+  // 3) الوحدات المخصصة + تفصيل قطع الخشب الخاصة بها
+  if ((p.cunits || []).length) {
+    H.secHdr(ws, `ثالثاً: الوحدات المخصصة (${p.cunits.length} وحدة — إجمالي العدد: ${cQty})`, COLS);
+    ws.addRow(["م", "الكود", "الوصف", "المكان", "العدد", "الأبعاد (ع×ر×ق)", "عدد القطع", "الوزر", "ملخص الخامات", "الإكسسوارات", "ملاحظات", "م² واجهة", "مراجعة"]);
+    H.hdr(ws, ws.rowCount, COLS);
+    let totFC = 0;
+    p.cunits.forEach((u, i) => {
+      const f = customUnitFacadeM2(u, p.settings); totFC += f;
+      const cnt = (u.items || []).reduce((s, it) => s + (+it.qty || 0), 0);
+      const wSet = [...new Set((u.items || []).map((it) => it.wood).filter(Boolean))].join(" + ") || "-";
+      const pmLbl = safePlinthModeLabel(u.plinthMode, false);
+      H.dataRow(ws, [i + 1, u.code, u.desc || "-", u.loc || "سفلي", +u.qty || 0, `${u.W} × ${u.H} × ${u.D}`, cnt, pmLbl, wSet, extrasText(u), u.note || "-", +f.toFixed(2), "☐"], i, [1, 2, 4, 5, 6, 7, 8, 12, 13], [5, 7, 12], COLS);
+    });
+    H.totRow(ws, ["", "إجمالي الوحدات المخصصة", "", "", cQty, "", "", "", "", "", "", +totFC.toFixed(2), ""], COLS);
+
+    // Individual pieces of custom units
+    const custDets = (res.unitDetails || []).filter((d) => d.kind === "custom");
+    if (custDets.length) {
+      ws.addRow(["م", "كود الوحدة", "اسم القطعة الخشبية", "العدد", "الطول (سم)", "العرض (سم)", "التدوير", "الشريط (م)", "الخامة", "نوع الشريط", "مفحار / تشغيل", "المساحة (م²)", "مراجعة"]);
+      H.hdr(ws, ws.rowCount, COLS);
+      let ci = 0, cPQ = 0, cPA = 0;
+      custDets.forEach((d) => {
+        (d.pieces || []).forEach((x) => {
+          ci++; cPQ += (+x.qty || 0); cPA += (+x.area || 0);
+          H.dataRow(ws, [ci, d.code, x.name, +x.qty || 0, +x.len, +x.wid, x.rot === "نعم" ? "يدور" : "لا يدور", +x.edge.toFixed(2), x.wood, x.edgeWood === EDGE_NONE ? "بدون شريط" : x.edgeWood, x.note || "-", +x.area.toFixed(3), "☐"], ci - 1, [1, 2, 4, 5, 6, 7, 8, 12, 13], [4, 5, 6, 8, 12], COLS);
+        });
+      });
+      H.totRow(ws, ["", "إجمالي قطع الوحدات المخصصة", "", cPQ, "", "", "", "", "", "", "", +cPA.toFixed(3), ""], COLS);
+    }
+    ws.addRow([]);
+  }
+
+  // 4) القطع الخاصة (الخشب المضاف يدوياً) — كانت ناقصة في الإصدارات السابقة!
+  const manList = res.manualList || [];
+  if (manList.length) {
+    H.secHdr(ws, `رابعاً: القطع الخاصة — قطع الخشب المضافة يدوياً (${manList.length} بند — إجمالي العدد: ${manQty})`, COLS);
+    ws.addRow(["م", "الكود / الوحدة", "اسم القطعة", "العدد", "الطول (سم)", "العرض (سم)", "التدوير", "الشريط (م)", "الخامة", "نوع الشريط", "مفحار / ملاحظة", "المساحة (م²)", "مراجعة"]);
+    H.hdr(ws, ws.rowCount, COLS);
+    let mQ = 0, mA = 0, mE = 0;
+    manList.forEach((x, i) => {
+      mQ += (+x.qty || 0); mA += (+x.area || 0); mE += (+x.edge || 0);
+      H.dataRow(ws, [i + 1, x.unit || "قطعة خاصة", x.name || "-", +x.qty || 0, +x.len, +x.wid, x.rot === "نعم" ? "يدور" : "لا يدور", +x.edge.toFixed(2), x.wood || "-", x.edgeWood === EDGE_NONE ? "بدون شريط" : x.edgeWood, x.note || "-", +x.area.toFixed(3), "☐"], i, [1, 2, 4, 5, 6, 7, 8, 12, 13], [4, 5, 6, 8, 12], COLS);
+    });
+    H.totRow(ws, ["", "إجمالي القطع الخاصة", "", mQ, "", "", "", +mE.toFixed(2), "", "", "", +mA.toFixed(3), ""], COLS);
+    ws.addRow([]);
+  }
+
+  // 5) الفضلات المتاحة قبل الشراء
+  if ((p.offcuts || []).length) {
+    const offTot = p.offcuts.reduce((s, o) => s + Math.max(0, +o.qty || 0), 0);
+    H.secHdr(ws, `خامساً: مخزن الفضلات المتاحة قبل الشراء (${offTot} فضلة)`, COLS);
+    ws.addRow(["م", "نوع الخشب / الخامة", "ملاحظة", "العدد", "الطول (سم)", "العرض (سم)", "", "", "", "", "", "المساحة (م²)", "مراجعة"]);
+    H.hdr(ws, ws.rowCount, COLS);
+    let oA = 0;
+    p.offcuts.forEach((o, i) => {
+      const a = ((+o.len || 0) * (+o.wid || 0) / 10000) * (+o.qty || 0); oA += a;
+      H.dataRow(ws, [i + 1, o.wood || "-", o.note || "-", +o.qty || 0, +o.len || 0, +o.wid || 0, "", "", "", "", "", +a.toFixed(3), "☐"], i, [1, 4, 5, 6, 12, 13], [4, 5, 6, 12], COLS);
+    });
+    H.totRow(ws, ["", "إجمالي الفضلات المتاحة", "", offTot, "", "", "", "", "", "", "", +oA.toFixed(3), ""], COLS);
+  }
+
+  return ws;
+}
+
+// ======================= تصدير شيت الوحدات والقطع الخاصة فقط (جاهز للطباعة A4) =======================
+async function exportUnitsXlsx() {
+  const p = P(); if (!p) return;
+  recalc();
+  if (!window.ExcelJS) {
+    setStatus("تعذر تحميل مكتبة الإكسيل — يمكنك استخدام زر (طباعة جدول الوحدات A4) مباشرة بدون نت", true);
+    return;
+  }
+  const accName = (id) => (id && res.accById[id] ? res.accById[id].desc : "-");
+  const extrasText = (u) => (u.extraAcc || []).filter((x) => x.id && +x.qty > 0).map((x) => `${accName(x.id)} ×${x.qty}`).join(" + ") || "-";
+  const wb = new ExcelJS.Workbook();
+  wb.creator = "M.H DESIGN — المهندس محمد حامد";
+  const H = createXlsxHelpers(wb, p);
+  buildUnitsExcelSheet(wb, p, accName, extrasText, H);
+  const buf = await wb.xlsx.writeBuffer();
+  downloadBlob(`M.H-DESIGN-وحدات-${p.name || "kitchen"}-${today()}.xlsx`, buf, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+}
+
+// ======================= تصدير إكسيل كامل (كل الشيتات منسقة للطباعة A4) =======================
 async function exportXlsx() {
   const p = P(); if (!p) return;
   recalc();
@@ -8563,118 +9337,138 @@ async function exportXlsx() {
   const extrasText = (u) => (u.extraAcc || []).filter((x) => x.id && +x.qty > 0).map((x) => `${accName(x.id)} ×${x.qty}`).join(" + ") || "-";
 
   const wb = new ExcelJS.Workbook(); wb.creator = "M.H DESIGN — المهندس محمد حامد";
-  const hdr = (ws, row) => { const r = ws.getRow(row); r.font = { bold: true, color: { argb: "FFFFFFFF" } }; r.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF0E6B7A" } }; r.alignment = { horizontal: "center", vertical: "middle", wrapText: true }; r.height = 22; };
-  const mkSheet = (name, widths) => { const ws = wb.addWorksheet(name.replace(/[\\/?*\[\]:]/g, "-").slice(0, 31), { views: [{ rightToLeft: true, state: "frozen", ySplit: 1 }] }); ws.columns = widths.map((w) => ({ width: w })); return ws; };
-  const title = (ws, t, n) => { ws.mergeCells(1, 1, 1, n); const c = ws.getCell(1, 1); c.value = t; c.font = { bold: true, size: 14 }; c.alignment = { horizontal: "right" }; };
+  const H = createXlsxHelpers(wb, p);
 
-  let ws = mkSheet("الملخص والتسعير", [34, 14, 16, 16, 14, 14, 14, 16]);
-  ws.views = [{ rightToLeft: true }];
-  title(ws, `M.H DESIGN | ${p.name}${p.client ? " | العميل: " + p.client : ""}`, 8);
-  ws.addRow(["المهندس المسؤول", p.engineer || "المهندس محمد حامد", "التاريخ", p.date || "", "الموقع", p.site || ""]);
+  // 1. الملخص والتسعير (A4 Portrait)
+  let ws = H.mkSheet("الملخص والتسعير", [34, 10, 13, 13, 11, 12, 13, 15], { orientation: "portrait" });
+  H.title(ws, `M.H DESIGN | ${p.name}${p.client ? " | العميل: " + p.client : ""}`, 8);
+  H.metaBar(ws, `المهندس: ${p.engineer || "المهندس محمد حامد"}  |  التاريخ: ${p.date || today()}${p.site ? "  |  الموقع: " + p.site : ""}`, 8);
   ws.addRow([]);
-  ws.addRow(["الخامة", "القطع", "صافي م²", "بالهالك م²", "الألواح", "شريط (م)", "سعر اللوح", "التكلفة"]); hdr(ws, ws.rowCount);
-  res.byWood.filter((w) => w.cnt > 0 || w.boards > 0 || w.edge > 0).forEach((w) => ws.addRow([w.supplyType === "pressed" ? `${w.name} (${w.compLabel})` : w.name, w.cnt, +w.net.toFixed(3), +w.withWaste.toFixed(3), w.boards, +w.edge.toFixed(2), w.price, w.cost]));
-  const t = res.tot; ws.addRow(["الإجمالي", t.cnt, +t.net.toFixed(3), +t.withWaste.toFixed(3), t.boards, +t.edge.toFixed(2), "", t.cost]).font = { bold: true };
+  ws.addRow(["الخامة", "القطع", "صافي م²", "بالهالك م²", "الألواح", "شريط (م)", "سعر اللوح", "التكلفة"]); H.hdr(ws, ws.rowCount, 8);
+  let rIdx0 = 0;
+  res.byWood.filter((w) => w.cnt > 0 || w.boards > 0 || w.edge > 0).forEach((w) => {
+    H.dataRow(ws, [w.supplyType === "pressed" ? `${w.name} (${w.compLabel})` : w.name, w.cnt, +w.net.toFixed(3), +w.withWaste.toFixed(3), w.boards, +w.edge.toFixed(2), w.price, w.cost], rIdx0++, [2, 3, 4, 5, 6, 7, 8], [2, 3, 4, 5, 6, 7, 8], 8);
+  });
+  const t = res.tot;
+  H.totRow(ws, ["الإجمالي", t.cnt, +t.net.toFixed(3), +t.withWaste.toFixed(3), t.boards, +t.edge.toFixed(2), "", t.cost], 8);
+
   if (res.pressBreakdown && res.pressBreakdown.hasPressed) {
     ws.addRow([]);
-    ws.addRow(["تفصيل مشتريات الكبس المحلي (كونتر + شيتات + كبس)", "التصنيف", "الكمية", "الوحدة", "الإجمالي (ج.م)"]).font = { bold: true };
-    hdr(ws, ws.rowCount);
-    res.pressBreakdown.cores.forEach((c) => ws.addRow([c.name, "لوح قلب (كونتر/MDF)", c.qty, "لوح", c.total]));
-    res.pressBreakdown.sheets.forEach((s) => ws.addRow([s.name, "شيت HPL للكبس", s.qty, "شيت", s.total]));
-    ws.addRow(["مصنعية الكبس والغراء", "تشغيل مكبس", res.pressBreakdown.pressTotalBoards, "فرخ", res.pressBreakdown.pressTotalCost]);
+    H.secHdr(ws, "تفصيل مشتريات الكبس المحلي (كونتر + شيتات + كبس)", 8);
+    ws.addRow(["البند", "التصنيف", "الكمية", "الوحدة", "", "", "", "الإجمالي (ج.م)"]); H.hdr(ws, ws.rowCount, 8);
+    let pi0 = 0;
+    res.pressBreakdown.cores.forEach((c) => H.dataRow(ws, [c.name, "لوح قلب (كونتر/MDF)", c.qty, "لوح", "", "", "", c.total], pi0++, [2, 3, 4, 8], [3, 8], 8));
+    res.pressBreakdown.sheets.forEach((s) => H.dataRow(ws, [s.name, "شيت HPL للكبس", s.qty, "شيت", "", "", "", s.total], pi0++, [2, 3, 4, 8], [3, 8], 8));
+    H.dataRow(ws, ["مصنعية الكبس والغراء", "تشغيل مكبس", res.pressBreakdown.pressTotalBoards, "فرخ", "", "", "", res.pressBreakdown.pressTotalCost], pi0++, [2, 3, 4, 8], [3, 8], 8);
   }
   ws.addRow([]);
-  ws.addRow(["بند التكلفة", "الكمية", "الوحدة", "الإجمالي (ج.م)"]); hdr(ws, ws.rowCount);
-  res.money.lines.forEach((l) => ws.addRow([l.name, +(+l.qty).toFixed(2), l.unit, l.total]));
+  H.secHdr(ws, "ملخص التكلفة والتسعير", 8);
+  ws.addRow(["بند التكلفة", "الكمية", "الوحدة", "", "", "", "", "الإجمالي (ج.م)"]); H.hdr(ws, ws.rowCount, 8);
+  res.money.lines.forEach((l, li) => H.dataRow(ws, [l.name, +(+l.qty).toFixed(2), l.unit, "", "", "", "", l.total], li, [2, 3, 8], [2, 8], 8));
   const m = res.money;
-  [["إجمالي التكلفة المباشرة", m.cost], [`نسبتي (${Math.round(p.pricing.markup * 1000) / 10}%)`, m.profit], ["السعر المقترح للعميل", m.price], ["قيمة العقد المعتمدة", m.contract], ["صافي الربح المقدر", m.net], ["تكلفة المتر عليك", m.costPerM2], ["سعر المتر للعميل", m.pricePerM2]].forEach((r) => { const x = ws.addRow([r[0], "", "", r[1]]); x.font = { bold: true }; });
-  ws.eachRow((r) => r.eachCell((c) => { if (typeof c.value === "number") c.numFmt = "#,##0.##"; }));
+  [["إجمالي التكلفة المباشرة", m.cost], [`نسبتي (${Math.round(p.pricing.markup * 1000) / 10}%)`, m.profit], ["السعر المقترح للعميل", m.price], ["قيمة العقد المعتمدة", m.contract], ["صافي الربح المقدر", m.net], ["تكلفة المتر عليك", m.costPerM2], ["سعر المتر للعميل", m.pricePerM2]].forEach((r) => {
+    H.totRow(ws, [r[0], "", "", "", "", "", "", r[1]], 8);
+  });
 
-  ws = mkSheet("الوحدات", [14, 26, 15, 7, 8, 8, 8, 7, 7, 7, 7, 7, 14, 18, 18, 18, 26]);
-  ws.addRow(["الكود", "الوصف", "النوع", "العدد", "العرض", "الارتفاع", "العمق", "ضلف", "رفوف", "أدراج", "بظهر", "ليد", "الضلف (خامة)", "المفصلات", "المجر", "المقبض", "ميكانزمات إضافية"]); hdr(ws, 1);
-  p.units.forEach((u) => ws.addRow([u.code, u.desc, u.type, u.qty, u.W, u.H, u.D, u.doors, u.shelves, u.drawers, u.hasBack !== false ? "نعم" : "لا", u.hasLed ? "نعم" : "لا", u.door, accName(u.hingeId), accName(u.slideId), accName(u.handleId), extrasText(u)]));
-  ws.addRow([]); ws.addRow(["ركنات L"]).font = { bold: true };
-  ws.addRow(["الكود", "الوصف", "النوع", "العدد", "العرض 1", "العمق 1", "العرض 2", "العمق 2", "الارتفاع", "ضلف", "بظهر", "ليد", "الضلف (خامة)", "المفصلات", "المقبض", "ميكانزمات إضافية"]); hdr(ws, ws.rowCount);
-  p.lunits.forEach((u) => ws.addRow([u.code, u.desc, u.type, u.qty, u.W1, u.D1, u.W2, u.D2, u.H, u.doors, u.hasBack !== false ? "نعم" : "لا", u.hasLed ? "نعم" : "لا", u.door, accName(u.hingeId), accName(u.handleId), extrasText(u)]));
-  if ((p.cunits || []).length) {
-    ws.addRow([]); ws.addRow(["وحدات مخصصة"]).font = { bold: true };
-    ws.addRow(["الكود", "الوصف", "المكان", "العدد", "العرض", "الارتفاع", "العمق", "عدد العناصر", "إكسسوارات الوحدة"]); hdr(ws, ws.rowCount);
-    p.cunits.forEach((u) => ws.addRow([u.code, u.desc, u.loc || "سفلي", u.qty, u.W, u.H, u.D, (u.items || []).reduce((s, it) => s + (+it.qty || 0), 0), extrasText(u)]));
-  }
+  // 2. الوحدات (شامل القياسية + الركنات + المخصصة وقطعها + القطع الخاصة + الفضلات — جاهز A4 Landscape)
+  buildUnitsExcelSheet(wb, p, accName, extrasText, H);
 
-  ws = mkSheet("مراجعة الوحدات", [18, 26, 10, 12, 12, 20, 20, 20, 12, 12]);
-  ws.views = [{ rightToLeft: true }];
-  title(ws, `M.H DESIGN — مراجعة الوحدات التفصيلية (${p.name || ""}) | إعداد: ${p.engineer || "المهندس محمد حامد"}`, 10);
+  // 3. مراجعة الوحدات التفصيلية (A4 Landscape + يشمل القطع الخاصة وعمود مراجعة ☐)
+  ws = H.mkSheet("مراجعة الوحدات", [15, 24, 8, 11, 11, 18, 18, 18, 10, 10, 7], { orientation: "landscape" });
+  H.title(ws, `M.H DESIGN — مراجعة الوحدات التفصيلية (${p.name || ""}) | إعداد: ${p.engineer || "المهندس محمد حامد"}`, 11);
   ws.addRow([]);
   (res.unitDetails || []).forEach((u) => {
-    const uHdr = ws.addRow([`${u.code} — ${u.desc || ""}`, u.type, `العدد: ${u.qty}`, u.dimsText, "", u.hasBack ? "بظهر" : "بدون ظهر", u.hasLed ? "بليد" : "", `شريط: ${u.edgeBody}`, `الواجهة: ${u.facade} م²`, ""]);
-    uHdr.font = { bold: true, size: 11, color: { argb: "FFFFFFFF" } };
-    uHdr.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF1B365D" } };
-    ws.addRow(["عناصر الخشب", "العنصر / القطعة", "العدد", "الطول (سم)", "العرض (سم)", "نوع الخشب", "نوع الشريط", "مفحار / تشغيل", "الشريط (م)", "المساحة (م²)"]); hdr(ws, ws.rowCount);
-    u.pieces.forEach((x) => ws.addRow(["خشب", x.name, x.qty, x.len, x.wid, x.wood, x.edgeWood, x.note, x.edge, x.area]));
-    ws.addRow(["إجمالي الخشب", "", u.piecesQty, "", "", "", "", "", u.piecesEdge, u.piecesArea]).font = { bold: true };
+    H.secHdr(ws, `${u.code}${u.desc ? " — " + u.desc : ""} | ${u.type} | العدد: ${u.qty} | ${u.dimsText} | ${u.hasBack ? "بظهر" : "بدون ظهر"}${u.hasLed ? " + ليد" : ""} | الواجهة: ${u.facade} م²`, 11);
+    ws.addRow(["التصنيف", "العنصر / القطعة", "العدد", "الطول (سم)", "العرض (سم)", "نوع الخشب", "نوع الشريط", "مفحار / تشغيل", "الشريط (م)", "المساحة (م²)", "مراجعة"]); H.hdr(ws, ws.rowCount, 11);
+    u.pieces.forEach((x, xi) => H.dataRow(ws, ["خشب", x.name, x.qty, x.len, x.wid, x.wood, x.edgeWood === EDGE_NONE ? "بدون شريط" : x.edgeWood, x.note || "-", +x.edge.toFixed(2), +x.area.toFixed(3), "☐"], xi, [1, 3, 4, 5, 9, 10, 11], [3, 4, 5, 9, 10], 11));
+    H.totRow(ws, ["إجمالي الخشب", "", u.piecesQty, "", "", "", "", "", +u.piecesEdge.toFixed(2), +u.piecesArea.toFixed(3), ""], 11);
     if (u.accessories.length) {
-      ws.addRow(["الإكسسوارات", "البند", "الكمية", "الوحدة", "التصنيف", "النوع / الماركة", "سعر الوحدة", "الإجمالي (ج.م)", ""]); hdr(ws, ws.rowCount);
-      u.accessories.forEach((a) => ws.addRow(["إكسسوار", a.desc, a.qty, a.unit, a.cat, a.kind || "", a.price, a.total, ""]));
-      ws.addRow(["إجمالي إكسسوارات الوحدة", "", "", "", "", "", "", u.accTotal, ""]).font = { bold: true };
+      ws.addRow(["التصنيف", "بند الإكسسوار", "الكمية", "الوحدة", "الفئة", "النوع / الماركة", "سعر الوحدة", "الإجمالي (ج.م)", "", "", "مراجعة"]); H.hdr(ws, ws.rowCount, 11);
+      u.accessories.forEach((a, ai) => H.dataRow(ws, ["إكسسوار", a.desc, a.qty, a.unit, a.cat, a.kind || "", a.price, a.total, "", "", "☐"], ai, [1, 3, 4, 7, 8, 11], [3, 7, 8], 11));
+      H.totRow(ws, ["إجمالي إكسسوارات الوحدة", "", "", "", "", "", "", u.accTotal, "", "", ""], 11);
     }
     ws.addRow([]);
   });
+  if ((res.manualList || []).length) {
+    H.secHdr(ws, `القطع الخاصة — قطع الخشب المضافة يدوياً (${res.manualList.length} بند)`, 11);
+    ws.addRow(["الكود / الوحدة", "اسم القطعة", "العدد", "الطول (سم)", "العرض (سم)", "نوع الخشب", "نوع الشريط", "مفحار / ملاحظة", "الشريط (م)", "المساحة (م²)", "مراجعة"]); H.hdr(ws, ws.rowCount, 11);
+    let mQ = 0, mE = 0, mA = 0;
+    res.manualList.forEach((x, xi) => {
+      mQ += (+x.qty || 0); mE += (+x.edge || 0); mA += (+x.area || 0);
+      H.dataRow(ws, [x.unit || "قطعة خاصة", x.name, x.qty, x.len, x.wid, x.wood, x.edgeWood === EDGE_NONE ? "بدون شريط" : x.edgeWood, x.note || "-", +x.edge.toFixed(2), +x.area.toFixed(3), "☐"], xi, [1, 3, 4, 5, 9, 10, 11], [3, 4, 5, 9, 10], 11);
+    });
+    H.totRow(ws, ["إجمالي القطع الخاصة", "", mQ, "", "", "", "", "", +mE.toFixed(2), +mA.toFixed(3), ""], 11);
+  }
 
-  ws = mkSheet("الإفراد الشامل", [18, 26, 8, 11, 11, 20, 20, 12, 12, 10, 22]);
-  ws.addRow(["كود الوحدة", "القطعة", "العدد", "الطول (سم)", "العرض (سم)", "الخامة", "نوع الشريط", "الشريط (م)", "المساحة (م²)", "التدوير", "مفحار / تشغيل"]); hdr(ws, 1);
-  res.pieces.forEach((x) => ws.addRow([x.unit, x.name, x.qty, x.len, x.wid, x.wood, x.edgeWood, x.edge, x.area, x.rot, x.note]));
-  ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: 11 } };
+  // 4. الإفراد الشامل (A4 Landscape with repeating header row!)
+  ws = H.mkSheet("الإفراد الشامل", [15, 24, 7, 10, 10, 19, 19, 10, 10, 9, 20, 7], { orientation: "landscape", freezeY: 2, printTitlesRow: "1:2" });
+  H.title(ws, `M.H DESIGN — كشف الإفراد الشامل لجميع قطع الخشب (${p.name || ""})`, 12);
+  ws.addRow(["كود الوحدة", "القطعة", "العدد", "الطول (سم)", "العرض (سم)", "الخامة", "نوع الشريط", "الشريط (م)", "المساحة (م²)", "التدوير", "مفحار / تشغيل", "مراجعة"]); H.hdr(ws, 2, 12);
+  res.pieces.forEach((x, i) => H.dataRow(ws, [x.unit, x.name, x.qty, x.len, x.wid, x.wood, x.edgeWood === EDGE_NONE ? "بدون شريط" : x.edgeWood, +x.edge.toFixed(2), +x.area.toFixed(3), x.rot, x.note || "-", "☐"], i, [1, 3, 4, 5, 8, 9, 10, 12], [3, 4, 5, 8, 9], 12));
+  H.totRow(ws, ["الإجمالي", "", res.tot.cnt, "", "", "", "", +res.tot.edge.toFixed(2), +res.tot.net.toFixed(3), "", "", ""], 12);
+  ws.autoFilter = { from: { row: 2, column: 1 }, to: { row: 2, column: 12 } };
 
-  ws = mkSheet("خرائط القص (الألواح)", [18, 10, 12, 12, 11, 11, 10, 26, 18, 18]);
-  ws.views = [{ rightToLeft: true }];
-  title(ws, `M.H DESIGN — توزيع القطع على الألواح (اللوح ${p.settings.boardL}×${p.settings.boardW} سم · منشار ${p.settings.kerf ?? 0.4} سم)`, 10);
+  // 5. خرائط القص (الألواح) — A4 Landscape
+  ws = H.mkSheet("خرائط القص (الألواح)", [18, 19, 9, 9, 10, 10, 9, 24, 20, 18], { orientation: "landscape" });
+  H.title(ws, `M.H DESIGN — توزيع القطع على الألواح (اللوح ${p.settings.boardL}×${p.settings.boardW} سم · منشار ${p.settings.kerf ?? 0.4} سم)`, 10);
   ws.addRow([]);
   res.byWood.filter((w) => w.cutPlan && w.cutPlan.sheets.length).forEach((w) => {
-    const wHdr = ws.addRow([w.name, `${w.boards} لوح`, `استغلال ${w.cutPlan.utilPct}%`, `هالك ${w.cutPlan.wastePct}%`, "", "", "", `أفضل طريقة: ${w.cutPlan.winner} (${w.cutPlan.strategiesTested} محاولة)`, "", ""]);
-    wHdr.font = { bold: true, color: { argb: "FFFFFFFF" } };
-    wHdr.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF1B365D" } };
-    ws.addRow(["الخامة", "رقم اللوح", "X (سم)", "Y (سم)", "الطول (سم)", "العرض (سم)", "مُدوّر؟", "الوحدة — القطعة", "نوع الشريط", "مفحار / تشغيل"]); hdr(ws, ws.rowCount);
+    H.secHdr(ws, `${w.name} — ${w.boards} لوح | استغلال ${w.cutPlan.utilPct}% | هالك ${w.cutPlan.wastePct}% | ${w.cutPlan.winner}`, 10);
+    ws.addRow(["الخامة", "رقم اللوح / الفضلة", "X (سم)", "Y (سم)", "الطول (سم)", "العرض (سم)", "مُدوّر؟", "الوحدة — القطعة", "نوع الشريط", "مفحار / تشغيل"]); H.hdr(ws, ws.rowCount, 10);
+    let ri = 0;
     w.cutPlan.sheets.forEach((sh) => {
       sh.placed.forEach((it) => {
         const shLbl = sh.isOffcut ? `فضلة #${sh.labelNum} (${sh.sheetL}×${sh.sheetW})` : `لوح جديد #${sh.labelNum} (${sh.sheetL}×${sh.sheetW})`;
-        ws.addRow([w.name, shLbl, +it.x.toFixed(1), +it.y.toFixed(1), +it.w.toFixed(1), +it.h.toFixed(1), it.rotated ? "نعم ↻" : "لا", `${it.p.unit} - ${it.p.name}`, it.p.edgeWood, it.p.note]);
+        H.dataRow(ws, [w.name, shLbl, +it.x.toFixed(1), +it.y.toFixed(1), +it.w.toFixed(1), +it.h.toFixed(1), it.rotated ? "نعم ↻" : "لا", `${it.p.unit} - ${it.p.name}`, it.p.edgeWood === EDGE_NONE ? "بدون شريط" : it.p.edgeWood, it.p.note || "-"], ri++, [2, 3, 4, 5, 6, 7], [3, 4, 5, 6], 10);
       });
       const offStr = sh.maxOff ? `${r1(sh.maxOff.w)}×${r1(sh.maxOff.h)} سم` : "-";
       const shE = summarizeSheetEdges(sh, w.name);
-      const sumR = ws.addRow(["", sh.isOffcut ? `ملخص فضلة #${sh.labelNum} (${sh.sheetL}×${sh.sheetW})` : `ملخص لوح جديد #${sh.labelNum}`, "", "", "", "", "", `القطع: ${sh.placed.length} | استغلال: ${sh.utilPct}% | هالك: ${sh.wastePct}%`, shE.noteTxt, `أكبر فضلة: ${offStr}`]);
-      sumR.font = { bold: true };
+      H.totRow(ws, ["", sh.isOffcut ? `ملخص فضلة #${sh.labelNum} (${sh.sheetL}×${sh.sheetW})` : `ملخص لوح جديد #${sh.labelNum}`, "", "", "", "", "", `القطع: ${sh.placed.length} | استغلال: ${sh.utilPct}% | هالك: ${sh.wastePct}%`, shE.noteTxt, `أكبر فضلة: ${offStr}`], 10);
     });
     ws.addRow([]);
   });
 
+  // 6. شيتات القص لكل خامة (A4 Landscape with repeating header!)
   res.byWood.filter((w) => w.cnt > 0).forEach((w) => {
-    const s = mkSheet("قص - " + w.name, [6, 12, 12, 9, 10, 30, 18, 12, 12, 20]);
-    s.addRow(["م", "الطول (سم)", "العرض (سم)", "الكمية", "التدوير", "الوصف / الكود", "نوع الشريط", "المساحة (م²)", "الشريط (م)", "مفحار / تشغيل"]); hdr(s, 1);
-    cutRows(w.name).forEach((x, i) => s.addRow([i + 1, x.len, x.wid, x.qty, x.rot, `${x.unit} - ${x.name}`, x.edgeWood, x.area, x.edge, x.note]));
-    const r = s.addRow(["", "", "", w.cnt, "", `ألواح تقديرية: ${w.boards}`, "", +w.net.toFixed(3), +w.pieceEdge.toFixed(2), ""]); r.font = { bold: true };
+    const s = H.mkSheet("قص - " + w.name, [5, 11, 11, 8, 9, 28, 18, 10, 10, 18, 7], { orientation: "landscape", freezeY: 2, printTitlesRow: "1:2" });
+    H.title(s, `M.H DESIGN — جدول قص خامة: ${w.name} (${p.name || ""}) | الألواح: ${w.boards}`, 11);
+    s.addRow(["م", "الطول (سم)", "العرض (سم)", "الكمية", "التدوير", "الوصف / الكود", "نوع الشريط", "المساحة (م²)", "الشريط (م)", "مفحار / تشغيل", "مراجعة"]); H.hdr(s, 2, 11);
+    cutRows(w.name).forEach((x, i) => H.dataRow(s, [i + 1, x.len, x.wid, x.qty, x.rot, `${x.unit} - ${x.name}`, x.edgeWood === EDGE_NONE ? "بدون شريط" : x.edgeWood, +x.area.toFixed(3), +x.edge.toFixed(2), x.note || "-", "☐"], i, [1, 2, 3, 4, 5, 8, 9, 11], [2, 3, 4, 8, 9], 11));
+    H.totRow(s, ["", "", "", w.cnt, "", `الألواح المطلوبة: ${w.boards}`, "", +w.net.toFixed(3), +w.pieceEdge.toFixed(2), "", ""], 11);
   });
 
-  ws = mkSheet("الإكسسوارات والمصنعية", [6, 14, 16, 34, 30, 10, 10, 10, 10, 12, 14]);
-  ws.addRow(["م", "التصنيف", "النوع / الماركة", "البند", "الوحدات المستخدمة", "الوحدة", "من الوحدات", "إضافي يدوي", "الإجمالي", "سعر الوحدة", "التكلفة"]); hdr(ws, 1);
-  res.acc.forEach((a, i) => { if (a.qty > 0 || a.price > 0) ws.addRow([i + 1, a.cat, a.kind || "", a.desc, (a.refs || []).join("، "), a.unit, a.e, +a.manual || 0, a.qty, a.price, a.total]); });
-  ws.addRow(["", "", "", "إجمالي الإكسسوارات", "", "", "", "", "", "", res.accTotal]).font = { bold: true };
-  ws.addRow([]); ws.addRow(["", "الكود", "الوصف", "العدد", "العرض×الارتفاع", "م²", "سعر المتر", "", "", "", "المصنعية"]); hdr(ws, ws.rowCount);
-  res.lab.forEach((x) => ws.addRow(["", x.code, x.desc, x.qty, `${x.w}×${x.h}`, x.area, x.rate > 0 ? x.rate : p.laborRate, "", "", "", x.cost]));
-  ws.addRow(["", "", "إجمالي المصنعية", "", "", res.laborArea, "", "", "", "", res.laborTotal]).font = { bold: true };
+  // 7. الإكسسوارات والمصنعية (A4 Landscape)
+  ws = H.mkSheet("الإكسسوارات والمصنعية", [5, 13, 15, 30, 26, 9, 9, 9, 9, 11, 13], { orientation: "landscape" });
+  H.title(ws, `M.H DESIGN — حصر الإكسسوارات والمصنعية (${p.name || ""})`, 11);
+  ws.addRow(["م", "التصنيف", "النوع / الماركة", "البند", "الوحدات المستخدمة", "الوحدة", "من الوحدات", "إضافي يدوي", "الإجمالي", "سعر الوحدة", "التكلفة"]); H.hdr(ws, ws.rowCount, 11);
+  let ai0 = 0;
+  res.acc.forEach((a) => {
+    if (a.qty > 0 || a.price > 0) H.dataRow(ws, [++ai0, a.cat, a.kind || "-", a.desc, (a.refs || []).join("، ") || "-", a.unit, a.e, +a.manual || 0, a.qty, a.price, a.total], ai0 - 1, [1, 2, 6, 7, 8, 9, 10, 11], [7, 8, 9, 10, 11], 11);
+  });
+  H.totRow(ws, ["", "", "", "إجمالي الإكسسوارات", "", "", "", "", "", "", res.accTotal], 11);
+  ws.addRow([]);
+  H.secHdr(ws, "تفصيل مصنعية تجميع النجار", 11);
+  ws.addRow(["م", "الكود", "الوصف", "العدد", "العرض×الارتفاع", "م²", "سعر المتر", "", "", "", "المصنعية"]); H.hdr(ws, ws.rowCount, 11);
+  res.lab.forEach((x, li) => H.dataRow(ws, [li + 1, x.code, x.desc || "-", x.qty, `${x.w}×${x.h}`, +x.area.toFixed(2), x.rate > 0 ? x.rate : p.laborRate, "", "", "", x.cost], li, [1, 2, 4, 5, 6, 7, 11], [4, 6, 7, 11], 11));
+  H.totRow(ws, ["", "", "إجمالي المصنعية", "", "", +res.laborArea.toFixed(2), "", "", "", "", res.laborTotal], 11);
 
-  ws = mkSheet("المتابعة", [30, 14, 14, 14, 30]);
-  ws.addRow(["المرحلة", "الحالة", "المخطط", "الانتهاء", "ملاحظات"]); hdr(ws, 1);
-  p.track.stages.forEach((s) => ws.addRow([s.name, s.status, s.plan, s.done, s.note]));
-  ws.addRow([]); ws.addRow(["دفعات العميل", "التاريخ", "الطريقة", "المبلغ"]).font = { bold: true };
-  p.track.payments.forEach((x) => ws.addRow([x.desc, x.date, x.method, +x.amount || 0]));
-  ws.addRow([]); ws.addRow(["المصروفات", "التاريخ", "التصنيف", "المبلغ"]).font = { bold: true };
-  p.track.expenses.forEach((x) => ws.addRow([x.desc, x.date, x.cat, +x.amount || 0]));
+  // 8. المتابعة (A4 Portrait)
+  ws = H.mkSheet("المتابعة", [28, 14, 14, 14, 30], { orientation: "portrait" });
+  H.title(ws, `M.H DESIGN — جدول متابعة التنفيذ والدفعات (${p.name || ""})`, 5);
+  ws.addRow(["المرحلة", "الحالة", "المخطط", "الانتهاء", "ملاحظات"]); H.hdr(ws, ws.rowCount, 5);
+  p.track.stages.forEach((s, si) => H.dataRow(ws, [s.name, s.status, s.plan || "-", s.done || "-", s.note || "-"], si, [2, 3, 4], [], 5));
+  ws.addRow([]);
+  H.secHdr(ws, "دفعات العميل", 5);
+  ws.addRow(["البيان", "التاريخ", "الطريقة", "المبلغ", ""]); H.hdr(ws, ws.rowCount, 5);
+  p.track.payments.forEach((x, pi) => H.dataRow(ws, [x.desc || "-", x.date || "-", x.method || "-", +x.amount || 0, ""], pi, [2, 3, 4], [4], 5));
+  ws.addRow([]);
+  H.secHdr(ws, "المصروفات", 5);
+  ws.addRow(["البيان", "التاريخ", "التصنيف", "المبلغ", ""]); H.hdr(ws, ws.rowCount, 5);
+  p.track.expenses.forEach((x, ei) => H.dataRow(ws, [x.desc || "-", x.date || "-", x.cat || "-", +x.amount || 0, ""], ei, [2, 3, 4], [4], 5));
 
   const buf = await wb.xlsx.writeBuffer();
   downloadBlob(`M.H-DESIGN-${p.name || "kitchen"}-${today()}.xlsx`, buf, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
 }
-
 
 // ======================= نافذة الشرح التفاعلية عند الوقوف بالماوس على المقاس =======================
 const ftipEl = document.getElementById("ftip");
@@ -8911,7 +9705,22 @@ window.addEventListener("resize", () => {
 // ======================= مدير الطباعة الفنية (A4 Landscape + أبيض وأسود لألواح القص) =======================
 function preparePrintMode(mode) {
   const stEl = document.getElementById("dynPageStyle");
-  document.body.classList.remove("print-cut-mode");
+  document.body.classList.remove("print-cut-mode", "print-units-mode", "print-rev-mode", "print-rev-port", "print-rev-land");
+  if (mode === "rev-land" || mode === "rev") {
+    document.body.classList.add("print-rev-mode", "print-rev-land");
+    if (stEl) stEl.textContent = "@page { size: A4 landscape; margin: 6mm 7mm; }";
+    return;
+  }
+  if (mode === "rev-port") {
+    document.body.classList.add("print-rev-mode", "print-rev-port");
+    if (stEl) stEl.textContent = "@page { size: A4 portrait; margin: 7mm 7mm; }";
+    return;
+  }
+  if (mode === "units") {
+    document.body.classList.add("print-units-mode");
+    if (stEl) stEl.textContent = "@page { size: A4 landscape; margin: 9mm 9mm; }";
+    return;
+  }
   if (mode === "cut") {
     document.body.classList.add("print-cut-mode");
     if (stEl) stEl.textContent = "@page { size: A4 landscape; margin: 7mm 8mm; }";
@@ -8938,7 +9747,7 @@ function preparePrintMode(mode) {
 
 function cleanupPrintMode() {
   const wasCut = document.body.classList.contains("print-cut-mode");
-  document.body.classList.remove("print-cut-mode");
+  document.body.classList.remove("print-cut-mode", "print-units-mode", "print-rev-mode", "print-rev-port", "print-rev-land");
   const stEl = document.getElementById("dynPageStyle");
   if (stEl) stEl.textContent = "";
   if (wasCut && S.tab === "cut" && P()?.settings?.cutTechBW === false) {
@@ -8953,6 +9762,8 @@ function runTechnicalPrint(mode) {
 
 window.addEventListener("beforeprint", () => {
   if (S.tab === "cut") preparePrintMode("cut");
+  else if (S.tab === "review") preparePrintMode("rev-land");
+  else if (S.tab === "units") preparePrintMode("units");
   else if (S.tab === "layout") preparePrintMode("elev");
 });
 window.addEventListener("afterprint", cleanupPrintMode);
