@@ -70,7 +70,7 @@ td.n,th.n{text-align:center}
 .kpi b{display:block;font-size:11px;font-weight:500;color:var(--muted)}
 .kpi span{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
 .kpi.main span{color:var(--accent)}
-.tabs{display:flex;gap:2px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.tabs-wrap{display:flex;align-items:center;gap:4px;margin-top:8px;position:relative}.tabs-wrap[hidden]{display:none!important}.tabs-arrow{flex:0 0 auto;width:28px;height:30px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:7px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;line-height:1;transition:background .15s,border-color .15s,opacity .15s;user-select:none}.tabs-arrow:hover{border-color:var(--wood);color:var(--wood)}.tabs-arrow:disabled{opacity:.3;cursor:default}.tabs{display:flex;flex:1 1 auto;gap:2px;overflow-x:auto;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--wood) transparent;padding-bottom:4px}.tabs::-webkit-scrollbar{height:6px}.tabs::-webkit-scrollbar-track{background:rgba(128,128,128,.12);border-radius:4px}.tabs::-webkit-scrollbar-thumb{background:var(--wood);border-radius:4px}.tabs::-webkit-scrollbar-thumb:hover{background:var(--accent)}
 .tab{border:0;background:none;padding:9px 14px;cursor:pointer;color:var(--muted);font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
 .tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--wood)}
 .tab .badge{background:var(--bad);color:#fff;border-radius:9px;font-size:11px;padding:0 6px;margin-inline-start:5px}
@@ -431,8 +431,9 @@ tr.row-new td{animation:rowFlash .9s ease-out}
   .kpi{min-width:96px;padding:5px 8px}
   .kpi b{font-size:10px}
   .kpi span{font-size:14px}
-  .tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:2px}
-  .tabs::-webkit-scrollbar{display:none}
+  .tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;gap:2px;padding-bottom:4px}
+  .tabs::-webkit-scrollbar{height:5px}
+  .tabs-arrow{width:24px;height:28px;font-size:14px}
   .tab{padding:9px 11px;font-size:12.5px;white-space:nowrap;flex:0 0 auto}
   .wrap{padding:10px 8px}
   .card{padding:11px}
@@ -833,7 +834,7 @@ tr.row-new td{animation:rowFlash .9s ease-out}
     <div class="brand-wrap">
       <span class="brand-mark"></span>
       <div class="brand-txt">
-        <h1 class="brand">M.H DESIGN <span class="ver-pill">v37</span></h1>
+        <h1 class="brand">M.H DESIGN <span class="ver-pill">v41</span></h1>
         <span class="brand-eng">المهندس محمد حامد</span>
       </div>
     </div>
@@ -861,7 +862,7 @@ tr.row-new td{animation:rowFlash .9s ease-out}
     <div class="kpi"><b>عدد الوحدات</b><span data-b="r.stats.units" data-f="i"></span></div>
     <div class="kpi"><b>عدد القطع</b><span data-b="r.tot.cnt" data-f="i"></span></div>
   </div>
-  <div class="tabs" role="tablist" id="tabs" hidden></div>
+  <div class="tabs-wrap" id="tabsWrap" hidden><button type="button" class="tabs-arrow" id="tabsRight" title="تمرير لليمين" aria-label="تمرير لليمين">&#8250;</button><div class="tabs" role="tablist" id="tabs"></div><button type="button" class="tabs-arrow" id="tabsLeft" title="تمرير لليسار" aria-label="تمرير لليسار">&#8249;</button></div>
 </div></div>
 <div class="wrap"><main id="main"></main></div>
 <div id="ftip" role="tooltip"></div>
@@ -1084,6 +1085,18 @@ const r3 = (x) => Math.round((x + Number.EPSILON) * 1e3) / 1e3;
 const r4 = (x) => Math.round((x + Number.EPSILON) * 1e4) / 1e4;
 
 function hingesFor(h) { return h > 165 ? 4 : h > 95 ? 3 : 2; }
+function syncDoorHinges(u, p, isL) {
+  const dCnt = Math.max(0, +u.doors || 0);
+  if (!Array.isArray(u.doorHinges)) u.doorHinges = [];
+  const kneeAcc = (p?.acc || []).find((a) => a.cat === "مفصلات" && /ركب|كوع|135|165/.test(a.desc || ""));
+  const def1 = u.hingeId || (isL ? (p?.accDef?.hingeLId || p?.accDef?.hingeStdId || "") : (p?.accDef?.hingeStdId || ""));
+  while (u.doorHinges.length < dCnt) {
+    const di = u.doorHinges.length;
+    const hid = (isL && di === 1 && kneeAcc) ? kneeAcc.id : def1;
+    u.doorHinges.push({ hingeId: hid, qty: 0 });
+  }
+  if (u.doorHinges.length > dCnt) u.doorHinges.length = dCnt;
+}
 function doorLen(open, H, S) {
   return open === OPEN_BUILTIN ? H - S.doorDedBH : open === OPEN_DROP ? H + S.dropAdd : H - S.touchDed;
 }
@@ -1126,18 +1139,21 @@ const FORMULA_DEFS = [
   { key: "up_top",    grp: "up",        name: "السقف (علوي)",               len: "W - 2*T - E",   wid: "D - BD",        sample: "up" },
   { key: "up_back",   grp: "up",        name: "الظهر (علوي)",               len: "H",             wid: "W - 2",         sample: "up" },
   { key: "up_shelf",  grp: "up",        name: "الأرفف (علوي)",              len: "W - 2*T - E",   wid: "D - BD - 1",    sample: "up" },
+  { key: "up_g_shelf",grp: "up",        name: "الأرفف الزجاج (علوي)",        len: "W - 2*T - E - 0.5", wid: "D - BD - 2.5", sample: "up" },
   // علوي دور تالت (فريم خشب بعمق 10 سم بدون ظهر)
   { key: "up3_side",  grp: "up",        name: "الجناب (علوي دور تالت - فريم)",len: "H",             wid: "D",             sample: "up3" },
   { key: "up3_base",  grp: "up",        name: "القاعدة (علوي دور تالت - فريم)",len: "W - 2*T - E",  wid: "D",             sample: "up3" },
   { key: "up3_top",   grp: "up",        name: "السقف (علوي دور تالت - فريم)", len: "W - 2*T - E",   wid: "D",             sample: "up3" },
   { key: "up3_back",  grp: "up",        name: "الظهر (علوي دور تالت - اختياري)",len: "H",           wid: "W - 2",         sample: "up3" },
   { key: "up3_shelf", grp: "up",        name: "الأرفف (علوي دور تالت - اختياري)",len: "W - 2*T - E",wid: "D - 1",         sample: "up3" },
+  { key: "up3_g_shelf",grp: "up",       name: "الأرفف الزجاج (علوي دور تالت)",len: "W - 2*T - E - 0.5", wid: "D - 2.5",     sample: "up3" },
   // علوي فوق الثلاجة والديب فريزر (قاعدة وسقف راجعين لورا للتهوية)
   { key: "frg_side",  grp: "frg",       name: "الجناب (علوي فوق الثلاجة)",           len: "H",               wid: "D",               sample: "frg" },
   { key: "frg_base",  grp: "frg",       name: "القاعدة (فوق الثلاجة - ارتداد تهوية)",len: "W - 2*T - E",     wid: "D - VD",          sample: "frg" },
   { key: "frg_top",   grp: "frg",       name: "السقف (فوق الثلاجة - ارتداد تهوية)",  len: "W - 2*T - E",     wid: "D - VD",          sample: "frg" },
   { key: "frg_back",  grp: "frg",       name: "الظهر (علوي فوق الثلاجة)",            len: "H - T - E",       wid: "W - 2",           sample: "frg" },
   { key: "frg_shelf", grp: "frg",       name: "الأرفف (علوي فوق الثلاجة)",           len: "W - 2*T - E",     wid: "D - VD - 5",      sample: "frg" },
+  { key: "frg_g_shelf",grp: "frg",      name: "الأرفف الزجاج (علوي فوق الثلاجة)",len: "W - 2*T - E - 0.5", wid: "D - VD - 6.5",  sample: "frg" },
   { key: "frg_door1", grp: "frg",       name: "الضلفة الواحدة (فوق الثلاجة)",        len: "H + DD",          wid: "W - D1G",         sample: "frg" },
   { key: "frg_door2", grp: "frg",       name: "الضلف 2+ (فوق الثلاجة)",              len: "H + DD",          wid: "(W - D2G) / DRS", sample: "frg" },
   // سفلي
@@ -1147,12 +1163,14 @@ const FORMULA_DEFS = [
   { key: "low_top_b", grp: "low",       name: "المداد الخلفي (سفلي)",       len: "W - 2*T",       wid: "STR",           sample: "low" },
   { key: "low_back",  grp: "low",       name: "الظهر (سفلي)",               len: "H - T - E",     wid: "W - 2",         sample: "low" },
   { key: "low_shelf", grp: "low",       name: "الأرفف (سفلي)",              len: "W - 2*T - E",   wid: "D - BD - 1.5",  sample: "low" },
+  { key: "low_g_shelf",grp: "low",      name: "الأرفف الزجاج (سفلي)",        len: "W - 2*T - E - 0.5", wid: "D - BD - 3",   sample: "low" },
   // كامل الارتفاع
   { key: "full_side", grp: "full",      name: "الجناب (كامل الارتفاع)",     len: "H - 2*T - E",   wid: "D",             sample: "full" },
   { key: "full_base", grp: "full",      name: "القاعدة (كامل الارتفاع)",    len: "W",             wid: "D",             sample: "full" },
   { key: "full_top",  grp: "full",      name: "السقف (كامل الارتفاع)",      len: "W",             wid: "D",             sample: "full" },
   { key: "full_back", grp: "full",      name: "الظهر (كامل الارتفاع)",      len: "H - T - E",     wid: "W - 2",         sample: "full" },
   { key: "full_shelf",grp: "full",      name: "الأرفف (كامل الارتفاع)",     len: "W - 2*T - E",   wid: "D - BD - 1.5",  sample: "full" },
+  { key: "full_g_shelf",grp: "full",     name: "الأرفف الزجاج (كامل/بلت-إن)",len: "W - 2*T - E - 0.5", wid: "D - BD - 3",   sample: "full" },
   // ضلف وأدراج
   { key: "std_door1", grp: "doors_drw", name: "الضلفة (ضلفة واحدة)",        len: "H + DD",        wid: "W - D1G",       sample: "low" },
   { key: "std_door2", grp: "doors_drw", name: "الضلفة (ضلفتين فأكثر)",      len: "H + DD",        wid: "(W - D2G) / DRS", sample: "low" },
@@ -1178,6 +1196,11 @@ const FORMULA_DEFS = [
   { key: "l_door1",     grp: "L_low", name: "الضلفة 1 خارجية (ركنة L سفلي)",      len: "H + DD",      wid: "W1 - D2 - D1G",    sample: "L_low" },
   { key: "l_door2",     grp: "L_low", name: "الضلفة 2 داخلية (ركنة L سفلي)",      len: "H + DD",      wid: "W2 - D1 - T - 1.2",sample: "L_low" },
   { key: "l_shelf",     grp: "L_low", name: "الأرفف (ركنة L سفلي)",               len: "W1 - 5 - E",  wid: "W2 - 5 - E",       sample: "L_low" },
+  { key: "l_g_shelf",   grp: "L_low", name: "الأرفف الزجاج (ركنة L سفلي)",         len: "W1 - 5 - E - 0.5", wid: "W2 - 5 - E - 0.5", sample: "L_low" },
+  { key: "l_shelf_s1",  grp: "L_low", name: "رف ركنة سابق 1 (L سفلي)",             len: "W1 - 2*T - E",      wid: "D1 - BD - 1.5",     sample: "L_low" },
+  { key: "l_shelf_s2",  grp: "L_low", name: "رف ركنة لاحق 2 (L سفلي)",             len: "W2 - D1 - T - E",   wid: "D2 - BD - 1.5",     sample: "L_low" },
+  { key: "l_g_shelf_s1",grp: "L_low", name: "رف ركنة زجاج سابق 1 (L سفلي)",        len: "W1 - 2*T - E - 0.5",wid: "D1 - BD - 3",       sample: "L_low" },
+  { key: "l_g_shelf_s2",grp: "L_low", name: "رف ركنة زجاج لاحق 2 (L سفلي)",        len: "W2 - D1 - T - E - 0.5",wid: "D2 - BD - 3",    sample: "L_low" },
   // ركنة حرف L علوي / كامل (معادلات مستقلة بالكامل عن السفلي)
   { key: "l_side1_up",  grp: "L_up",  name: "جنب 1 (ركنة L علوي / كامل)",         len: "H - 2*T - E", wid: "D1",               sample: "L_up" },
   { key: "l_side2_up",  grp: "L_up",  name: "جنب 2 (ركنة L علوي / كامل)",         len: "H - 2*T - E", wid: "D2",               sample: "L_up" },
@@ -1190,6 +1213,11 @@ const FORMULA_DEFS = [
   { key: "l_door1_up",  grp: "L_up",  name: "الضلفة 1 خارجية (ركنة L علوي / كامل)",len: "H + DD",      wid: "W1 - D2 - D1G",    sample: "L_up" },
   { key: "l_door2_up",  grp: "L_up",  name: "الضلفة 2 داخلية (ركنة L علوي / كامل)",len: "H + DD",      wid: "W2 - D1 - T - 1.2",sample: "L_up" },
   { key: "l_shelf_up",  grp: "L_up",  name: "الأرفف (ركنة L علوي / كامل)",        len: "W1 - 5 - E",  wid: "W2 - 5 - E",       sample: "L_up" },
+  { key: "l_g_shelf_up",grp: "L_up",  name: "الأرفف الزجاج (ركنة L علوي / كامل)",  len: "W1 - 5 - E - 0.5", wid: "W2 - 5 - E - 0.5", sample: "L_up" },
+  { key: "l_shelf_up_s1",  grp: "L_up",  name: "رف ركنة سابق 1 (L علوي/كامل)",       len: "W1 - 2*T - E",      wid: "D1 - BD - 1",       sample: "L_up" },
+  { key: "l_shelf_up_s2",  grp: "L_up",  name: "رف ركنة لاحق 2 (L علوي/كامل)",       len: "W2 - D1 - T - E",   wid: "D2 - BD - 1",       sample: "L_up" },
+  { key: "l_g_shelf_up_s1",grp: "L_up",  name: "رف ركنة زجاج سابق 1 (L علوي/كامل)",  len: "W1 - 2*T - E - 0.5",wid: "D1 - BD - 2.5",     sample: "L_up" },
+  { key: "l_g_shelf_up_s2",grp: "L_up",  name: "رف ركنة زجاج لاحق 2 (L علوي/كامل)",  len: "W2 - D1 - T - E - 0.5",wid: "D2 - BD - 2.5",  sample: "L_up" },
   // الوزر الخشب
   { key: "plinth_f",   grp:"plinth",    name: "وزر أمامي (سفلي/كامل)",      len: "W",             wid: "PH",            sample: "low" },
   { key: "plinth_s",   grp:"plinth",    name: "وزر جانبي (سفلي/كامل)",      len: "D - PR",        wid: "PH",            sample: "low" },
@@ -1402,6 +1430,37 @@ function calcDrawerAvailFronts(u, S) {
   return { availH, dg, totalDed: r2(totalDed), maxFronts: r1(availH - totalDed), eqF: r1((availH - totalDed) / K), isBuiltIn };
 }
 
+function calcLegsAccQty(legAccItem, legsCount) {
+  if (!legAccItem || !(legsCount > 0)) return 0;
+  const uStr = String(legAccItem.unit || "").trim();
+  const descStr = String(legAccItem.desc || "");
+  if (uStr === "طقم" || uStr === "مجموعة" || uStr === "علبة" || /طقم/.test(descStr)) {
+    return r2(legsCount / 4); // 4 رجول = 1 طقم، 6 رجول (ركنة L) = 1.5 طقم
+  }
+  return r2(legsCount);
+}
+
+function isGlassWood(proj, woodName) {
+  if (!woodName) return false;
+  const w = (proj?.woods || []).find((x) => x.name === woodName);
+  return !!(w && w.cat === "زجاج") || /زجاج|فاميه|glass/i.test(String(woodName));
+}
+function calcPieceOpsLedCm(piecesArr, skipBaseAutoLed) {
+  return (piecesArr || []).reduce((accSum, pc) => {
+    const ledOps = (pc.ops || []).filter((o) => o.opType === "led");
+    if (!ledOps.length) return accSum;
+    const opsToCount = (skipBaseAutoLed && pc.partKey === "base") ? ledOps.slice(1) : ledOps;
+    if (!opsToCount.length) return accSum;
+    let perUnitCm = 0;
+    opsToCount.forEach((o) => {
+      String(o.opSide || "L1").split("+").forEach((sd) => {
+        perUnitCm += (sd === "W1" || sd === "W2") ? (+pc.wid || 0) : (+pc.len || 0);
+      });
+    });
+    return accSum + perUnitCm * (+pc.qty || 0);
+  }, 0);
+}
+
 function standardPieces(u, S, formulas, proj) {
   const n = +u.qty || 0;
   if (!(n > 0)) return [];
@@ -1519,7 +1578,7 @@ function standardPieces(u, S, formulas, proj) {
     // أرفف ثابتة حاملة للفرن والميكروويف
     const fixedShelves = (ovenH > 0 ? 2 : 0) + (microH > 0 ? 1 : 0);
     if (fixedShelves > 0) addF("bi_shelves", "أرفف أجهزة ثابتة (فرن/ميكروويف)", n * fixedShelves, "bi_shelf", u.base, "none", "L1", S.groove, bodyEdge, false, "حامل أجهزة");
-    if (shelves > 0) addF("shelves", "أرفف علوية متحركة", n * shelves, "full_shelf", u.shelf, "none", "L1", S.groove, bodyEdge, false, "");
+    if (shelves > 0) { const gSh = isGlassWood(proj, u.shelf); addF("shelves", gSh ? "أرفف زجاج علوية" : "أرفف علوية متحركة", n * shelves, gSh ? "full_g_shelf" : "full_shelf", u.shelf, "none", "L1", S.groove, gSh ? EDGE_NONE : bodyEdge, gSh, gSh ? "رف زجاج" : ""); }
     if (doors > 0 && topH > 10) addF("bi_top_doors", "ضلف علوية (فوق الأجهزة)", n * doors, doors === 1 ? "bi_tdoor1" : "bi_tdoor2", u.door, "none", "L1", S.groove, doorEdge, false, "");
     if (lowMode === "ضلف" && lowH > 10 && doors > 0) {
       addF("bi_low_doors", "ضلف سفلية (تحت الفرن)", n * doors, doors === 1 ? "bi_ldoor1" : "bi_ldoor2", u.door, "none", "L1", S.groove, doorEdge, false, "");
@@ -1527,7 +1586,7 @@ function standardPieces(u, S, formulas, proj) {
   } else {
     const doorFKey = frg ? (doors === 1 ? "frg_door1" : "frg_door2") : (doors === 1 ? "std_door1" : "std_door2");
     if (doors > 0) addF("doors", "الضلف", n * doors, doorFKey, u.door, "none", "L1", S.groove, doorEdge, false, "");
-    if (shelves > 0) addF("shelves", "أرفف", n * shelves, `${pfx}_shelf`, u.shelf, "none", "L1", S.groove, bodyEdge, false, "");
+    if (shelves > 0) { const gSh = isGlassWood(proj, u.shelf); addF("shelves", gSh ? "أرفف زجاج" : "أرفف", n * shelves, gSh ? `${pfx}_g_shelf` : `${pfx}_shelf`, u.shelf, "none", "L1", S.groove, gSh ? EDGE_NONE : bodyEdge, gSh, gSh ? "رف زجاج" : ""); }
   }
 
   // الأدراج (تعمل للوحدات العادية + الجزء السفلي من دولاب البلت-إن مع دعم الارتفاعات المخصصة لكل درج!)
@@ -1670,7 +1729,17 @@ function cornerPieces(u, S, formulas, proj) {
 
   if (doors > 0) addF("door1", "الضلفة 1 (L خارجية)", n, lowL ? "l_door1" : "l_door1_up", u.door, "none", "L1", S.groove, doorEdge, false, "");
   if (doors >= 2) addF("door2", "الضلفة 2 (L داخلية)", n, lowL ? "l_door2" : "l_door2_up", u.door, "none", "L1", S.groove, doorEdge, false, "");
-  if (shelves > 0) addF("shelves", "أرفف ركنة (تُقص L)", n * shelves, lowL ? "l_shelf" : "l_shelf_up", u.shelf, "none", "L1", S.groove, bodyEdge, false, "قص L");
+  if (shelves > 0) {
+    const gSh = isGlassWood(proj, u.shelf);
+    if (u.lShelfMode === "split") {
+      const fk1 = gSh ? (lowL ? "l_g_shelf_s1" : "l_g_shelf_up_s1") : (lowL ? "l_shelf_s1" : "l_shelf_up_s1");
+      const fk2 = gSh ? (lowL ? "l_g_shelf_s2" : "l_g_shelf_up_s2") : (lowL ? "l_shelf_s2" : "l_shelf_up_s2");
+      addF("shelves1", gSh ? "رف ركنة زجاج سابق (ضلع 1)" : "رف ركنة سابق (ضلع 1)", n * shelves, fk1, u.shelf, "none", "L1", S.groove, gSh ? EDGE_NONE : bodyEdge, gSh, gSh ? "رف زجاج · سابق" : "سابق");
+      addF("shelves2", gSh ? "رف ركنة زجاج لاحق (ضلع 2)" : "رف ركنة لاحق (ضلع 2)", n * shelves, fk2, u.shelf, "none", "L1", S.groove, gSh ? EDGE_NONE : bodyEdge, gSh, gSh ? "رف زجاج · لاحق" : "لاحق");
+    } else {
+      addF("shelves", gSh ? "أرفف ركنة زجاج (تُقص L)" : "أرفف ركنة (تُقص L)", n * shelves, gSh ? (lowL ? "l_g_shelf" : "l_g_shelf_up") : (lowL ? "l_shelf" : "l_shelf_up"), u.shelf, "none", "L1", S.groove, gSh ? EDGE_NONE : bodyEdge, gSh, gSh ? "رف زجاج · قص L" : "قص L");
+    }
+  }
 
   if (unitHasPlinthCap(u.type, true)) {
     const pWood = resolvePlinthWood(u, proj);
@@ -1879,7 +1948,7 @@ function optimizeCutPlan(rows, sheetL, sheetW, kerf, trim, extraTrials, offcutsL
   const offBinsAsc  = offBinsRaw.slice().sort((a, b) => (a.L * a.W) - (b.L * b.W));
 
   const offSig = offBinsDesc.map((b) => `${b.L}x${b.W}`).join(",");
-  const sig = `v37|${sL}|${sW}|${krf}|${trm}|${jitterN}|${offSig}|` + rows.map((x) => `${x.unit}:${x.name}:${x.qty}:${x.len}:${x.wid}:${x.rot}:${x.rotCustom?1:0}:${x.edgeWood}:${x.edgeSides}:${x.edgeDiff?1:0}:${(x.ops||[]).map(o=>o.opType+o.opSide+o.opDist).join(",")}:${x.note}`).join(";");
+  const sig = `v39|${sL}|${sW}|${krf}|${trm}|${jitterN}|${offSig}|` + rows.map((x) => `${x.unit}:${x.name}:${x.qty}:${x.len}:${x.wid}:${x.rot}:${x.rotCustom?1:0}:${x.edgeWood}:${x.edgeSides}:${x.edgeDiff?1:0}:${(x.ops||[]).map(o=>o.opType+o.opSide+o.opDist).join(",")}:${x.note}`).join(";");
   if (OPT_CACHE.has(sig)) return OPT_CACHE.get(sig);
 
   // Expand quantities into individual physical panels
@@ -3236,12 +3305,19 @@ function buildUnit3DBoxes(src, p, opts) {
       if (W2 > D1 + 2) addBox("بروفايل ليد 2", D2 - ld, D1, z0 - 0.3, 1.4, W2 - D1 - T, 0.6, "ليد", "led", [0, 0, -0.9], "base", { rgb: [167, 139, 250], alpha: 0.95, stroke: "#6D28D9" });
     }
 
-    // 8. L-Shaped Shelves
+    // 8. L-Corner Shelves (1 L-shaped shelf OR 2 split shelves: سابق + لاحق)
     if (shelves > 0) {
       const span = Math.max(10, H - 2 * T);
       for (let si = 1; si <= shelves; si++) {
         const zs = z0 + T + (span * si) / (shelves + 1);
-        addLSlab(`رف ركنة ${si}`, grv + 1, grv + 1, 0, 0, W1 - T - 0.5, D1 - 1.5, W2 - T - 0.5, D2 - 1.5, zs, T, u.shelf, "shelf", [0.3, 0.3, 0], "shelves");
+        if (u.lShelfMode === "split") {
+          addBox(`رف سابق ${si} (ضلع 1)`, T, grv + 1, zs, Math.max(6, W1 - 2 * T), Math.max(6, D1 - grv - 1.5), T, u.shelf, "shelf", [0, 0.35, 0], "shelves1");
+          if (W2 > D1 + 2) {
+            addBox(`رف لاحق ${si} (ضلع 2)`, grv + 1, D1, zs, Math.max(6, D2 - grv - 1.5), Math.max(6, W2 - D1 - T), T, u.shelf, "shelf", [0.35, 0, 0], "shelves2");
+          }
+        } else {
+          addLSlab(`رف ركنة ${si}`, grv + 1, grv + 1, 0, 0, W1 - T - 0.5, D1 - 1.5, W2 - T - 0.5, D2 - 1.5, zs, T, u.shelf, "shelf", [0.3, 0.3, 0], "shelves");
+        }
       }
     }
 
@@ -3720,8 +3796,16 @@ function compute(p) {
       }
       return n * (+u.doors) * hingesFor(+u.H);
     };
-    const hq = +u.hingeQty > 0 ? n * (+u.hingeQty) : calcAutoHinges();
-    if (u.hingeId && hq > 0) pushAcc(u.hingeId, hq, u.code, uAcc, "مفصلات");
+    if (u.splitHinges && +u.doors > 0 && Array.isArray(u.doorHinges) && u.doorHinges.length) {
+      for (let di = 0; di < (+u.doors); di++) {
+        const dh = u.doorHinges[di] || {};
+        const perDoor = +dh.qty > 0 ? +dh.qty : hingesFor(+u.H);
+        if (dh.hingeId && perDoor > 0) pushAcc(dh.hingeId, n * perDoor, u.code, uAcc, `مفصلات (ضلفة ${di + 1})`);
+      }
+    } else {
+      const hq = +u.hingeQty > 0 ? n * (+u.hingeQty) : calcAutoHinges();
+      if (u.hingeId && hq > 0) pushAcc(u.hingeId, hq, u.code, uAcc, "مفصلات");
+    }
 
     const sq = +u.slideQty > 0 ? n * (+u.slideQty) : ((+u.drawers > 0 && !(u.type === "دولاب بلت-إن" && u.lowMode === "ضلف")) ? n * (+u.drawers) : 0);
     if (u.slideId && sq > 0) pushAcc(u.slideId, sq, u.code, uAcc, "مجر أدراج");
@@ -3737,17 +3821,22 @@ function compute(p) {
 
     // إكسسوارات التثبيت/الليد التلقائية الخاصة بهذه الوحدة
     if ((u.type.startsWith("سفلي") || u.type.startsWith("كامل") || u.type === "دولاب بلت-إن") && def.legsId) {
-      pushAcc(def.legsId, n * 4, u.code, uAcc, "تلقائي");
+      const legQStd = calcLegsAccQty(accById[def.legsId], n * 4);
+      if (legQStd > 0) pushAcc(def.legsId, legQStd, u.code, uAcc, "تلقائي");
     }
     if (up && def.hangersId) {
       pushAcc(def.hangersId, n, u.code, uAcc, "تلقائي");
     }
-    if (+u.shelves > 0 && def.shelfPinsId) {
-      pushAcc(def.shelfPinsId, n * (+u.shelves) * 4, u.code, uAcc, "تلقائي");
+    if (+u.shelves > 0) {
+      const shCountTot = n * (+u.shelves);
+      const isShGlass = isGlassWood(p, u.shelf);
+      const shAccId = isShGlass ? (def.glassSandwichId || def.shelfPinsId) : def.shelfPinsId;
+      if (shAccId) pushAcc(shAccId, shCountTot * 4, u.code, uAcc, isShGlass ? "ساندوتش زجاج تلقائي" : "تلقائي");
     }
-    if (up && u.hasLed && def.ledId) {
-      const lm = r2((+u.W / 100) * n);
-      if (lm > 0) pushAcc(def.ledId, lm, u.code, uAcc, "ليد تلقائي");
+    const baseLedCmStd = (up && u.hasLed) ? (+u.W || 0) * n : 0;
+    const unitLedMStd = r2((baseLedCmStd + calcPieceOpsLedCm(uPieces, baseLedCmStd > 0)) / 100);
+    if (unitLedMStd > 0 && def.ledId) {
+      pushAcc(def.ledId, unitLedMStd, u.code, uAcc, "ليد تلقائي");
     }
     const pWoodU = resolvePlinthWood(u, p);
     const pLenU = calcPlinthLengthsCm(u, false, S);
@@ -3781,8 +3870,16 @@ function compute(p) {
     pieces.push(...uPieces);
 
     const uAcc = [];
-    const hq = +u.hingeQty > 0 ? n * (+u.hingeQty) : (+u.doors > 0 ? n * (+u.doors) * hingesFor(+u.H) : 0);
-    if (u.hingeId && hq > 0) pushAcc(u.hingeId, hq, u.code, uAcc, "مفصلات");
+    if (u.splitHinges && +u.doors > 0 && Array.isArray(u.doorHinges) && u.doorHinges.length) {
+      for (let di = 0; di < (+u.doors); di++) {
+        const dh = u.doorHinges[di] || {};
+        const perDoor = +dh.qty > 0 ? +dh.qty : hingesFor(+u.H);
+        if (dh.hingeId && perDoor > 0) pushAcc(dh.hingeId, n * perDoor, u.code, uAcc, `مفصلات (ضلفة ${di + 1})`);
+      }
+    } else {
+      const hq = +u.hingeQty > 0 ? n * (+u.hingeQty) : (+u.doors > 0 ? n * (+u.doors) * hingesFor(+u.H) : 0);
+      if (u.hingeId && hq > 0) pushAcc(u.hingeId, hq, u.code, uAcc, "مفصلات");
+    }
 
     if (u.handleId) {
       const hdq = calcHandleAuto(u, true, accById[u.handleId], S);
@@ -3794,17 +3891,23 @@ function compute(p) {
     });
 
     if ((u.type === "ركنة L سفلي" || u.type.startsWith("ركنة L كامل")) && def.legsId) {
-      pushAcc(def.legsId, n * 5, u.code, uAcc, "تلقائي");
+      const legQCor = calcLegsAccQty(accById[def.legsId], n * 6);
+      if (legQCor > 0) pushAcc(def.legsId, legQCor, u.code, uAcc, "تلقائي");
     }
     if (isUpL && def.hangersId) {
       pushAcc(def.hangersId, n * 2, u.code, uAcc, "تلقائي");
     }
-    if (+u.shelves > 0 && def.shelfPinsId) {
-      pushAcc(def.shelfPinsId, n * (+u.shelves) * 5, u.code, uAcc, "تلقائي");
+    if (+u.shelves > 0) {
+      const shCountTotL = n * (+u.shelves);
+      const pinsPerLvl = u.lShelfMode === "split" ? 8 : 4;
+      const isShGlassL = isGlassWood(p, u.shelf);
+      const shAccIdL = isShGlassL ? (def.glassSandwichId || def.shelfPinsId) : def.shelfPinsId;
+      if (shAccIdL) pushAcc(shAccIdL, shCountTotL * pinsPerLvl, u.code, uAcc, isShGlassL ? "ساندوتش زجاج تلقائي" : "تلقائي");
     }
-    if (isUpL && u.hasLed && def.ledId) {
-      const lm = r2(((+u.W1 + +u.W2) / 100) * n);
-      if (lm > 0) pushAcc(def.ledId, lm, u.code, uAcc, "ليد تلقائي");
+    const baseLedCmCor = (isUpL && u.hasLed) ? ((+u.W1 || 0) + (+u.W2 || 0)) * n : 0;
+    const unitLedMCor = r2((baseLedCmCor + calcPieceOpsLedCm(uPieces, baseLedCmCor > 0)) / 100);
+    if (unitLedMCor > 0 && def.ledId) {
+      pushAcc(def.ledId, unitLedMCor, u.code, uAcc, "ليد تلقائي");
     }
     const pWoodL = resolvePlinthWood(u, p);
     const pLenL = calcPlinthLengthsCm(u, true, S);
@@ -3842,6 +3945,10 @@ function compute(p) {
       if (ex.id && +ex.qty > 0) pushAcc(ex.id, r2(n * (+ex.qty)), u.code, uAcc, "إكسسوار وحدة مخصصة");
     });
 
+    const cuLedM = r2(calcPieceOpsLedCm(uPieces) / 100);
+    if (cuLedM > 0 && def.ledId) {
+      pushAcc(def.ledId, cuLedM, u.code, uAcc, "ليد تلقائي");
+    }
     const pWoodC = resolvePlinthWood(u, p);
     const pLenC = calcPlinthLengthsCm({ ...u, type: loc }, false, S);
     const pMetersC = r2((pLenC.totalCm / 100) * n);
@@ -3873,6 +3980,10 @@ function compute(p) {
     const mp = manualPieces(m, S).map((x) => { x.srcArr = "manual"; x.srcIdx = mi; return enrichPiece(x); });
     pieces.push(...mp);
     manualList.push(...mp);
+    const manLedM = r2(calcPieceOpsLedCm(mp) / 100);
+    if (manLedM > 0 && def.ledId) {
+      pushAcc(def.ledId, manLedM, m.code || "قطعة خاصة", null, "ليد تلقائي");
+    }
   });
 
   const boardArea = S.boardW * S.boardL / 10000;
@@ -3966,12 +4077,24 @@ function compute(p) {
     shelves: sum(U, (u) => u.qty * (+u.shelves || 0)) + sum(L, (u) => u.qty * (+u.shelves || 0)),
     shelvesStd: sum(U, (u) => u.qty * (+u.shelves || 0)),
     shelvesL: sum(L, (u) => u.qty * (+u.shelves || 0)),
-    legs: sum(U.filter((u) => u.type.startsWith("سفلي") || u.type.startsWith("كامل") || u.type === "دولاب بلت-إن"), (u) => u.qty * 4) + sum(L.filter((u) => u.type === "ركنة L سفلي" || u.type.startsWith("ركنة L كامل")), (u) => u.qty * 5),
+    legs: sum(U.filter((u) => u.type.startsWith("سفلي") || u.type.startsWith("كامل") || u.type === "دولاب بلت-إن"), (u) => u.qty * 4) + sum(L.filter((u) => u.type === "ركنة L سفلي" || u.type.startsWith("ركنة L كامل")), (u) => u.qty * 6),
     hangers: sum(U.filter((u) => u.type.startsWith("علوي")), (u) => +u.qty) + sum(L.filter((u) => u.type === "ركنة L علوي"), (u) => u.qty * 2),
-    ledMeters: r2(sum(U.filter((u) => UPPER.includes(u.type) && u.hasLed), (u) => (+u.W / 100) * u.qty) + sum(L.filter((u) => u.type === "ركنة L علوي" && u.hasLed), (u) => ((+u.W1 + +u.W2) / 100) * u.qty)),
+    ledMeters: (() => {
+      let cmTot = 0;
+      unitDetails.forEach((ud) => {
+        const uSrc = ud.arr ? (p[ud.arr]?.[ud.idx]) : null;
+        const nU = +ud.qty || 0;
+        let hasAutoLed = false;
+        if (ud.kind === "std" && uSrc && UPPER.includes(uSrc.type) && uSrc.hasLed) { cmTot += (+uSrc.W || 0) * nU; hasAutoLed = true; }
+        if (ud.kind === "L" && uSrc && uSrc.type === "ركنة L علوي" && uSrc.hasLed) { cmTot += ((+uSrc.W1 || 0) + (+uSrc.W2 || 0)) * nU; hasAutoLed = true; }
+        cmTot += calcPieceOpsLedCm(ud.pieces || [], hasAutoLed);
+      });
+      cmTot += calcPieceOpsLedCm(manualList || [], false);
+      return r2(cmTot / 100);
+    })(),
     facade: sum(U, (u) => unitFacadeArea(u, false, S)) + sum(L, (u) => unitFacadeArea(u, true, S)) + sum(C, (u) => unitFacadeArea(u, false, S)),
   };
-  stats.shelfPins = stats.shelvesStd * 4 + stats.shelvesL * 5;
+  stats.shelfPins = stats.shelvesStd * 4 + sum(L, (u) => u.qty * (+u.shelves || 0) * (u.lShelfMode === "split" ? 8 : 4));
 
   const acc = accList.map((a) => {
     const u = accUsage[a.id] || { qty: 0, refs: [] };
@@ -4114,6 +4237,7 @@ const QUICK_ACC = [
   { label: "+ مقبض جولا / مدمج", cat: "مقابض وتاتش", kind: "ألومنيوم / جولا", desc: "مقبض ألومنيوم مدمج / جولا", unit: "متر طولي", price: 180, notes: "" },
   { label: "+ زرار تاتش", cat: "مقابض وتاتش", kind: "صيني سوفت", desc: "زرار تاتش (Push to Open)", unit: "قطعة", price: 45, notes: "" },
   { label: "+ مقبض خارجي", cat: "مقابض وتاتش", kind: "ألومنيوم / جولا", desc: "مقبض خارجي", unit: "قطعة", price: 60, notes: "" },
+  { label: "+ ساندوتش زجاج", cat: "تثبيت وإضاءة", kind: "عام / أخرى", desc: "ساندوتش للزجاج (حامل رف زجاج)", unit: "قطعة", price: 18, notes: "" },
   { label: "+ مطبقية استانلس", cat: "ميكانزمات", kind: "استانلس 304", desc: "مطبقية استانلس 304 (80سم)", unit: "قطعة", price: 1200, notes: "" },
   { label: "+ ترولي زيت 30سم", cat: "ميكانزمات", kind: "صيني سوفت", desc: "ترولي زيت سوفت كلوز 30سم", unit: "قطعة", price: 2400, notes: "" },
   { label: "+ باسكت زبالة", cat: "ميكانزمات", kind: "صيني سوفت", desc: "ميكانزم باسكت زبالة داخلي", unit: "قطعة", price: 1600, notes: "" },
@@ -4135,14 +4259,16 @@ const DEFAULTS = {
   acc: [
     { id: "a_hng_tr", cat: "مفصلات", kind: "تركي / سيمت", desc: "مفصلة تركي سيمت سوفت كلوز", unit: "قطعة", manual: 0, price: 70, notes: "" },
     { id: "a_hng_l",  cat: "مفصلات", kind: "تركي / سيمت", desc: "مفصلة عقربة سوفت (ركنة L)", unit: "قطعة", manual: 0, price: 140, notes: "" },
+    { id: "a_hng_knee", cat: "مفصلات", kind: "تركي / سيمت", desc: "مفصلة ركبة / كوع سوفت (ركنة L)", unit: "قطعة", manual: 0, price: 160, notes: "للضلفة الثانية في ركنة L" },
     { id: "a_sld_50", cat: "مجر أدراج", kind: "صيني سوفت", desc: "مجرى جانبية سوفت 50سم", unit: "طقم", manual: 0, price: 200, notes: "" },
     { id: "a_sld_hid", cat: "مجر أدراج", kind: "تركي / سيمت", desc: "مجرى سفلية / مخفية سوفت 50سم", unit: "طقم", manual: 0, price: 650, notes: "خلوص 1.5 سم (0.75 لكل جنب)" },
     { id: "a_hdl_gl", cat: "مقابض وتاتش", kind: "ألومنيوم / جولا", desc: "مقبض ألومنيوم مدمج / جولا", unit: "متر طولي", manual: 0, price: 180, notes: "" },
     { id: "a_hdl_tc", cat: "مقابض وتاتش", kind: "صيني سوفت", desc: "زرار تاتش (Push to Open)", unit: "قطعة", manual: 0, price: 45, notes: "" },
-    { id: "a_leg",    cat: "رجلين ووزر", kind: "PVC / بلاستيك", desc: "رجلين مطبخ مقوى 10سم", unit: "قطعة", manual: 0, price: 12, notes: "" },
+    { id: "a_leg",    cat: "رجلين ووزر", kind: "PVC / بلاستيك", desc: "طقم رجلين مطبخ مقوى 10سم (4 رجل)", unit: "طقم", manual: 0, price: 48, notes: "الطقم = 4 رجول (الوحدة 1 طقم، والركنة L 1.5 طقم = 6 رجول)" },
     { id: "a_plinth", cat: "رجلين ووزر", kind: "ألومنيوم / جولا", desc: "وزر سفلي ألومنيوم/PVC بالكلبسات", unit: "متر طولي", manual: 0, price: 120, notes: "" },
     { id: "a_hngr",   cat: "تثبيت وإضاءة", kind: "عام / أخرى", desc: "طقم علاقات تثبيت علوي + فيشر", unit: "طقم", manual: 0, price: 90, notes: "" },
     { id: "a_pins",   cat: "تثبيت وإضاءة", kind: "عام / أخرى", desc: "ركابات أرفف (دبابيس)", unit: "قطعة", manual: 0, price: 5, notes: "" },
+    { id: "a_gsand",  cat: "تثبيت وإضاءة", kind: "عام / أخرى", desc: "ساندوتش للزجاج (حامل رف زجاج)", unit: "قطعة", manual: 0, price: 18, notes: "" },
     { id: "a_led",    cat: "تثبيت وإضاءة", kind: "ليد / كهرباء", desc: "بروفايل ليد + شريط + ترانس", unit: "متر طولي", manual: 0, price: 250, notes: "" },
   ],
   accDef: {
@@ -4235,6 +4361,7 @@ function fixProject(p) {
   }
   if (p.accDef.hangersId === undefined)  p.accDef.hangersId  = findAcc((a) => a.auto === "hangers") || findAcc((a) => a.cat === "تثبيت وإضاءة" && (a.desc || "").includes("علاق"));
   if (p.accDef.shelfPinsId === undefined)p.accDef.shelfPinsId= findAcc((a) => a.auto === "shelfPins") || findAcc((a) => a.cat === "تثبيت وإضاءة" && (a.desc || "").includes("ركاب"));
+  if (p.accDef.glassSandwichId === undefined) p.accDef.glassSandwichId = findAcc((a) => a.cat === "تثبيت وإضاءة" && (a.desc || "").includes("ساندوتش"));
   if (p.accDef.ledId === undefined)      p.accDef.ledId      = findAcc((a) => a.auto === "ledMeters") || findAcc((a) => a.cat === "تثبيت وإضاءة" && (a.desc || "").includes("ليد"));
 
   (p.units || []).forEach((u) => {
@@ -4248,6 +4375,8 @@ function fixProject(p) {
     if (u.plinthWood === undefined) u.plinthWood = PLINTH_INH;
     if (u.hingeId === undefined) u.hingeId = p.accDef.hingeStdId || "";
     if (u.hingeQty === undefined) u.hingeQty = 0;
+    if (u.splitHinges === undefined) u.splitHinges = false;
+    if (!Array.isArray(u.doorHinges)) u.doorHinges = [];
     if (u.slideId === undefined) u.slideId = p.accDef.slideId || "";
     if (u.slideMode === undefined) u.slideMode = "auto";
     if (u.slideQty === undefined) u.slideQty = 0;
@@ -4266,6 +4395,8 @@ function fixProject(p) {
     if (u.plinthWood === undefined) u.plinthWood = PLINTH_INH;
     if (u.hingeId === undefined) u.hingeId = p.accDef.hingeLId || p.accDef.hingeStdId || "";
     if (u.hingeQty === undefined) u.hingeQty = 0;
+    if (u.splitHinges === undefined) u.splitHinges = false;
+    if (!Array.isArray(u.doorHinges)) u.doorHinges = [];
     if (u.handleId === undefined) u.handleId = u.open === OPEN_TOUCH ? (p.accDef.touchId || "") : (p.accDef.handleId || "");
     if (u.handleQty === undefined) u.handleQty = 0;
     if (!Array.isArray(u.extraAcc)) u.extraAcc = [];
@@ -4456,7 +4587,7 @@ function updateSyncUI(state, msg) {
 
 function buildSyncPayload() {
   return {
-    version: 37,
+    version: 39,
     updatedAt: Date.now(),
     kitchens: S.ks.map((x) => ({ id: x.id, updated: +x.updated || 0, project: x.project })),
     deleted: S.deleted || {},
@@ -4591,7 +4722,7 @@ function persistAll(skipCloud) {
   if (!skipCloud) scheduleCloudSync();
   if (window.pywebview && window.pywebview.api && window.pywebview.api.save_store) {
     const dbStr = JSON.stringify({
-      version: 37, kitchens: payload, deleted: S.deleted || {},
+      version: 39, kitchens: payload, deleted: S.deleted || {},
       template: S.tpl || null, tplUpdated: S.tplUpdated || 0,
       globalFormulas: S.globalFormulas || {}, formulasUpdated: S.formulasUpdated || 0,
       cloud: { url: CLOUD.url, pin: CLOUD.pin, autoSync: CLOUD.autoSync, lastSync: CLOUD.lastSync }
@@ -4663,7 +4794,7 @@ function collectWarnings(p, r) {
     if (u.drawers > 0 && UPPER.includes(u.type)) bd("warn", `${u.code}: وحدة علوية فيها أدراج، راجع النوع`);
     if (u.type === "سفلي أدراج" && !(u.drawers > 0)) bd("warn", `${u.code}: نوعها أدراج وعدد الأدراج صفر`);
     if (u.doors > 0 && u.W / u.doors > 65) bd("warn", `${u.code}: عرض الضلفة الواحدة أكبر من 65 سم`);
-    if (u.doors > 0 && !u.hingeId) bd("warn", `${u.code}: فيها ضلف ولكن مش محدد لها نوع مفصلة`);
+    if (u.doors > 0 && (u.splitHinges ? !(u.doorHinges || []).some((d) => d.hingeId) : !u.hingeId)) bd("warn", `${u.code}: فيها ضلف ولكن مش محدد لها نوع مفصلة`);
     if (u.drawers > 0 && !u.slideId) bd("warn", `${u.code}: فيها أدراج ولكن مش محدد لها نوع مجرى`);
   });
   (p.cunits || []).forEach((u) => {
@@ -4680,7 +4811,7 @@ function collectWarnings(p, r) {
   p.lunits.forEach((u) => {
     if (!(+u.qty > 0)) return;
     if (!(u.W1 > 0 && u.D1 > 0 && u.W2 > 0 && u.D2 > 0 && u.H > 0)) bd("err", `${u.code}: مقاس ركنة ناقص`);
-    if (u.doors > 0 && !u.hingeId) bd("warn", `${u.code}: ركنة فيها ضلف ولكن مش محدد لها نوع مفصلة`);
+    if (u.doors > 0 && (u.splitHinges ? !(u.doorHinges || []).some((d) => d.hingeId) : !u.hingeId)) bd("warn", `${u.code}: ركنة فيها ضلف ولكن مش محدد لها نوع مفصلة`);
   });
   const noWood = new Set(), zero = new Set(), over = new Set();
   const S0 = p.settings;
@@ -4760,7 +4891,7 @@ function renderShell() {
   selEl.disabled = !S.ks.length;
   const has = !!P();
   document.getElementById("kpis").hidden = !has || S.tab === "dashboard";
-  document.getElementById("tabs").hidden = !has;
+  const _tw = document.getElementById("tabsWrap"); if (_tw) _tw.hidden = !has; document.getElementById("tabs").hidden = !has;
   ["dupk", "delk", "xlsxb"].forEach((id) => { const b = document.getElementById(id) || document.querySelector(`[data-act="${id}"]`); if (b) b.disabled = !has; });
   const d = document.querySelector('[data-act="dupk"]'); if (d) d.disabled = !has;
   if (has) {
@@ -4777,7 +4908,10 @@ function renderShell() {
       ["formulas", "تصحيح المعادلات"],
       ["settings", "الإعدادات والنسخ"]
     ];
-    document.getElementById("tabs").innerHTML = T.map(([k, t]) => `<button class="tab" role="tab" data-act="tab" data-tab="${k}" aria-selected="${S.tab === k}">${t}${k === "units" ? BADGE(0) : ""}</button>`).join("");
+    const _tabsEl = document.getElementById("tabs");
+    _tabsEl.innerHTML = T.map(([k, t]) => `<button class="tab" role="tab" data-act="tab" data-tab="${k}" aria-selected="${S.tab === k}">${t}${k === "units" ? BADGE(0) : ""}</button>`).join("");
+    const _selTab = _tabsEl.querySelector('.tab[aria-selected="true"]');
+    if (_selTab) _selTab.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
   }
   const del = document.getElementById("delk"); del.textContent = UI.delArm ? "تأكيد الحذف؟" : "حذف";
   updateUndoButtons();
@@ -5085,14 +5219,30 @@ function unitAccEditor(arrName, idx, u, isL) {
     <button class="x" title="حذف الإكسسوار من الوحدة" data-act="delex" data-arr="${arrName}" data-i="${idx}" data-ei="${ei}">✕</button>
   </div>`).join("");
 
+  const dCnt = Math.max(0, +u.doors || 0);
+  const autoPerDoor = hingesFor(+u.H || 80);
+  if (u.splitHinges && dCnt > 0) syncDoorHinges(u, P(), isL);
+  const splitRows = (u.splitHinges && dCnt > 0) ? (u.doorHinges || []).slice(0, dCnt).map((dh, di) => `<div class="extra-acc-row" style="grid-template-columns:72px 1fr 115px">
+    <span style="font-weight:700;font-size:12.5px;color:var(--accent)">ضلفة ${di + 1}</span>
+    ${sel(`${path}.doorHinges.${di}.hingeId`, accOpts("مفصلات", dh.hingeId, "— بدون مفصلات —"), dh.hingeId)}
+    ${inp(`${path}.doorHinges.${di}.qty`, dh.qty || 0, { num: 1, ph: `تلقائي (${autoPerDoor})` })}
+  </div>`).join("") : "";
+
   return `<div class="det-sec">
     <h3 class="sub">إكسسوارات وميكانزمات هذه الوحدة (من كتالوج المشروع)</h3>
+    ${dCnt > 0 ? `<div style="margin-bottom:8px;padding:7px 10px;border:1px dashed var(--line);border-radius:8px;background:rgba(128,128,128,.05)">
+      <label style="display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:12.5px;font-weight:600">
+        <input type="checkbox" data-p="${path}.splitHinges" data-t="b" data-re="1" ${u.splitHinges ? "checked" : ""}>
+        تخصيص مفصلة مستقلة لكل ضلفة ${isL ? "(مثلاً: ضلفة 1 عقربة + ضلفة 2 ركبة)" : "(مفصلة مختلفة لكل ضلفة)"}
+      </label>
+      ${u.splitHinges ? `<div class="cutnote" style="margin-top:4px">اترك العدد <b>0</b> للحساب التلقائي (${autoPerDoor} مفصلة/ضلفة حسب الارتفاع)، أو اكتب العدد المطلوب لكل ضلفة:</div><div class="extra-acc-list" style="margin-top:6px">${splitRows}</div>` : ""}
+    </div>` : ""}
     <div class="grid2">
-      ${fld("نوع المفصلة", sel(`${path}.hingeId`, accOpts("مفصلات", u.hingeId, "— بدون مفصلات —"), u.hingeId))}
-      ${fld("تعديل عدد المفصلات/وحدة (0=تلقائي)", inp(`${path}.hingeQty`, u.hingeQty || 0, { num: 1 }))}
+      ${!u.splitHinges ? fld("نوع المفصلة", sel(`${path}.hingeId`, accOpts("مفصلات", u.hingeId, "— بدون مفصلات —"), u.hingeId)) : ""}
+      ${!u.splitHinges ? fld("تعديل عدد المفصلات/وحدة (0=تلقائي)", inp(`${path}.hingeQty`, u.hingeQty || 0, { num: 1 })) : ""}
       ${!isL ? fld("نوع مجرى الدرج", sel(`${path}.slideId`, accOpts("مجر أدراج", u.slideId, "— بدون مجر —"), u.slideId, { re: 1 })) : ""}
       ${!isL ? fld("تعديل طقوم المجر/وحدة (0=تلقائي)", inp(`${path}.slideQty`, u.slideQty || 0, { num: 1 })) : ""}
-      ${fld("نوع المقبض / التاتش", sel(`${path}.handleId`, accOpts("مقابض وتاتش", u.handleId, "— بدون مقبض —"), u.handleId))}
+      ${fld("نوع المقبض / التاتش", sel(`${path}.handleId`, accOpts("مقابض وتاتش", u.handleId, "— بدون مقبض / تاتش —"), u.handleId || ""))}
       ${fld("تعديل كمية المقبض/وحدة (0=تلقائي)", inp(`${path}.handleQty`, u.handleQty || 0, { num: 1 }))}
     </div>
     <div style="margin-top:10px">
@@ -5217,6 +5367,7 @@ function tMaterials(p) {
     ${fld("وزر سفلي ألومنيوم/PVC (تلقائي بالمتر)", sel("accDef.plinthId", accOpts("رجلين ووزر", p.accDef.plinthId), p.accDef.plinthId))}
     ${fld("علاقات العلوي (تلقائي)", sel("accDef.hangersId", accOpts("تثبيت وإضاءة", p.accDef.hangersId), p.accDef.hangersId))}
     ${fld("ركابات الأرفف (تلقائي)", sel("accDef.shelfPinsId", accOpts("تثبيت وإضاءة", p.accDef.shelfPinsId), p.accDef.shelfPinsId))}
+    ${fld("ساندوتش للزجاج (تلقائي لأرفف الزجاج)", sel("accDef.glassSandwichId", accOpts("تثبيت وإضاءة", p.accDef.glassSandwichId), p.accDef.glassSandwichId))}
     ${fld("بروفايل الليد (عند تفعيل ليد)", sel("accDef.ledId", accOpts("تثبيت وإضاءة", p.accDef.ledId), p.accDef.ledId))}
   </div></div>
 
@@ -5230,7 +5381,10 @@ function tMaterials(p) {
 function unitAccBrief(u) {
   const tags = [];
   const a = res?.accById || {};
-  if ((+u.doors > 0 || +u.hingeQty > 0) && u.hingeId && a[u.hingeId]) tags.push(a[u.hingeId].kind !== "عام / أخرى" ? a[u.hingeId].kind : a[u.hingeId].desc);
+  if (u.splitHinges && +u.doors > 0 && Array.isArray(u.doorHinges) && u.doorHinges.length) {
+    const hNames = [...new Set(u.doorHinges.slice(0, +u.doors).map((dh) => dh.hingeId && a[dh.hingeId] ? a[dh.hingeId].desc : "").filter(Boolean))];
+    if (hNames.length) tags.push(hNames.join(" + "));
+  } else if ((+u.doors > 0 || +u.hingeQty > 0) && u.hingeId && a[u.hingeId]) tags.push(a[u.hingeId].kind !== "عام / أخرى" ? a[u.hingeId].kind : a[u.hingeId].desc);
   if ((+u.drawers > 0 || +u.slideQty > 0) && u.slideId && a[u.slideId]) tags.push("مجر");
   const exCnt = (u.extraAcc || []).filter((x) => x.id && +x.qty > 0).length;
   if (exCnt > 0) tags.push(`+${exCnt} ميكانزم`);
@@ -5351,7 +5505,10 @@ function buildUnitsPrintSheetHtml(p) {
   const accName = (id) => (id && res?.accById?.[id] ? res.accById[id].desc : "");
   const unitAccSummary = (u) => {
     const parts = [];
-    if (u.hingeId && accName(u.hingeId)) parts.push(`مفصلة: ${accName(u.hingeId)}`);
+    if (u.splitHinges && +u.doors > 0 && Array.isArray(u.doorHinges) && u.doorHinges.length) {
+      const dhParts = u.doorHinges.slice(0, +u.doors).map((dh, di) => dh.hingeId && accName(dh.hingeId) ? `ض${di + 1}: ${accName(dh.hingeId)}` : "").filter(Boolean);
+      if (dhParts.length) parts.push(`مفصلات (${dhParts.join(" + ")})`);
+    } else if (u.hingeId && accName(u.hingeId)) parts.push(`مفصلة: ${accName(u.hingeId)}`);
     if (u.slideId && (+u.drawers > 0) && accName(u.slideId)) parts.push(`مجرى: ${accName(u.slideId)}`);
     if (u.handleId && accName(u.handleId)) parts.push(`مقبض: ${accName(u.handleId)}`);
     (u.extraAcc || []).filter((x) => x.id && +x.qty > 0).forEach((x) => {
@@ -5656,6 +5813,10 @@ function tUnits(p) {
       <td>${sel(`lunits.${i}.type`, opts(LTYPES, u.type), u.type, { w: "w3", re: 1 })}</td>
       <td>${inp(`lunits.${i}.qty`, u.qty, { w: "w1" })}</td><td>${inp(`lunits.${i}.W1`, u.W1, { w: "w1" })}</td><td>${inp(`lunits.${i}.D1`, u.D1, { w: "w1" })}</td><td>${inp(`lunits.${i}.W2`, u.W2, { w: "w1" })}</td><td>${inp(`lunits.${i}.D2`, u.D2, { w: "w1" })}</td><td>${inp(`lunits.${i}.H`, u.H, { w: "w1" })}</td>
       <td>${inp(`lunits.${i}.doors`, u.doors, { w: "w1" })}</td><td>${inp(`lunits.${i}.shelves`, u.shelves, { w: "w1" })}</td>
+      <td><select class="in w3" data-p="lunits.${i}.lShelfMode" data-t="s" data-re="1" title="شكل أرفف الركنة: رف واحد مقصوص L أو رفين منفصلين سابق ولاحق">
+        <option value="L" ${(!u.lShelfMode || u.lShelfMode === "L") ? "selected" : ""}>رف حرف L واحد</option>
+        <option value="split" ${u.lShelfMode === "split" ? "selected" : ""}>رفين سابق ولاحق</option>
+      </select></td>
       <td class="chk-cell" title="تفعيل/إلغاء الظهر ومفحار ${p.settings.groove}"><input type="checkbox" data-p="lunits.${i}.hasBack" data-t="b" data-re="1" ${u.hasBack !== false ? "checked" : ""}></td>
       <td class="chk-cell led" title="${isUpL ? "عمل مفحار ليد في القاعدة" : "الليد للركنة العلوية فقط"}">${isUpL ? `<input type="checkbox" data-p="lunits.${i}.hasLed" data-t="b" data-re="1" ${u.hasLed ? "checked" : ""}>` : `<span style="color:var(--muted)">—</span>`}</td>
       <td>${sel(`lunits.${i}.edgeBody`, edgeOpts(u.edgeBody), u.edgeBody, { w: "w3", re: 1 })}</td>
@@ -5749,8 +5910,8 @@ function tUnits(p) {
   <div class="addrow">${TYPES.map((t) => `<button class="btn sm" data-act="addu" data-type="${t}">+ ${t}</button>`).join("")}</div>
 
   <h2>وحدات الركنة حرف L <small>العرض 1 والعمق 1 والعرض 2 والعمق 2 والارتفاع.</small></h2>
-  <div class="tw"><table><thead><tr><th>الكود</th><th>الوصف</th><th>النوع</th><th class="n">العدد</th><th class="n">العرض 1</th><th class="n">العمق 1</th><th class="n">العرض 2</th><th class="n">العمق 2</th><th class="n">الارتفاع</th><th class="n">ضلف</th><th class="n">رفوف</th><th class="n">بظهر</th><th class="n">ليد</th><th>شريط العلبة</th><th>الوزر (جوانب)</th><th class="n">م² واجهة</th><th></th></tr></thead>
-  <tbody>${lrows || empty("مفيش ركنات L.", 17)}</tbody></table></div>
+  <div class="tw"><table><thead><tr><th>الكود</th><th>الوصف</th><th>النوع</th><th class="n">العدد</th><th class="n">العرض 1</th><th class="n">العمق 1</th><th class="n">العرض 2</th><th class="n">العمق 2</th><th class="n">الارتفاع</th><th class="n">ضلف</th><th class="n">رفوف</th><th>نظام الرف</th><th class="n">بظهر</th><th class="n">ليد</th><th>شريط العلبة</th><th>الوزر (جوانب)</th><th class="n">م² واجهة</th><th></th></tr></thead>
+  <tbody>${lrows || empty("مفيش ركنات L.", 18)}</tbody></table></div>
   <div class="addrow">${LTYPES.map((t) => `<button class="btn sm" data-act="addl" data-type="${t}">+ ${t}</button>`).join("")}</div>
 
   <h2>وحدات مخصصة (تصميم حر بعناصر ومعادلات) <small>سمّي وحدتك وأضف بنفسك عناصرها (جناب، قواعد، أرفف، ضلف...) بمقاسات مباشرة أو معادلات مرتبطة بـ W و H و D.</small></h2>
@@ -8144,6 +8305,10 @@ document.addEventListener("input", (e) => {
     const idx = +path.split(".")[1], u = P().units[idx], K = +v || 0;
     if (Array.isArray(u.customDrawers) && u.customDrawers.length !== K) u.customDrawers = null;
   }
+  if (/^(units|lunits)\.\d+\.(splitHinges|doors)$/.test(path)) {
+    const parts = path.split("."), isL = parts[0] === "lunits", u = P()[parts[0]][+parts[1]];
+    if (u && u.splitHinges) syncDoorHinges(u, P(), isL);
+  }
   if (/^units\.\d+\.type$/.test(path)) {
     const idx = +path.split(".")[1], u = P().units[idx];
     if (!UPPER.includes(v)) u.hasLed = false;
@@ -8265,7 +8430,7 @@ function mk(code, type, extra, isL) {
     door: pickMat(p, "door"), shelf: pickMat(p, "shelf"), back: pickMat(p, "back"),
     edgeBody: pickEdgeMat(p, "edgeBody"), edgeDoor: pickEdgeMat(p, "edgeDoor"),
     note: "", slide: 50, laborRate: 0, hasBack: true, hasLed: false,
-    hingeId: hng, hingeQty: 0,
+    hingeId: hng, hingeQty: 0, splitHinges: false, doorHinges: [],
     slideId: isL ? "" : validAccId(p, def.slideId), slideQty: 0, slideMode: "auto",
     handleId: hdl, handleQty: 0,
     plinthMode: unitHasPlinthCap(type, isL) ? "F" : "none", plinthWood: PLINTH_INH,
@@ -8423,6 +8588,7 @@ async function act(el) {
     Object.keys(p.accDef || {}).forEach((k) => { if (p.accDef[k] === delId) p.accDef[k] = ""; });
     [...p.units, ...p.lunits].forEach((u) => {
       if (u.hingeId === delId) u.hingeId = "";
+      if (Array.isArray(u.doorHinges)) u.doorHinges.forEach((dh) => { if (dh.hingeId === delId) dh.hingeId = ""; });
       if (u.slideId === delId) u.slideId = "";
       if (u.handleId === delId) u.handleId = "";
       if (Array.isArray(u.extraAcc)) u.extraAcc = u.extraAcc.filter((ex) => ex.id !== delId);
@@ -8532,7 +8698,7 @@ async function act(el) {
   if (a === "addl") {
     const t = el.dataset.type;
     pushHistory(`إضافة ${t}`);
-    p.lunits.push(mk(nextCode(p.lunits, "ركنة"), t, { W1: 85, D1: 45, W2: 85, D2: 55, H: t === "ركنة L سفلي" ? 80 : t === "ركنة L علوي" ? 70 : 235, doors: 2, shelves: 1, open: t === "ركنة L علوي" ? OPEN_DROP : OPEN_BUILTIN, hasBack: true, hasLed: false }, true));
+    p.lunits.push(mk(nextCode(p.lunits, "ركنة"), t, { W1: 85, D1: 45, W2: 85, D2: 55, H: t === "ركنة L سفلي" ? 80 : t === "ركنة L علوي" ? 70 : 235, doors: 2, shelves: 1, lShelfMode: "L", open: t === "ركنة L علوي" ? OPEN_DROP : OPEN_BUILTIN, hasBack: true, hasLed: false }, true));
     touch(true); return;
   }
   if (a === "add") { pushHistory("إضافة بند"); const arr = getPath(p, el.dataset.arr); arr.push(ARR_NEW[el.dataset.arr]()); touch(true); return; }
@@ -9193,7 +9359,10 @@ function buildUnitsExcelSheet(wb, p, accName, extrasText, H) {
   };
   const accTxt = (u) => {
     const out = [];
-    if (u.hingeId && accName(u.hingeId) !== "-") out.push(`مفصلة: ${accName(u.hingeId)}`);
+    if (u.splitHinges && +u.doors > 0 && Array.isArray(u.doorHinges) && u.doorHinges.length) {
+      const dhParts = u.doorHinges.slice(0, +u.doors).map((dh, di) => dh.hingeId && accName(dh.hingeId) !== "-" ? `ضلفة ${di + 1}: ${accName(dh.hingeId)}` : "").filter(Boolean);
+      if (dhParts.length) out.push(`مفصلات (${dhParts.join(" + ")})`);
+    } else if (u.hingeId && accName(u.hingeId) !== "-") out.push(`مفصلة: ${accName(u.hingeId)}`);
     if (u.slideId && (+u.drawers > 0) && accName(u.slideId) !== "-") out.push(`مجرى: ${accName(u.slideId)}`);
     if (u.handleId && accName(u.handleId) !== "-") out.push(`مقبض: ${accName(u.handleId)}`);
     const ex = extrasText(u);
@@ -9883,6 +10052,20 @@ async function loadDesktopStoreIfReady() {
 }
 window.addEventListener("error", (ev) => { setStatus("خطأ غير متوقع: " + (ev.message || ""), true); });
 window.addEventListener("pywebviewready", loadDesktopStoreIfReady);
+(function initTabsScroll() {
+  const tabsEl = document.getElementById("tabs");
+  const btnR = document.getElementById("tabsRight");
+  const btnL = document.getElementById("tabsLeft");
+  if (!tabsEl) return;
+  if (btnR) btnR.addEventListener("click", () => tabsEl.scrollBy({ left: 260, behavior: "smooth" }));
+  if (btnL) btnL.addEventListener("click", () => tabsEl.scrollBy({ left: -260, behavior: "smooth" }));
+  tabsEl.addEventListener("wheel", (e) => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      tabsEl.scrollLeft += e.deltaY;
+    }
+  }, { passive: false });
+})();
 loadAll();
 loadCloudConfig();
 recalc();
